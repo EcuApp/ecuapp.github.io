@@ -41,7 +41,11 @@ assert.deepEqual(brokenAnchors, [], "Broken in-page anchors found");
 const localSources = [
   ...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map((match) => match[1]),
   ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.css)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.svg)["']/g)].map((match) => match[1])
+  ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.svg)["']/g)].map((match) => match[1]),
+  // Images, tab screenshots and absolute asset URLs (social image, logo) must exist too.
+  ...[...html.matchAll(/<img[^>]+src=["']([^"']+)["']/g)].map((match) => match[1]),
+  ...[...html.matchAll(/data-screen=["']([^"']+)["']/g)].map((match) => match[1]),
+  ...[...html.matchAll(/https:\/\/ecuapp\.github\.io\/(assets\/[^"'\s]+)/g)].map((match) => match[1])
 ];
 for (const source of localSources) {
   if (/^https?:\/\//i.test(source)) continue;

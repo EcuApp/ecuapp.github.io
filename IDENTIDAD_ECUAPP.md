@@ -6,7 +6,19 @@ Plataforma de marca propuesta para el sitio institucional y las comunicaciones c
 
 **EcuApp convierte necesidades operativas en tecnología que encaja con la empresa.** Diseña software, interfaces, APIs e integraciones que pueden convivir con los sistemas que una organización ya utiliza.
 
-EcuApp es una empresa ecuatoriana de ingeniería de software. Combina servicios de desarrollo e integración para organizaciones con un portafolio propio de productos digitales. El trabajo puede tomar la forma que requiera cada proyecto: una interfaz para personas, una API B2B para conectar sistemas, un servidor MCP para exponer capacidades a herramientas y agentes autorizados, o una combinación de esas piezas.
+EcuApp es una **startup tecnológica ecuatoriana** de ingeniería de software. Combina servicios de desarrollo e integración para organizaciones con un portafolio propio de productos digitales. El trabajo puede tomar la forma que requiera cada proyecto: una interfaz para personas, una API B2B para conectar sistemas, un servidor MCP para exponer capacidades a herramientas y agentes autorizados, o una combinación de esas piezas.
+
+**Lema:** Pensar como startup. Construir con disciplina de ingeniería.
+
+## Mnemosine, la tecnología central
+
+Mnemosine es la plataforma con la que EcuApp crea cada proyecto a medida. Conserva la memoria del proyecto (conocimiento, reglas, requerimientos, tareas y skills reutilizables) y la sirve a agentes de IA, que trabajan por MCP, API directa o de forma autónoma y entregan cada tarea como un pull request verificable.
+
+Mensaje principal: **analiza, prevé y previsualiza** la base de datos, el backend y el frontend antes de desarrollar. Formulación aprobada: "Los errores se detectan en el diseño, no en producción." Evitar promesas absolutas como "sin errores".
+
+## Fundador
+
+EcuApp fue fundada por **Jhonny Miñan**, que diseña y desarrolla cada producto. Perfil: https://jhonnyminian92.github.io/
 
 ## Propósito
 
@@ -63,7 +75,7 @@ Estas capacidades describen lo que EcuApp puede diseñar y construir como servic
 - **Ajuste al contexto:** entender primero los flujos, restricciones y objetivos de la empresa.
 - **Interoperabilidad:** permitir que los sistemas compartan información con contratos explícitos y límites claros.
 - **Seguridad y privacidad desde el diseño:** definir permisos, acceso y tratamiento de datos como parte de la solución.
-- **Claridad y honestidad:** diferenciar una idea, un prototipo, una validación y un servicio en producción.
+- **Claridad y honestidad:** diferenciar una idea, un prototipo, una validación y un servicio en producción. **Regla de versión:** un producto se comunica como *V1 cerrada* solo cuando su primera versión está cerrada; cualquier otro producto se comunica como *En desarrollo*.
 - **Ingeniería sostenible:** favorecer soluciones legibles, mantenibles y ampliables.
 - **Colaboración responsable:** acordar alcance, responsabilidades y siguientes pasos con cada cliente.
 
@@ -95,9 +107,10 @@ EcuApp se expresa como un equipo de ingeniería cercano, claro, riguroso y prác
 
 ## Arquitectura de marca
 
-- **EcuApp:** empresa, ingeniería de software e integración.
-- **Servicios EcuApp:** proyectos a medida, integración, APIs B2B, MCP, interfaces y modernización.
-- **Productos EcuApp:** portafolio de iniciativas propias, cada una con identidad, alcance y madurez documentada.
+- **EcuApp:** startup de ingeniería de software e integración.
+- **Mnemosine:** plataforma central con la que se construyen los servicios y los productos.
+- **Servicios EcuApp:** proyectos a medida, desarrollo con agentes de IA, integración, APIs B2B, MCP, interfaces y modernización.
+- **Productos EcuApp:** portafolio de iniciativas propias, cada una con identidad, alcance y versión documentada.
 
 ## Mensajes clave para el sitio
 
@@ -106,3 +119,5 @@ EcuApp se expresa como un equipo de ingeniería cercano, claro, riguroso y prác
 3. Una solución puede exponer capacidades mediante una interfaz, API B2B o MCP según el caso.
 4. Los productos propios son una parte del ecosistema, no la única oferta de EcuApp.
 5. La etapa de madurez de cada iniciativa se comunica con precisión.
+6. EcuApp es una startup ecuatoriana y Mnemosine es su tecnología central.
+7. Las advertencias de alcance se concentran en una sola nota (sección de estado), en lugar de repetirse en cada sección.

@@ -1,261 +1,494 @@
 (() => {
   'use strict';
 
+  /*
+   * Single source of truth for the EcuApp portfolio.
+   * The catalog, hero diagram, mega menu, footer, status table, form selects and counters
+   * are all rendered from this list, so a product only needs to be updated here.
+   *
+   * Stage rule: a product is 'release' only when its V1 is closed. Everything else is 'dev'.
+   * slot: position (1-7) in the hero diagram; 0 keeps it out of the diagram.
+   * menu / footer: whether it appears in the products mega menu and the footer.
+   */
   const PRODUCTS = [
-    {id:'hefesto',name:'Hefesto',icon:'▦',group:'business',categoryEs:'Gestión empresarial',categoryEn:'Business operations',summaryEs:'Inventario, compras, ventas, sucursales y operación comercial.',summaryEn:'Inventory, purchasing, sales, branches and commercial operations.',stageEs:'Desarrollo local · no desplegado',stageEn:'Local development · not deployed',stage:'dev',detailEs:'ERP modular con frontend React/Vite y API Spring Boot sobre PostgreSQL. La primera etapa contempla catálogo, inventario, compras, ventas, devoluciones, suscripciones, reportes, roles y auditoría. La emisión electrónica SRI, pagos y cuentas por cobrar/pagar siguen pendientes. No se presenta como servicio productivo.',detailEn:'Modular ERP with a React/Vite frontend and Spring Boot API on PostgreSQL. Its initial scope covers catalog, inventory, purchasing, sales, returns, subscriptions, reporting, roles and audit capabilities. SRI electronic invoicing, payments and accounts receivable/payable remain pending. It is not presented as a production service.',tags:['ERP','React','Spring Boot']},
-    {id:'peitho',name:'Peitho',icon:'⌁',group:'business',categoryEs:'ERP · CRM · ventas',categoryEn:'ERP · CRM · Sales',summaryEs:'Gestión y análisis de flujos y datos comerciales.',summaryEn:'Management and analysis of sales and commercial data flows.',stageEs:'Alcance inicial documentado',stageEn:'Initial scope documented',stage:'concept',detailEs:'La descripción disponible identifica un sistema ERP + CRM para ventas, análisis y predicción de datos comerciales. La documentación de alcance, integraciones y disponibilidad aún es limitada; sus capacidades deben validarse antes de una evaluación comercial.',detailEn:'The available description identifies an ERP + CRM for sales, analysis and commercial data forecasting. Scope, integrations and availability documentation is still limited; capabilities must be validated before a commercial evaluation.',tags:['ERP','CRM','Analytics']},
-    {id:'helios',name:'Helios',icon:'◎',group:'innovation',categoryEs:'Biometría · visión por computador',categoryEn:'Biometrics · computer vision',summaryEs:'Validación biométrica, prueba de vida y análisis de imágenes y vídeo.',summaryEn:'Biometric verification, liveness checks and image/video analysis.',stageEs:'Validación controlada · no producción',stageEn:'Controlled validation · not production',stage:'lab',detailEs:'Servicio FastAPI y consola Angular para pruebas biométricas y de visión por computador. La documentación describe validaciones con material sintético y pruebas internas consentidas. Continúan bloqueos legales, de calibración, procedencia de datos, seguridad y despliegue. No debe utilizarse para decisiones sobre personas reales ni presentarse como disponible para clientes.',detailEn:'FastAPI service and Angular console for biometric and computer-vision testing. Documentation describes validation with synthetic material and consented internal testing. Legal, calibration, data provenance, security and deployment blockers remain. It must not be used for decisions about real people or presented as available to customers.',tags:['Biometrics','FastAPI','Computer vision']},
-    {id:'tyr',name:'TYR',icon:'◇',group:'platform',categoryEs:'Identidad · confianza digital',categoryEn:'Identity · digital trust',summaryEs:'Arquitectura para identidad, documentos, firmas y pruebas verificables.',summaryEn:'Architecture for identity, documents, signatures and verifiable proofs.',stageEs:'Arquitectura · validación local',stageEn:'Architecture · local validation',stage:'concept',detailEs:'La visión de TYR reúne identidad digital, documentos y firmas, pruebas verificables, integraciones e inteligencia en motores interoperables. Su estado actual corresponde a arquitectura y validación local; los objetivos de escala y las capacidades futuras no se consideran resultados demostrados.',detailEn:'TYR brings digital identity, documents and signatures, verifiable proofs, integrations and intelligence together in interoperable engines. Its current stage is architecture and local validation; scale targets and future capabilities are not presented as proven results.',tags:['Identity','Digital trust','APIs']},
-    {id:'afrodita',name:'Afrodita',icon:'⌘',group:'platform',categoryEs:'Integración de canales · Meta',categoryEn:'Channel integration · Meta',summaryEs:'Base de integración para APIs oficiales de Meta y canales empresariales.',summaryEn:'Integration foundation for official Meta APIs and business channels.',stageEs:'Base técnica · integración pendiente',stageEn:'Technical foundation · integration pending',stage:'dev',detailEs:'La documentación contempla WhatsApp Business Platform, Messenger, Instagram, Threads, Lead Ads y Marketing API. El código disponible se describe como contratos y adaptadores; aún requiere conectar infraestructura, credenciales autorizadas, runtime y pruebas reales con activos Meta. No se declara una integración productiva.',detailEn:'Documentation covers WhatsApp Business Platform, Messenger, Instagram, Threads, Lead Ads and Marketing API. Available code is described as contracts and adapters; infrastructure, authorized credentials, runtime and real tests with Meta assets are still required. No production integration is claimed.',tags:['Meta APIs','WhatsApp','Integrations']},
-    {id:'mercurio',name:'Mercurio',icon:'◈',group:'business',categoryEs:'Gestión tributaria · contable',categoryEn:'Tax · accounting operations',summaryEs:'Concepto de plataforma para procesos tributarios y contables.',summaryEn:'Platform concept for tax and accounting workflows.',stageEs:'Alcance por validar',stageEn:'Scope to validate',stage:'concept',detailEs:'El prototipo institucional identifica a Mercurio como una solución de gestión tributaria y contable. Aún no hay evidencia técnica suficiente para publicar funcionalidades, integraciones tributarias, cumplimiento normativo ni disponibilidad. El alcance se validará antes de anunciar capacidades.',detailEn:'The institutional prototype describes Mercurio as a tax and accounting solution. There is not enough technical evidence to publish features, tax integrations, regulatory compliance or availability. Scope will be validated before announcing capabilities.',tags:['Tax','Accounting','Business']},
-    {id:'fitness',name:'Fitness',icon:'◉',group:'innovation',categoryEs:'Wellness · visualización 3D',categoryEn:'Wellness · 3D visualization',summaryEs:'Experiencia mobile-first para mediciones, evolución corporal y avatar 3D.',summaryEn:'Mobile-first experience for measurements, body evolution and a 3D avatar.',stageEs:'Implementación inicial',stageEn:'Initial implementation',stage:'dev',detailEs:'La base documentada separa frontend React/TypeScript y API FastAPI, con shell bilingüe y endpoints versionados de health/readiness. Cuentas, mediciones, avatar, predicciones, compartir, APIs B2B y MCP siguen en construcción. Las proyecciones no son un diagnóstico médico ni garantizan resultados.',detailEn:'The documented foundation separates a React/TypeScript frontend and FastAPI, with a bilingual shell and versioned health/readiness endpoints. Accounts, measurements, avatar, predictions, sharing, B2B APIs and MCP remain under development. Projections are not a medical diagnosis and do not guarantee outcomes.',tags:['3D','Wellness','FastAPI']},
-    {id:'mnemosine',name:'Mnemosine',icon:'✳',group:'innovation',categoryEs:'Ingeniería de software · IA',categoryEn:'Software engineering · AI',summaryEs:'Project Memory OS para conservar contexto y coordinar agentes de desarrollo.',summaryEn:'Project Memory OS to preserve context and coordinate development agents.',stageEs:'V1 implementada · validación pendiente',stageEn:'V1 implemented · validation pending',stage:'dev',detailEs:'Plataforma para organizar memoria de proyectos, documentación, planes, tareas y colaboración de agentes de desarrollo. La validación integral en entornos reales y la preparación para producción continúan.',detailEn:'A platform for organizing project memory, documentation, plans, tasks and development-agent collaboration. End-to-end validation in real environments and production readiness are still in progress.',tags:['AI agents','Project memory','Engineering']},
+    {id:'mnemosine',name:'Mnemosine',icon:'spark',group:'platform',stage:'release',slot:0,menu:true,footer:true,section:'#mnemosine',
+      categoryEs:'Plataforma central · IA',categoryEn:'Core platform · AI',
+      summaryEs:'Plataforma de ingeniería con agentes de IA: analiza, prevé y previsualiza cada proyecto antes de construirlo.',
+      summaryEn:'Engineering platform with AI agents: it analyzes, anticipates and previews every project before it is built.',
+      detailEs:'Mnemosine es la tecnología central de EcuApp. Conserva la memoria de cada proyecto —conocimiento, reglas, requerimientos, tareas y skills reutilizables— y la sirve por API a los agentes de IA, que solo consumen el contexto que necesitan. Ordena el trabajo por dependencias, previsualiza la base de datos, los contratos de backend y el frontend, y entrega cada tarea como un pull request verificable.',
+      detailEn:'Mnemosine is EcuApp’s core technology. It keeps each project’s memory —knowledge, rules, requirements, tasks and reusable skills— and serves it through an API to AI agents, which consume only the context they need. It orders work by dependencies, previews the database, backend contracts and frontend, and delivers every task as a verifiable pull request.',
+      noteEs:'Memoria de proyecto, ruta de trabajo, diagramas de datos y agentes por MCP o API.',
+      noteEn:'Project memory, work route, data diagrams and agents via MCP or API.',
+      tags:['AI agents','MCP','Project memory']},
+    {id:'hefesto',name:'Hefesto',icon:'grid',group:'business',stage:'release',slot:1,menu:true,footer:true,section:'#hefesto',
+      categoryEs:'Gestión empresarial · inventario',categoryEn:'Business operations · inventory',
+      summaryEs:'Inventario, compras, ventas, sucursales y distribución para todo tipo de producto.',
+      summaryEn:'Inventory, purchasing, sales, branches and distribution for any kind of product.',
+      detailEs:'ERP modular con frontend React/Vite y API Java Spring Boot sobre PostgreSQL. Su V1 cubre catálogo, inventario, compras, ventas, devoluciones, suscripciones, reportes, roles y auditoría, con transacciones y control de concurrencia para stock, ventas y distribución, y permisos por negocio y sucursal. Se integra con Mercurio para la facturación electrónica.',
+      detailEn:'Modular ERP with a React/Vite frontend and a Java Spring Boot API on PostgreSQL. Its V1 covers catalog, inventory, purchasing, sales, returns, subscriptions, reporting, roles and audit, with transactions and concurrency control for stock, sales and distribution, and permissions by business and branch. It integrates with Mercurio for electronic invoicing.',
+      noteEs:'Inventario, compras, ventas, roles y auditoría.',
+      noteEn:'Inventory, purchasing, sales, roles and audit.',
+      tags:['ERP','Spring Boot','React']},
+    {id:'mercurio',name:'Mercurio',icon:'receipt',group:'business',stage:'dev',slot:2,menu:true,footer:true,
+      categoryEs:'Facturación electrónica',categoryEn:'Electronic invoicing',
+      summaryEs:'Facturación electrónica con firma de comprobantes para el SRI.',
+      summaryEn:'Electronic invoicing with receipt signing for Ecuador’s SRI.',
+      detailEs:'Software de facturación electrónica en Java Spring Boot. La firma de comprobantes del SRI con certificado .p12 comparte librerías con TYR, y se integra con Hefesto para facturar sus ventas.',
+      detailEn:'Electronic invoicing software built with Java Spring Boot. SRI receipt signing with a .p12 certificate shares libraries with TYR, and it integrates with Hefesto to invoice its sales.',
+      noteEs:'Firma de comprobantes SRI e integración con Hefesto.',
+      noteEn:'SRI receipt signing and Hefesto integration.',
+      tags:['SRI','Spring Boot','Invoicing']},
+    {id:'peitho',name:'Peitho',icon:'chart',group:'business',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'CRM · ventas · analítica',categoryEn:'CRM · sales · analytics',
+      summaryEs:'Gestión y análisis de flujos y datos comerciales.',
+      summaryEn:'Management and analysis of sales workflows and commercial data.',
+      detailEs:'ERP + CRM orientado a ventas, análisis y predicción de datos comerciales, planificado y construido con Mnemosine.',
+      detailEn:'ERP + CRM focused on sales, analysis and commercial data forecasting, planned and built with Mnemosine.',
+      noteEs:'CRM, análisis y predicción comercial.',
+      noteEn:'CRM, analysis and sales forecasting.',
+      tags:['CRM','Analytics','Sales']},
+    {id:'atenea',name:'Atenea',icon:'cap',group:'business',stage:'dev',slot:6,menu:true,footer:true,
+      categoryEs:'Gestión educativa',categoryEn:'Education management',
+      summaryEs:'Gestión educativa con formularios, reportes y portal institucional.',
+      summaryEn:'Education management with forms, reports and an institutional portal.',
+      detailEs:'Sistema de gestión educativa en PHP y Laravel: formularios, reportes y portal para instituciones. Laravel acelera los módulos administrativos y mantiene bajo el costo de hosting.',
+      detailEn:'Education management system built with PHP and Laravel: forms, reports and a portal for institutions. Laravel speeds up administrative modules and keeps hosting costs low.',
+      noteEs:'Módulos administrativos, reportes y portal.',
+      noteEn:'Administrative modules, reports and portal.',
+      tags:['EdTech','Laravel','PHP']},
+    {id:'panacea',name:'Panacea',icon:'heart',group:'business',stage:'dev',slot:3,menu:true,footer:true,
+      categoryEs:'Gestión médica',categoryEn:'Healthcare management',
+      summaryEs:'Gestión médica con datos clínicos protegidos e interoperabilidad HL7 FHIR.',
+      summaryEn:'Healthcare management with protected clinical data and HL7 FHIR interoperability.',
+      detailEs:'Sistema de gestión médica en Java Spring Boot, diseñado para datos clínicos sensibles: auditoría de accesos e interoperabilidad con el estándar HL7 FHIR mediante HAPI FHIR.',
+      detailEn:'Healthcare management system built with Java Spring Boot for sensitive clinical data: access auditing and interoperability with the HL7 FHIR standard through HAPI FHIR.',
+      noteEs:'Datos clínicos, auditoría e interoperabilidad HL7 FHIR.',
+      noteEn:'Clinical data, auditing and HL7 FHIR interoperability.',
+      tags:['HealthTech','HL7 FHIR','Spring Boot']},
+    {id:'tyr',name:'TYR',icon:'shield',group:'platform',stage:'dev',slot:4,menu:true,footer:false,
+      categoryEs:'Firma electrónica · confianza digital',categoryEn:'E-signature · digital trust',
+      summaryEs:'Firma electrónica de documentos con librerías ecuatorianas de firma.',
+      summaryEn:'Electronic document signing built on Ecuadorian signature libraries.',
+      detailEs:'Plataforma de firma electrónica de documentos en Java Spring Boot, construida sobre las librerías ecuatorianas de firma. Es la base de confianza digital del ecosistema y comparte su motor de firma con Mercurio.',
+      detailEn:'Electronic document signing platform built with Java Spring Boot on Ecuadorian signature libraries. It is the ecosystem’s digital-trust foundation and shares its signing engine with Mercurio.',
+      noteEs:'Firma electrónica de documentos.',
+      noteEn:'Electronic document signing.',
+      tags:['E-signature','Spring Boot','Digital trust']},
+    {id:'heimdall',name:'Heimdall',icon:'key',group:'platform',stage:'dev',slot:5,menu:true,footer:true,
+      categoryEs:'Autenticación · acceso',categoryEn:'Authentication · access',
+      summaryEs:'Control de autenticación con OAuth 2.0 y OpenID Connect.',
+      summaryEn:'Authentication control with OAuth 2.0 and OpenID Connect.',
+      detailEs:'Servicio de autenticación y autorización con Spring Security y Spring Authorization Server, que implementa OAuth 2.0 y OpenID Connect para gestionar el acceso de usuarios y aplicaciones.',
+      detailEn:'Authentication and authorization service built with Spring Security and Spring Authorization Server, implementing OAuth 2.0 and OpenID Connect to manage user and application access.',
+      noteEs:'OAuth 2.0 y OpenID Connect.',
+      noteEn:'OAuth 2.0 and OpenID Connect.',
+      tags:['OAuth 2.0','OpenID Connect','Spring Security']},
+    {id:'afrodita',name:'Afrodita',icon:'link',group:'platform',stage:'dev',slot:0,menu:false,footer:false,code:'https://github.com/EcuApp/afrodita',
+      categoryEs:'Integración de canales · Meta',categoryEn:'Channel integration · Meta',
+      summaryEs:'Microservicios para las APIs de Meta: WhatsApp, Messenger e Instagram.',
+      summaryEn:'Microservices for Meta APIs: WhatsApp, Messenger and Instagram.',
+      detailEs:'Microservicios en TypeScript para consumir las APIs oficiales de Meta —WhatsApp Business Platform, Messenger, Instagram, Lead Ads y Marketing API— con contratos y adaptadores intercambiables y aislamiento multi-tenant. Su código fuente es público.',
+      detailEn:'TypeScript microservices for the official Meta APIs —WhatsApp Business Platform, Messenger, Instagram, Lead Ads and Marketing API— with interchangeable contracts and adapters and multi-tenant isolation. Its source code is public.',
+      noteEs:'Adaptadores para WhatsApp, Messenger e Instagram.',
+      noteEn:'Adapters for WhatsApp, Messenger and Instagram.',
+      tags:['Meta APIs','WhatsApp','TypeScript']},
+    {id:'helios',name:'Helios',icon:'eye',group:'innovation',stage:'dev',slot:7,menu:true,footer:false,
+      categoryEs:'Biometría · visión por computador',categoryEn:'Biometrics · computer vision',
+      summaryEs:'Validación biométrica, prueba de vida y análisis de imágenes y vídeo.',
+      summaryEn:'Biometric verification, liveness checks and image/video analysis.',
+      detailEs:'Servicio FastAPI y consola Angular para extracción facial, validación de identidad, prueba de vida, detección de objetos y análisis de imágenes y vídeo. Se valida con datos sintéticos en entornos controlados antes de cualquier uso con personas reales.',
+      detailEn:'FastAPI service and Angular console for face extraction, identity verification, liveness checks, object detection and image/video analysis. It is validated with synthetic data in controlled environments before any use with real people.',
+      noteEs:'Validación con datos sintéticos en entornos controlados.',
+      noteEn:'Validated with synthetic data in controlled environments.',
+      tags:['Biometrics','FastAPI','Computer vision']},
+    {id:'forcis',name:'Forcis',icon:'mic',group:'innovation',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'IA · voz a texto',categoryEn:'AI · speech to text',
+      summaryEs:'Conversión de audio a texto con reconocimiento de voz.',
+      summaryEn:'Audio-to-text conversion with speech recognition.',
+      detailEs:'Servicio en Python que convierte audio en texto con modelos de reconocimiento de voz como Whisper.',
+      detailEn:'Python service that turns audio into text with speech-recognition models such as Whisper.',
+      noteEs:'Transcripción con modelos como Whisper.',
+      noteEn:'Transcription with models such as Whisper.',
+      tags:['Speech to text','Whisper','Python']},
+    {id:'poseidon',name:'Poseidon',icon:'speaker',group:'innovation',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'IA · texto a voz',categoryEn:'AI · text to speech',
+      summaryEs:'Conversión de texto a voz con síntesis neuronal.',
+      summaryEn:'Text-to-speech conversion with neural synthesis.',
+      detailEs:'Servicio en Python que convierte texto en audio con modelos TTS abiertos como Piper.',
+      detailEn:'Python service that turns text into audio with open TTS models such as Piper.',
+      noteEs:'Síntesis con modelos TTS abiertos como Piper.',
+      noteEn:'Synthesis with open TTS models such as Piper.',
+      tags:['Text to speech','Piper','Python']},
+    {id:'loki',name:'Loki',icon:'wave',group:'innovation',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'IA · clonación de voz',categoryEn:'AI · voice cloning',
+      summaryEs:'Clonación de voz a partir de audios de ejemplo.',
+      summaryEn:'Voice cloning from sample recordings.',
+      detailEs:'Servicio en Python que clona una voz a partir de audios de ejemplo con modelos como XTTS u OpenVoice sobre PyTorch. Su uso requiere el consentimiento de la persona cuya voz se clona.',
+      detailEn:'Python service that clones a voice from sample recordings with models such as XTTS or OpenVoice on PyTorch. It requires the consent of the person whose voice is cloned.',
+      noteEs:'Modelos XTTS u OpenVoice sobre PyTorch.',
+      noteEn:'XTTS or OpenVoice models on PyTorch.',
+      tags:['Voice cloning','PyTorch','Python']},
+    {id:'thot',name:'Thot',icon:'scan',group:'innovation',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'IA · OCR de documentos',categoryEn:'AI · document OCR',
+      summaryEs:'Reconocimiento de texto en imágenes y archivos PDF.',
+      summaryEn:'Text recognition for images and PDF files.',
+      detailEs:'Servicio en Python de OCR para imágenes y PDF con Tesseract o PaddleOCR, y extracción de contenido de PDF con PyMuPDF.',
+      detailEn:'Python OCR service for images and PDFs using Tesseract or PaddleOCR, with PDF content extraction through PyMuPDF.',
+      noteEs:'OCR con Tesseract o PaddleOCR y PyMuPDF.',
+      noteEn:'OCR with Tesseract or PaddleOCR and PyMuPDF.',
+      tags:['OCR','PDF','Python']},
+    {id:'fitness',name:'Fitness',icon:'pulse',group:'innovation',stage:'dev',slot:0,menu:false,footer:false,
+      categoryEs:'Wellness · visualización 3D',categoryEn:'Wellness · 3D visualization',
+      summaryEs:'Experiencia mobile-first para mediciones, evolución corporal y avatar 3D.',
+      summaryEn:'Mobile-first experience for measurements, body progress and a 3D avatar.',
+      detailEs:'Frontend React/TypeScript y API FastAPI para registrar mediciones, visualizar la evolución corporal con un avatar 3D y explorar escenarios de hábitos y actividad. Las proyecciones son orientativas y no sustituyen un diagnóstico médico.',
+      detailEn:'React/TypeScript frontend and FastAPI API to record measurements, visualize body progress with a 3D avatar and explore habit and activity scenarios. Projections are indicative and do not replace a medical diagnosis.',
+      noteEs:'Mediciones, avatar 3D y escenarios de hábitos.',
+      noteEn:'Measurements, 3D avatar and habit scenarios.',
+      tags:['3D','Wellness','FastAPI']}
   ];
 
-  const PRODUCT_ICON_NAMES = {
-    hefesto: 'grid', peitho: 'chart', helios: 'eye', tyr: 'shield', afrodita: 'link',
-    mercurio: 'receipt', fitness: 'pulse', mnemosine: 'spark'
+  const STAGES = {
+    release: {es:'V1 cerrada', en:'V1 complete'},
+    dev: {es:'En desarrollo', en:'In development'}
   };
-  function productIcon(product) {
-    const name = PRODUCT_ICON_NAMES[product.id] || 'grid';
-    return '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-' + name + '"></use></svg>';
-  }
+
+  const SERVICES = [
+    ['ai-build', 'Desarrollo con Mnemosine y agentes de IA', 'Development with Mnemosine and AI agents'],
+    ['custom-software', 'Software a medida', 'Custom software'],
+    ['b2b-api', 'API B2B', 'B2B API'],
+    ['mcp-ai', 'MCP e IA aplicada', 'MCP and applied AI'],
+    ['system-integration', 'Integración de sistemas', 'System integration'],
+    ['custom-interface', 'Interfaz propia', 'Purpose-built interface'],
+    ['modernization', 'Modernización', 'Modernization']
+  ];
 
   const COPY = {
     es: {
-      'nav.products':'Productos','nav.platforms':'Plataformas','nav.developers':'Desarrolladores','nav.docs':'Documentación','nav.pricing':'Precios',
-      'nav.contact':'Contacto','nav.access':'Acceso','nav.cases':'Casos','nav.status':'Estado',
-      'mega.eyebrow':'ECOSISTEMA ECUAPP','mega.title':'Una solución para cada reto.','mega.text':'Productos especializados que comparten una misma visión de ingeniería.','mega.link':'Explorar el ecosistema',
-      'hero.kicker':'TECNOLOGÍA CONECTADA · CRECIMIENTO CONTINUO','hero.title':'La infraestructura digital para la evolución de tu empresa.','hero.subtitle':'Un ecosistema de productos, plataformas y servicios que conecta tus operaciones y abre nuevas posibilidades.','hero.primary':'Explorar productos','hero.secondary':'Solicitar una conversación','hero.meta1':'Ingeniería de producto','hero.meta2':'APIs e integraciones','hero.meta3':'Hecho en Ecuador',
-      'hero.core':'ECUAPP','hero.coreSub':'Product engineering','hero.caption':'Selecciona cualquier producto del diagrama para conocer su propósito y etapa documentada.',
-      'trust.title':'CÓMO TRABAJAMOS','trust.1':'Arquitectura con criterio','trust.2':'Seguridad desde el diseño','trust.3':'Evolución medible','trust.4':'Transparencia de alcance',
-      'catalog.eyebrow':'PORTAFOLIO DE PRODUCTOS','catalog.title':'Tecnología con una misión clara.','catalog.text':'Cada iniciativa tiene su propio alcance y madurez. Mostramos lo que está documentado y diferenciamos el desarrollo de la disponibilidad productiva.','filter.all':'Todos','filter.business':'Negocio','filter.platform':'Plataformas','filter.innovation':'Innovación','catalog.note':'Las etiquetas indican la etapa de madurez actual; no representan disponibilidad comercial ni compromisos de entrega.','details':'Ver detalles','count':'iniciativas',
-      'solutions.eyebrow':'CAPACIDADES','solutions.title':'Diseñamos alrededor de tu operación.','solutions.text':'No imponemos una plantilla. Entendemos el problema, definimos la arquitectura adecuada y construimos una solución que pueda evolucionar.','service.1':'Software a medida','service.1d':'Aplicaciones, sistemas internos y herramientas creadas para tus procesos y reglas de negocio.','service.2':'Plataformas web','service.2d':'Portales, paneles operativos, aplicaciones empresariales y productos digitales adaptables.','service.3':'APIs e integraciones','service.3d':'Contratos claros, interoperabilidad, automatización y comunicación entre servicios.','service.4':'Inteligencia artificial','service.4d':'Agentes, procesamiento de información y capacidades inteligentes con controles explícitos.','service.5':'Modernización','service.5d':'Evolución de sistemas existentes, arquitectura, rendimiento, seguridad y mantenibilidad.','service.6':'Ingeniería de producto','service.6d':'Descubrimiento, prototipos, validación técnica y construcción iterativa de productos propios.',
-      'dev.eyebrow':'CENTRO PARA DESARROLLADORES','dev.title':'Integra con contexto. Construye con claridad.','dev.text':'Explora los contratos, solicita un entorno de evaluación y conoce los criterios de seguridad antes de conectar tus sistemas. La muestra de código es ilustrativa: no representa un endpoint activo.','dev.b1':'Versionado y contratos explícitos','dev.b2':'Permisos mínimos y separación de entornos','dev.b3':'Documentación y soporte por producto','dev.docs':'Explorar documentación','dev.copy':'Copiar ejemplo','dev.copied':'Ejemplo copiado','dev.sample':'Ejemplo ilustrativo · no es una API activa',
-      'status.eyebrow':'TRANSPARENCIA OPERATIVA','status.title':'Estado conocido, sin promesas ficticias.','status.text':'Publicamos la etapa documentada de cada iniciativa. No mostramos indicadores simulados como si fueran telemetría real.','status.product':'Producto','status.stage':'Etapa documentada','status.note':'Nota','status.noSla':'SLA público aún no publicado','status.noSlaText':'EcuApp todavía no publica compromisos contractuales de disponibilidad (SLA), objetivos SLO, porcentaje de uptime ni un canal de incidentes para este catálogo. Se publicarán cuando existan servicios desplegados, mediciones verificables, ventanas de mantenimiento y procesos operativos aprobados.','status.review':'Revisión de información: 16 nov 2026','status.link':'Solicitar ficha técnica',
-      'cases.eyebrow':'DISEÑO · INGENIERÍA · APRENDIZAJE','cases.title':'Decisiones de ingeniería detrás de cada producto.','cases.text':'Compartimos retos y decisiones técnicas verificables. Son casos de desarrollo internos, no testimonios ni resultados atribuidos a clientes.','case.1':'Hefesto · Operación comercial','case.1d':'Unificar inventario, compras, ventas y controles operativos sin perder trazabilidad ni permisos por contexto de negocio.','case.2':'Helios · Visión por computador','case.2d':'Organizar servicios biométricos versionados con límites de uso, protección de datos y validaciones especializadas pendientes.','case.3':'Afrodita · Canales empresariales','case.3d':'Preparar una arquitectura extensible para servicios oficiales de Meta, distinguiendo los adaptadores técnicos de una integración real.','case.4':'Fitness · Experiencia y privacidad','case.4d':'Separar mediciones, cálculos y proyecciones, con privacidad por defecto y procesamiento local como principios de diseño.','case.note':'No publicamos nombres de clientes, porcentajes de mejora, volúmenes ni ahorros sin evidencia autorizada y reproducible. Las pruebas internas no equivalen a resultados de producción.',
-      'pricing.eyebrow':'MODALIDADES DE TRABAJO','pricing.title':'La inversión correcta empieza por entender el reto.','pricing.text':'Cada proyecto tiene requisitos distintos. Definimos una modalidad y una propuesta después de comprender alcance, entorno, riesgos y responsabilidades operativas.','pricing.1':'Exploración','pricing.1tag':'PRIMER PASO','pricing.1price':'A conversar','pricing.1d':'Para evaluar una idea, un producto o una integración antes de comprometer una implementación.','pricing.2':'Implementación','pricing.2tag':'PRODUCTO E INTEGRACIÓN','pricing.2price':'A cotizar','pricing.2d':'Para organizaciones que requieren software a medida, APIs, automatización o integración entre sistemas.','pricing.3':'Acompañamiento','pricing.3tag':'EVOLUCIÓN CONTINUA','pricing.3price':'Por acuerdo','pricing.3d':'Para productos que requieren mantenimiento, mejoras, observabilidad o evolución técnica.','pricing.note':'No publicamos precios ficticios ni afirmamos que todos los productos estén disponibles para contratación inmediata. Los precios, niveles de servicio, límites de uso y soporte se documentan en una propuesta o contrato aprobado.',
-      'contact.eyebrow':'HABLEMOS DE TU PROYECTO','contact.title':'Convirtamos un reto real en una solución útil.','contact.text':'Cuéntanos qué quieres resolver. Revisaremos el contexto, el producto adecuado y los siguientes pasos posibles.','contact.email':'Correo directo','form.title':'Iniciar una conversación','form.name':'Nombre','form.email':'Correo corporativo','form.company':'Organización','form.product':'Producto o servicio','form.environment':'Entorno de interés','form.usecase':'Cuéntanos el caso de uso','form.consent':'Acepto que EcuApp utilice estos datos para responder a mi solicitud. No incluyas contraseñas, tokens ni claves privadas.','form.submit':'Preparar solicitud','form.note':'Se abrirá tu aplicación de correo con un borrador. No se crean cuentas ni se emiten credenciales automáticamente.','form.feedback':'Se preparará un correo para que lo revises y envíes.',
-      'footer.tagline':'Infraestructura digital para avanzar con confianza.','footer.country':'Diseñado y desarrollado en Ecuador.','footer.company':'Empresa','footer.products':'Productos','footer.resources':'Recursos','footer.rights':'Todos los derechos reservados.',
-      'search.title':'Buscar en EcuApp','search.placeholder':'Busca productos, tecnologías, documentación...','search.hint':'Escribe para buscar en el ecosistema.','search.empty':'No encontramos coincidencias. Prueba con otro término.','search.products':'Producto','search.section':'Sección','modal.stage':'Etapa','modal.contact':'Consultar sobre este producto','toast.copied':'Copiado al portapapeles','toast.copyError':'No se pudo copiar automáticamente. Selecciona el texto manualmente.','skip':'Saltar al contenido','backTop':'Volver arriba','mobileMenu':'Abrir menú','close':'Cerrar'
+      'skip':'Saltar al contenido','backTop':'Volver arriba','close':'Cerrar','menu.open':'Abrir menú','menu.close':'Cerrar menú',
+      'theme.change':'Cambiar tema','theme.light':'Cambiar a tema claro','theme.dark':'Cambiar a tema oscuro',
+      'toast.copied':'Copiado al portapapeles','toast.copyError':'No se pudo copiar automáticamente. Selecciona el texto manualmente.',
+
+      'nav.products':'Productos','nav.platforms':'Servicios','nav.company':'Empresa','nav.developers':'Desarrolladores','nav.pricing':'Precios',
+      'nav.contact':'Contacto','nav.status':'Estado','nav.cases':'Casos','nav.process':'Cómo construimos',
+
+      'mega.eyebrow':'ECOSISTEMA ECUAPP','mega.title':'Una solución para cada reto.','mega.text':'Productos propios construidos con Mnemosine, cada uno con su versión publicada.','mega.link':'Ver todo el portafolio ↗',
+      'mega.featureEyebrow':'PLATAFORMA CENTRAL','mega.featureText':'Analiza, prevé y previsualiza cada proyecto antes de construirlo.','mega.featureLink':'Ver cómo funciona ↗',
+      'mega.platformEyebrow':'CAPACIDADES','mega.platformTitle':'Ingeniería para conectar procesos.','mega.platformText':'Servicios modulares para crear, integrar y evolucionar tecnología.',
+      'mega.ai':'Desarrollo con agentes de IA','mega.aiDesc':'Proyectos a medida con Mnemosine','mega.custom':'Software a medida','mega.customDesc':'Aplicaciones y sistemas',
+      'mega.apis':'APIs B2B y MCP','mega.apisDesc':'Conexión sistema a sistema','mega.modern':'Integración con lo existente','mega.modernDesc':'ERP, CRM y plataformas externas',
+      'mega.statusEyebrow':'PORTAFOLIO','mega.status':'Estado de cada producto','mega.statusDesc':'Qué tiene V1 cerrada y qué está en desarrollo.','mega.statusLink':'Consultar estado ↗',
+
+      'hero.kicker':'STARTUP ECUATORIANA · SOFTWARE A MEDIDA · AGENTES DE IA',
+      'hero.titlePrefix':'Software a medida para tu operación.','hero.titleHighlight':'Diseñado antes de escribirse.',
+      'hero.subtitle':'Somos una startup ecuatoriana que crea productos propios y desarrolla software para otras empresas. Con Mnemosine, nuestra plataforma de agentes de IA, analizamos y previsualizamos cada sistema —base de datos, backend y frontend— antes de construirlo.',
+      'hero.primary':'Hablemos de tu proyecto','hero.secondary':'Conoce Mnemosine',
+      'hero.meta1':'Software a medida','hero.meta2':'Agentes de IA · Mnemosine','hero.meta3':'APIs B2B · MCP',
+      'hero.visual':'Diagrama interactivo del ecosistema EcuApp','hero.coreSub':'Impulsado por Mnemosine','hero.copy':'Copiar ejemplo',
+      'hero.caption':'Productos propios y soluciones a medida, construidos sobre Mnemosine.',
+
+      'trust.title':'PRINCIPIOS','trust.1':'Arquitectura con criterio','trust.2':'Seguridad desde el diseño','trust.3':'Evolución medible','trust.4':'Transparencia de alcance',
+
+      'mnemo.eyebrow':'MNEMOSINE · LA TECNOLOGÍA CENTRAL DE ECUAPP',
+      'mnemo.title':'Vemos tu software completo antes de escribir una línea de código.',
+      'mnemo.text':'Mnemosine es la plataforma con la que EcuApp crea cada proyecto a medida. Sus agentes de IA trabajan sobre una memoria compartida del proyecto: analizan requisitos, prevén dependencias y riesgos, y previsualizan la base de datos, el backend y el frontend antes del desarrollo.',
+      'mnemo.claim':'Los errores se detectan en el diseño, no en producción.',
+      'mnemo.cta':'Construir mi proyecto con Mnemosine',
+      'mnemo.p1':'Analiza','mnemo.p1d':'Requisitos, reglas, arquitectura y decisiones conectados en una sola memoria.',
+      'mnemo.p2':'Prevé','mnemo.p2d':'Dependencias, bloqueos y riesgos visibles antes de asignar la primera tarea.',
+      'mnemo.p3':'Previsualiza','mnemo.p3d':'Base de datos, backend y frontend revisados antes de construirlos.',
+      'mnemo.tabs':'Vistas de Mnemosine',
+      'mnemo.tab1':'Memoria','mnemo.tab2':'Ruta de trabajo','mnemo.tab3':'Base de datos','mnemo.tab4':'Contratos','mnemo.tab5':'Agentes de IA','mnemo.tab6':'Producción',
+      'mnemo.step1':'Todo el proyecto, conectado.','mnemo.step1d':'Requisitos, arquitectura, tablas, reglas, pruebas y tareas forman un grafo que los agentes consultan antes de actuar.',
+      'mnemo.step2':'Cada tarea, en el orden correcto.','mnemo.step2d':'Mnemosine ordena el trabajo por dependencias: primero lo que otras tareas necesitan y, entre lo disponible, lo que más trabajo desbloquea.',
+      'mnemo.step3':'La base de datos, antes de la primera migración.','mnemo.step3d':'Tablas, campos y relaciones se revisan en un diagrama interactivo antes de escribir código.',
+      'mnemo.step4':'Backend y frontend definidos por contrato.','mnemo.step4d':'Análisis, arquitectura, contratos de API, eventos y esquemas quedan documentados como parte del proyecto.',
+      'mnemo.step5':'Agentes de IA que entregan cambios revisables.','mnemo.step5d':'Los agentes trabajan por MCP, API directa o de forma autónoma, y entregan cada tarea como un pull request con pruebas automáticas.',
+      'mnemo.step6':'Un camino a producción medible.','mnemo.step6d':'Cada versión avanza por preparación, plan, desarrollo, verificación, ambientes y publicación, con criterios comprobables.',
+      'mnemo.screen1':'Grafo de conocimiento','mnemo.screen2':'Ruta de trabajo por dependencias','mnemo.screen3':'Diagrama de base de datos','mnemo.screen4':'Arquitectura y contratos','mnemo.screen5':'Conexión de agentes','mnemo.screen6':'Camino a producción',
+      'mnemo.connectLabel':'SE CONECTA CON','mnemo.connect2':'API directa','mnemo.connect3':'Agentes autónomos',
+
+      'catalog.eyebrow':'PORTAFOLIO DE PRODUCTOS','catalog.title':'Productos propios, construidos con Mnemosine.',
+      'catalog.text':'Cada producto avanza por versiones. Los que ya cerraron su V1 lo indican; el resto está en desarrollo.',
+      'filter.label':'Filtrar productos','filter.all':'Todos','filter.business':'Gestión','filter.platform':'Plataformas','filter.innovation':'IA e innovación',
+      'count':'productos','details':'Ver detalles','code':'Ver código',
+
+      'solutions.eyebrow':'SERVICIOS','solutions.title':'Construimos la pieza que tu operación necesita.',
+      'solutions.text':'Partimos de tus flujos, sistemas y restricciones. Con Mnemosine previsualizamos cada pieza —interfaz, API, MCP o automatización— antes de construirla.',
+      'service.1':'Software a medida','service.1d':'Aplicaciones y sistemas internos creados para tus procesos y reglas de negocio.',
+      'service.2':'Desarrollo con agentes de IA','service.2d':'Proyectos planificados, previsualizados y construidos con Mnemosine y agentes de IA supervisados.',
+      'service.3':'APIs B2B','service.3d':'Contratos y servicios para intercambiar datos entre tus sistemas y los de tus socios.',
+      'service.4':'MCP e IA aplicada','service.4d':'Capacidades para herramientas y agentes autorizados, con permisos y alcance definidos.',
+      'service.5':'Integración de sistemas','service.5d':'Adaptadores para ERP, CRM, servicios internos y plataformas de terceros.',
+      'service.6':'Modernización y evolución','service.6d':'Mejoras graduales para mantener, ampliar y conectar la tecnología que ya utilizas.',
+      'service.action':'Consultar este servicio ↗',
+
+      'process.eyebrow':'CÓMO CONSTRUIMOS','process.title':'Cinco etapas, una sola memoria.',
+      'process.text':'Cada proyecto recorre el mismo camino. Mnemosine conserva el contexto de una etapa a la siguiente, para que nada se pierda entre el diseño y el código.',
+      'process.1':'Descubrir','process.1d':'Entendemos el negocio, los usuarios, los procesos y el problema real.','process.1m':'Requisitos y reglas entran a la memoria del proyecto.',
+      'process.2':'Diseñar','process.2d':'Definimos producto, experiencia, arquitectura, datos y seguridad.','process.2m':'Base de datos, backend y frontend se previsualizan.',
+      'process.3':'Construir','process.3d':'Desarrollamos frontend, backend, APIs e integraciones por módulos.','process.3m':'Agentes de IA siguen la ruta de trabajo por dependencias.',
+      'process.4':'Validar','process.4d':'Probamos funcionalidad, rendimiento, accesibilidad y seguridad.','process.4m':'Cada entrega pasa por pruebas automáticas y criterios verificables.',
+      'process.5':'Evolucionar','process.5d':'Medimos, aprendemos, mantenemos y añadimos nuevas capacidades.','process.5m':'La memoria conserva el contexto para cada nueva versión.',
+
+      'story.eyebrow':'HEFESTO · V1 CERRADA','story.title':'Así toma forma un sistema hecho para operar.',
+      'story.text':'Hefesto es nuestro ERP de gestión empresarial e inventario, construido con Mnemosine. Explora tres de sus vistas: operaciones, inventario e integraciones.',
+      'story.tabs':'Vistas de Hefesto','story.tab1':'Vista general','story.tab2':'Inventario','story.tab3':'Integraciones',
+      'story.detailKicker':'HEFESTO / OPERACIÓN COMERCIAL',
+      'story.step1':'Una vista clara para cada tarea.','story.step1d':'Paneles y flujos que traducen el trabajo diario en una experiencia propia.',
+      'story.step2':'Inventario conectado a la operación.','story.step2d':'Productos, existencias y movimientos dentro del contexto de cada sucursal.',
+      'story.step3':'Conexiones pensadas para tu ecosistema.','story.step3d':'APIs B2B y webhooks para adaptar el intercambio de datos a cada sistema.',
+      'story.screen1':'Mapa de operaciones','story.screen2':'Control de inventario','story.screen3':'Conexiones y webhooks',
+
+      'brand.eyebrow':'QUIÉNES SOMOS · STARTUP ECUATORIANA','brand.title':'Pensamos como startup. Construimos con disciplina de ingeniería.',
+      'brand.text':'EcuApp es una startup tecnológica de Ecuador. Creamos productos propios y desarrollamos software a medida para otras organizaciones, con Mnemosine como base de cada proyecto: velocidad para convertir ideas en producto y criterio para que ese producto pueda crecer.',
+      'brand.factProducts':'productos propios','brand.factReleased':'con V1 cerrada','brand.factCountry':'startup de Ecuador','brand.factAiValue':'IA','brand.factAi':'en cada proyecto',
+      'brand.missionLabel':'01 / MISIÓN','brand.mission':'Hacer que la tecnología responda a la operación real.',
+      'brand.missionText':'Diseñamos soluciones digitales útiles, seguras e interoperables para resolver procesos, conectar sistemas y evolucionar con claridad.',
+      'brand.visionLabel':'02 / VISIÓN','brand.vision':'Ser el socio de ingeniería que crece junto a cada empresa.',
+      'brand.visionText':'Queremos que las organizaciones de Ecuador y la región nos elijan para adaptar, conectar y hacer evolucionar su ecosistema digital.',
+      'brand.principlesLabel':'MENTALIDAD STARTUP','brand.principles':'Curiosidad · Velocidad · Criterio · Responsabilidad · Constancia',
+      'founder.eyebrow':'FUNDADOR Y DESARROLLADOR',
+      'founder.text':'Ingeniero de sistemas y máster en Inteligencia Artificial, con más de 8 años desarrollando software. Diseña y desarrolla cada producto de EcuApp, desde la arquitectura hasta la operación.',
+      'founder.profile':'Ver perfil profesional',
+
+      'dev.eyebrow':'INGENIERÍA PARA SISTEMAS Y EQUIPOS','dev.title':'Conecta personas, sistemas y agentes.',
+      'dev.text':'Diseñamos APIs B2B, MCP e integraciones alrededor de tu arquitectura, tus permisos y tu operación.',
+      'dev.b1':'Contratos y versiones explícitas','dev.b2':'Permisos definidos por caso de uso','dev.b3':'Interfaces que conviven con tus sistemas',
+      'dev.docs':'Diseñar una integración','dev.tabs':'Ejemplos conceptuales de integración','dev.tabApi':'API B2B','dev.tabMcp':'MCP','dev.tabInterface':'Interfaz',
+      'dev.sample':'Ejemplo conceptual','dev.copy':'Copiar ejemplo',
+      'stack.eyebrow':'STACK TECNOLÓGICO','stack.title':'Elegimos la herramienta según el problema.',
+      'stack.languages':'Lenguajes','stack.backend':'Backend y datos','stack.ai':'IA y agentes','stack.agents':'Agentes de IA',
+
+      'status.eyebrow':'ESTADO DEL PORTAFOLIO','status.title':'Cada producto, en su versión real.',
+      'status.text':'Un producto se marca con V1 cerrada cuando termina su primera versión. Hasta entonces, está en desarrollo.',
+      'status.product':'Producto','status.stage':'Versión','status.note':'Enfoque actual',
+      'status.summaryEyebrow':'RESUMEN','status.summaryTitle':'Productos con V1 cerrada','status.summaryText':'El resto del portafolio está en desarrollo y avanza con Mnemosine.',
+      'status.reviewEyebrow':'ACTUALIZACIÓN','status.review':'Revisión: 7 dic 2026','status.reviewText':'La versión de cada producto se actualiza a medida que avanza su desarrollo.',
+      'status.link':'Solicitar ficha técnica ↗',
+      'status.footnote':'Las versiones describen el avance de ingeniería de cada producto, no su disponibilidad comercial. Los ejemplos de código son conceptuales, y no publicamos datos de clientes, uptime ni SLA sin un acuerdo y evidencia verificable.',
+
+      'cases.eyebrow':'DISEÑO · INGENIERÍA · APRENDIZAJE','cases.title':'Decisiones de ingeniería detrás de cada producto.',
+      'cases.text':'Retos reales y las decisiones técnicas con las que los resolvimos.',
+      'case.0':'Mnemosine · Ingeniería con agentes de IA','case.0d':'Dar a los agentes de IA memoria, contexto y una ruta de trabajo verificable para construir software sin perder el hilo del proyecto.',
+      'case.0a':'Grafo de memoria con requisitos, arquitectura, tablas, reglas y pruebas.','case.0b':'Tareas ordenadas por dependencias y entregadas como pull requests con CI.','case.0c':'Agentes conectados por MCP, API directa o modo autónomo; V1 cerrada.',
+      'case.1':'Hefesto · Operación comercial','case.1d':'Unificar inventario, compras, ventas y controles operativos sin perder trazabilidad ni permisos por contexto de negocio.',
+      'case.1a':'Frontend React/Vite y API Spring Boot sobre PostgreSQL.','case.1b':'Permisos por operación, negocio y sucursal.','case.1c':'V1 cerrada: catálogo, inventario, compras, ventas, roles y auditoría.',
+      'case.2':'Helios · Visión por computador','case.2d':'Organizar servicios biométricos versionados con límites de uso, protección de datos y validaciones especializadas.',
+      'case.2a':'FastAPI, worker de análisis y consola Angular.','case.2b':'Pruebas con material sintético y voluntarios internos con consentimiento.','case.2c':'En desarrollo, validado en entornos controlados.',
+      'case.3':'Afrodita · Canales empresariales','case.3d':'Preparar una arquitectura extensible para los servicios oficiales de Meta, con adaptadores intercambiables por canal.',
+      'case.3a':'Contratos y adaptadores intercambiables.','case.3b':'Aislamiento multi-tenant y resiliencia como criterios de diseño.','case.3c':'En desarrollo, con código fuente público.',
+      'case.4':'Fitness · Experiencia y privacidad','case.4d':'Separar mediciones, cálculos y proyecciones, con privacidad por defecto y procesamiento local como principios de diseño.',
+      'case.4a':'Frontend React/TypeScript y API FastAPI separados.','case.4b':'Contratos versionados y consentimiento.','case.4c':'En desarrollo: cuentas, avatar 3D y proyecciones.',
+
+      'pricing.eyebrow':'MODALIDADES DE TRABAJO','pricing.title':'La inversión correcta empieza por entender el reto.',
+      'pricing.text':'Cada proyecto tiene requisitos distintos. Definimos una modalidad y una propuesta después de comprender alcance, entorno, riesgos y responsabilidades operativas.',
+      'pricing.1tag':'PRIMER PASO','pricing.1':'Exploración','pricing.1price':'A conversar','pricing.1d':'Para evaluar una idea, un producto o una integración antes de comprometer una implementación.',
+      'pricing.1a':'Entendimiento del caso de uso','pricing.1b':'Revisión inicial de viabilidad','pricing.1c':'Recomendación de siguientes pasos','pricing.1cta':'Consultar modalidad ↗',
+      'pricing.2tag':'PRODUCTO E INTEGRACIÓN','pricing.2':'Implementación','pricing.2price':'A cotizar','pricing.2d':'Para organizaciones que requieren software a medida, APIs, automatización o integración entre sistemas.',
+      'pricing.2a':'Plan y previsualización con Mnemosine','pricing.2b':'Hitos, validación y documentación','pricing.2c':'Plan de soporte según contrato','pricing.2cta':'Solicitar propuesta ↗',
+      'pricing.3tag':'EVOLUCIÓN CONTINUA','pricing.3':'Acompañamiento','pricing.3price':'Por acuerdo','pricing.3d':'Para productos que requieren mantenimiento, mejoras, observabilidad o evolución técnica.',
+      'pricing.3a':'Backlog y prioridades compartidas','pricing.3b':'Mantenimiento y mejoras iterativas','pricing.3c':'Métricas acordadas según alcance','pricing.3cta':'Hablar con el equipo ↗',
+
+      'contact.eyebrow':'HABLEMOS DE TU PROYECTO','contact.title':'Convirtamos un reto real en una solución útil.',
+      'contact.text':'Cuéntanos qué quieres resolver. Revisaremos el contexto, el producto adecuado y los siguientes pasos posibles.',
+      'contact.email':'Correo directo','contact.founder':'Fundador','contact.location':'Ecuador · Startup tecnológica',
+      'form.title':'Iniciar una conversación','form.name':'Nombre','form.email':'Correo corporativo','form.company':'Organización','form.product':'Producto o servicio',
+      'form.environment':'Entorno de interés','form.usecase':'Cuéntanos el caso de uso',
+      'form.consent':'Acepto que EcuApp utilice estos datos para responder a mi solicitud. No incluyas contraseñas, tokens ni claves privadas.',
+      'form.submit':'Preparar solicitud ↗','form.note':'Se abrirá tu aplicación de correo con un borrador listo para enviar.','form.feedback':'Se preparará un correo para que lo revises y envíes.',
+      'form.namePlaceholder':'Nombre y apellido','form.emailPlaceholder':'nombre@empresa.com','form.companyPlaceholder':'Empresa (opcional)','form.usecasePlaceholder':'¿Qué proceso quieres resolver? ¿Qué sistemas participan?',
+      'form.envDiscovery':'Exploración / asesoría','form.envSandbox':'Evaluación / sandbox','form.envImplementation':'Implementación','form.envSupport':'Soporte / evolución',
+      'form.general':'Consulta general','form.services':'Servicios','form.products':'Productos EcuApp',
+
+      'footer.tagline':'Startup ecuatoriana de software a medida, impulsada por Mnemosine.','footer.founder':'Fundada y desarrollada por',
+      'footer.country':'Diseñado y desarrollado en Ecuador.','footer.company':'Empresa','footer.products':'Productos','footer.resources':'Recursos',
+      'footer.about':'Quiénes somos','footer.allProducts':'Ver todos ↗','footer.founderLink':'Fundador','footer.startup':'Startup tecnológica ecuatoriana.','footer.rights':'Todos los derechos reservados.',
+
+      'modal.stage':'Versión','modal.access':'Solicitar acceso de evaluación','modal.contact':'Consultar sobre este producto','modal.section':'Verlo en acción',
+
+      'credentials.eyebrow':'ACCESO CONTROLADO','credentials.title':'Solicita acceso a un producto EcuApp.',
+      'credentials.description':'La solicitud se revisa según el producto, la organización y el caso de uso. EcuApp confirmará las opciones disponibles. Nunca compartas contraseñas ni tokens por correo.',
+      'credentials.email':'Correo corporativo','credentials.organization':'Organización','credentials.product':'Producto',
+      'credentials.role':'Perfil de acceso solicitado','credentials.roleEvaluation':'Evaluación técnica','credentials.roleDeveloper':'Desarrollador / integración',
+      'credentials.roleBusiness':'Usuario empresarial','credentials.rolePartner':'Socio / proveedor','credentials.purpose':'Propósito y alcance',
+      'credentials.purposePlaceholder':'Describe qué necesitas evaluar o integrar. No incluyas secretos.',
+      'credentials.consent':'Autorizo que EcuApp use estos datos para revisar y responder mi solicitud.',
+      'credentials.submit':'Preparar solicitud de acceso','credentials.note':'Se abrirá un borrador de correo que podrás revisar antes de enviarlo.',
+      'credentials.feedback':'Se preparará un correo para que lo revises y envíes.'
     },
     en: {
-      'nav.products':'Products','nav.platforms':'Platforms','nav.developers':'Developers','nav.docs':'Documentation','nav.pricing':'Pricing',
-      'nav.contact':'Contact','nav.access':'Access','nav.cases':'Cases','nav.status':'Status',
-      'mega.eyebrow':'ECUAPP ECOSYSTEM','mega.title':'A solution for every challenge.','mega.text':'Specialized products sharing one engineering vision.','mega.link':'Explore the ecosystem',
-      'hero.kicker':'CONNECTED TECHNOLOGY · CONTINUOUS GROWTH','hero.title':'Digital infrastructure for your company’s evolution.','hero.subtitle':'A connected ecosystem of products, platforms and services that brings operations together and opens new possibilities.','hero.primary':'Explore products','hero.secondary':'Start a conversation','hero.meta1':'Product engineering','hero.meta2':'APIs and integrations','hero.meta3':'Built in Ecuador',
-      'hero.core':'ECUAPP','hero.coreSub':'Product engineering','hero.caption':'Select any product in the diagram to learn about its purpose and documented stage.',
-      'trust.title':'HOW WE WORK','trust.1':'Thoughtful architecture','trust.2':'Security by design','trust.3':'Measurable evolution','trust.4':'Transparent scope',
-      'catalog.eyebrow':'PRODUCT PORTFOLIO','catalog.title':'Technology with a clear purpose.','catalog.text':'Each initiative has its own scope and maturity. We show what is documented and distinguish development from production availability.','filter.all':'All','filter.business':'Business','filter.platform':'Platforms','filter.innovation':'Innovation','catalog.note':'Labels indicate the current maturity stage; they do not represent commercial availability or delivery commitments.','details':'View details','count':'initiatives',
-      'solutions.eyebrow':'CAPABILITIES','solutions.title':'We design around your operations.','solutions.text':'We do not force a template. We understand the problem, define a suitable architecture and build a solution that can evolve.','service.1':'Custom software','service.1d':'Applications, internal systems and tools tailored to your processes and business rules.','service.2':'Web platforms','service.2d':'Portals, operations dashboards, business applications and adaptable digital products.','service.3':'APIs and integrations','service.3d':'Clear contracts, interoperability, automation and communication between services.','service.4':'Applied AI','service.4d':'Agents, information processing and intelligent capabilities with explicit controls.','service.5':'Modernization','service.5d':'Evolution of existing systems, architecture, performance, security and maintainability.','service.6':'Product engineering','service.6d':'Discovery, prototypes, technical validation and iterative development of digital products.',
-      'dev.eyebrow':'DEVELOPER CENTER','dev.title':'Integrate with context. Build with clarity.','dev.text':'Explore contracts, request an evaluation environment and understand security requirements before connecting your systems. The code sample is illustrative and does not represent an active endpoint.','dev.b1':'Explicit versioning and contracts','dev.b2':'Least privilege and environment separation','dev.b3':'Product-specific documentation and support','dev.docs':'Explore documentation','dev.copy':'Copy example','dev.copied':'Example copied','dev.sample':'Illustrative example · not an active API',
-      'status.eyebrow':'OPERATIONAL TRANSPARENCY','status.title':'Known status, no fictional promises.','status.text':'We publish each initiative’s documented stage. Simulated indicators are never presented as live telemetry.','status.product':'Product','status.stage':'Documented stage','status.note':'Note','status.noSla':'Public SLA not published yet','status.noSlaText':'EcuApp does not yet publish contractual availability commitments (SLA), service-level objectives (SLO), uptime percentages or an incident channel for this catalog. These will be published when deployed services, verifiable measurements, maintenance windows and approved operating processes exist.','status.review':'Information reviewed: Nov 16, 2026','status.link':'Request technical brief',
-      'cases.eyebrow':'DESIGN · ENGINEERING · LEARNING','cases.title':'Engineering decisions behind every product.','cases.text':'We share verifiable challenges and technical decisions. These are internal development cases, not testimonials or client-attributed outcomes.','case.1':'Hefesto · Business operations','case.1d':'Bring inventory, purchasing, sales and operational controls together without losing traceability or contextual permissions.','case.2':'Helios · Computer vision','case.2d':'Organize versioned biometric services with usage boundaries, data protection and specialist validations still pending.','case.3':'Afrodita · Business channels','case.3d':'Prepare an extensible architecture for official Meta services while distinguishing technical adapters from a live integration.','case.4':'Fitness · Experience and privacy','case.4d':'Separate measurements, calculations and projections, with privacy by default and local processing as design principles.','case.note':'We do not publish client names, improvement percentages, volumes or savings without authorized, reproducible evidence. Internal tests are not production outcomes.',
-      'pricing.eyebrow':'ENGAGEMENT MODELS','pricing.title':'The right investment starts with understanding the challenge.','pricing.text':'Every project has different requirements. We define an engagement model and proposal after understanding scope, environment, risks and operational responsibilities.','pricing.1':'Discovery','pricing.1tag':'FIRST STEP','pricing.1price':'Let’s discuss','pricing.1d':'For evaluating an idea, product or integration before committing to implementation.','pricing.2':'Implementation','pricing.2tag':'PRODUCT & INTEGRATION','pricing.2price':'Custom quote','pricing.2d':'For organizations requiring custom software, APIs, automation or systems integration.','pricing.3':'Ongoing partnership','pricing.3tag':'CONTINUOUS EVOLUTION','pricing.3price':'By agreement','pricing.3d':'For products requiring maintenance, improvements, observability or technical evolution.','pricing.note':'We do not publish fictional prices or claim every product is immediately available for purchase. Prices, service levels, usage limits and support are documented in an approved proposal or agreement.',
-      'contact.eyebrow':'LET’S DISCUSS YOUR PROJECT','contact.title':'Turn a real challenge into a useful solution.','contact.text':'Tell us what you want to solve. We will review the context, suitable product and possible next steps.','contact.email':'Direct email','form.title':'Start a conversation','form.name':'Name','form.email':'Business email','form.company':'Organization','form.product':'Product or service','form.environment':'Environment of interest','form.usecase':'Tell us about your use case','form.consent':'I agree that EcuApp may use this information to respond to my request. Do not include passwords, tokens or private keys.','form.submit':'Prepare request','form.note':'Your email application will open with a draft. No account is created and no credentials are issued automatically.','form.feedback':'An email draft will be prepared for you to review and send.',
-      'footer.tagline':'Digital infrastructure to move forward with confidence.','footer.country':'Designed and developed in Ecuador.','footer.company':'Company','footer.products':'Products','footer.resources':'Resources','footer.rights':'All rights reserved.',
-      'search.title':'Search EcuApp','search.placeholder':'Search products, technologies, documentation...','search.hint':'Type to search the ecosystem.','search.empty':'No matches found. Try another term.','search.products':'Product','search.section':'Section','toast.copied':'Copied to clipboard','toast.copyError':'Automatic copy failed. Select the text manually.','skip':'Skip to content','backTop':'Back to top','mobileMenu':'Open menu','close':'Close','details':'View details','count':'initiatives','modal.stage':'Stage','modal.contact':'Ask about this product'
+      'skip':'Skip to content','backTop':'Back to top','close':'Close','menu.open':'Open menu','menu.close':'Close menu',
+      'theme.change':'Toggle theme','theme.light':'Switch to light theme','theme.dark':'Switch to dark theme',
+      'toast.copied':'Copied to clipboard','toast.copyError':'Automatic copy failed. Select the text manually.',
+
+      'nav.products':'Products','nav.platforms':'Services','nav.company':'Company','nav.developers':'Developers','nav.pricing':'Pricing',
+      'nav.contact':'Contact','nav.status':'Status','nav.cases':'Cases','nav.process':'How we build',
+
+      'mega.eyebrow':'ECUAPP ECOSYSTEM','mega.title':'A solution for every challenge.','mega.text':'Our own products, built with Mnemosine, each with its published version.','mega.link':'See the full portfolio ↗',
+      'mega.featureEyebrow':'CORE PLATFORM','mega.featureText':'It analyzes, anticipates and previews every project before it is built.','mega.featureLink':'See how it works ↗',
+      'mega.platformEyebrow':'CAPABILITIES','mega.platformTitle':'Engineering to connect operations.','mega.platformText':'Modular services to build, integrate and evolve technology.',
+      'mega.ai':'Development with AI agents','mega.aiDesc':'Custom projects with Mnemosine','mega.custom':'Custom software','mega.customDesc':'Applications and systems',
+      'mega.apis':'B2B APIs and MCP','mega.apisDesc':'System-to-system connections','mega.modern':'Integration with existing systems','mega.modernDesc':'ERP, CRM and third-party platforms',
+      'mega.statusEyebrow':'PORTFOLIO','mega.status':'Status of every product','mega.statusDesc':'What has a complete V1 and what is in development.','mega.statusLink':'Check status ↗',
+
+      'hero.kicker':'ECUADORIAN STARTUP · CUSTOM SOFTWARE · AI AGENTS',
+      'hero.titlePrefix':'Custom software for your operations.','hero.titleHighlight':'Designed before it is written.',
+      'hero.subtitle':'We are an Ecuadorian startup that builds its own products and develops software for other businesses. With Mnemosine, our AI-agent platform, we analyze and preview every system —database, backend and frontend— before building it.',
+      'hero.primary':'Discuss your project','hero.secondary':'Meet Mnemosine',
+      'hero.meta1':'Custom software','hero.meta2':'AI agents · Mnemosine','hero.meta3':'B2B APIs · MCP',
+      'hero.visual':'Interactive diagram of the EcuApp ecosystem','hero.coreSub':'Powered by Mnemosine','hero.copy':'Copy example',
+      'hero.caption':'Our own products and custom solutions, built on Mnemosine.',
+
+      'trust.title':'PRINCIPLES','trust.1':'Thoughtful architecture','trust.2':'Security by design','trust.3':'Measurable evolution','trust.4':'Transparent scope',
+
+      'mnemo.eyebrow':'MNEMOSINE · ECUAPP’S CORE TECHNOLOGY',
+      'mnemo.title':'We see your whole software before writing a single line of code.',
+      'mnemo.text':'Mnemosine is the platform EcuApp uses to build every custom project. Its AI agents work on a shared project memory: they analyze requirements, anticipate dependencies and risks, and preview the database, backend and frontend before development.',
+      'mnemo.claim':'Errors are caught in design, not in production.',
+      'mnemo.cta':'Build my project with Mnemosine',
+      'mnemo.p1':'Analyzes','mnemo.p1d':'Requirements, rules, architecture and decisions connected in a single memory.',
+      'mnemo.p2':'Anticipates','mnemo.p2d':'Dependencies, blockers and risks visible before the first task is assigned.',
+      'mnemo.p3':'Previews','mnemo.p3d':'Database, backend and frontend reviewed before they are built.',
+      'mnemo.tabs':'Mnemosine views',
+      'mnemo.tab1':'Memory','mnemo.tab2':'Work route','mnemo.tab3':'Database','mnemo.tab4':'Contracts','mnemo.tab5':'AI agents','mnemo.tab6':'Production',
+      'mnemo.step1':'The whole project, connected.','mnemo.step1d':'Requirements, architecture, tables, rules, tests and tasks form a graph that agents query before acting.',
+      'mnemo.step2':'Every task, in the right order.','mnemo.step2d':'Mnemosine orders work by dependencies: first what other tasks need and, among what is available, what unblocks the most work.',
+      'mnemo.step3':'The database, before the first migration.','mnemo.step3d':'Tables, fields and relations are reviewed in an interactive diagram before any code is written.',
+      'mnemo.step4':'Backend and frontend defined by contract.','mnemo.step4d':'Analysis, architecture, API contracts, events and schemas are documented as part of the project.',
+      'mnemo.step5':'AI agents that deliver reviewable changes.','mnemo.step5d':'Agents work through MCP, a direct API or autonomously, and deliver every task as a pull request with automated tests.',
+      'mnemo.step6':'A measurable path to production.','mnemo.step6d':'Each version moves through preparation, plan, development, verification, environments and release, with verifiable criteria.',
+      'mnemo.screen1':'Knowledge graph','mnemo.screen2':'Dependency-ordered work route','mnemo.screen3':'Database diagram','mnemo.screen4':'Architecture and contracts','mnemo.screen5':'Agent connection','mnemo.screen6':'Path to production',
+      'mnemo.connectLabel':'CONNECTS WITH','mnemo.connect2':'Direct API','mnemo.connect3':'Autonomous agents',
+
+      'catalog.eyebrow':'PRODUCT PORTFOLIO','catalog.title':'Our own products, built with Mnemosine.',
+      'catalog.text':'Every product moves forward in versions. Those with a complete V1 say so; the rest are in development.',
+      'filter.label':'Filter products','filter.all':'All','filter.business':'Management','filter.platform':'Platforms','filter.innovation':'AI & innovation',
+      'count':'products','details':'View details','code':'View code',
+
+      'solutions.eyebrow':'SERVICES','solutions.title':'We build the piece your operations need.',
+      'solutions.text':'We start with your workflows, systems and constraints. With Mnemosine we preview every piece —interface, API, MCP or automation— before building it.',
+      'service.1':'Custom software','service.1d':'Applications and internal systems built around your processes and business rules.',
+      'service.2':'Development with AI agents','service.2d':'Projects planned, previewed and built with Mnemosine and supervised AI agents.',
+      'service.3':'B2B APIs','service.3d':'Contracts and services for exchanging data across your systems and partners.',
+      'service.4':'MCP and applied AI','service.4d':'Capabilities for authorized tools and agents, with defined scope and permissions.',
+      'service.5':'System integration','service.5d':'Adapters for ERP, CRM, internal services and third-party platforms.',
+      'service.6':'Modernization and evolution','service.6d':'Incremental improvements that maintain, extend and connect the technology you already use.',
+      'service.action':'Ask about this service ↗',
+
+      'process.eyebrow':'HOW WE BUILD','process.title':'Five stages, one memory.',
+      'process.text':'Every project follows the same path. Mnemosine carries the context from one stage to the next, so nothing gets lost between design and code.',
+      'process.1':'Discover','process.1d':'We understand the business, users, processes and the real problem.','process.1m':'Requirements and rules enter the project memory.',
+      'process.2':'Design','process.2d':'We define product, experience, architecture, data and security.','process.2m':'Database, backend and frontend are previewed.',
+      'process.3':'Build','process.3d':'We develop frontend, backend, APIs and integrations in modules.','process.3m':'AI agents follow the dependency-ordered work route.',
+      'process.4':'Validate','process.4d':'We test functionality, performance, accessibility and security.','process.4m':'Every delivery passes automated tests and verifiable criteria.',
+      'process.5':'Evolve','process.5d':'We measure, learn, maintain and add new capabilities.','process.5m':'The memory keeps the context for every new version.',
+
+      'story.eyebrow':'HEFESTO · V1 COMPLETE','story.title':'A system takes shape around the work.',
+      'story.text':'Hefesto is our business operations and inventory ERP, built with Mnemosine. Explore three of its views: operations, inventory and integrations.',
+      'story.tabs':'Hefesto views','story.tab1':'Overview','story.tab2':'Inventory','story.tab3':'Integrations',
+      'story.detailKicker':'HEFESTO / BUSINESS OPERATIONS',
+      'story.step1':'A clear view for every task.','story.step1d':'Dashboards and flows turn day-to-day work into a purpose-built experience.',
+      'story.step2':'Inventory connected to operations.','story.step2d':'Products, stock and movements in the context of each branch.',
+      'story.step3':'Connections designed for your ecosystem.','story.step3d':'B2B APIs and webhooks adapt data exchange to each system.',
+      'story.screen1':'Operations map','story.screen2':'Inventory controls','story.screen3':'Connections and webhooks',
+
+      'brand.eyebrow':'WHO WE ARE · ECUADORIAN STARTUP','brand.title':'We think like a startup. We build with engineering discipline.',
+      'brand.text':'EcuApp is a technology startup from Ecuador. We build our own products and develop custom software for other organizations, with Mnemosine at the core of every project: speed to turn ideas into products, and judgment so those products can grow.',
+      'brand.factProducts':'own products','brand.factReleased':'with a complete V1','brand.factCountry':'startup from Ecuador','brand.factAiValue':'AI','brand.factAi':'in every project',
+      'brand.missionLabel':'01 / MISSION','brand.mission':'Make technology respond to real operations.',
+      'brand.missionText':'We design useful, secure and interoperable digital solutions to improve processes, connect systems and evolve with clarity.',
+      'brand.visionLabel':'02 / VISION','brand.vision':'Be the engineering partner that grows with every business.',
+      'brand.visionText':'We want organizations across Ecuador and the region to choose us to adapt, connect and evolve their digital ecosystem.',
+      'brand.principlesLabel':'STARTUP MINDSET','brand.principles':'Curiosity · Speed · Judgment · Responsibility · Persistence',
+      'founder.eyebrow':'FOUNDER AND DEVELOPER',
+      'founder.text':'Systems engineer with a master’s degree in Artificial Intelligence and more than 8 years building software. Designs and develops every EcuApp product, from architecture to operations.',
+      'founder.profile':'View professional profile',
+
+      'dev.eyebrow':'ENGINEERING FOR SYSTEMS AND TEAMS','dev.title':'Connect people, systems and agents.',
+      'dev.text':'We design B2B APIs, MCP and integrations around your architecture, permissions and operations.',
+      'dev.b1':'Explicit contracts and versions','dev.b2':'Permissions scoped to each use case','dev.b3':'Interfaces that work alongside your systems',
+      'dev.docs':'Design an integration','dev.tabs':'Conceptual integration examples','dev.tabApi':'B2B API','dev.tabMcp':'MCP','dev.tabInterface':'Interface',
+      'dev.sample':'Conceptual example','dev.copy':'Copy example',
+      'stack.eyebrow':'TECH STACK','stack.title':'We choose the tool for the problem.',
+      'stack.languages':'Languages','stack.backend':'Backend and data','stack.ai':'AI and agents','stack.agents':'AI agents',
+
+      'status.eyebrow':'PORTFOLIO STATUS','status.title':'Every product, at its real version.',
+      'status.text':'A product is marked V1 complete when its first version is finished. Until then, it is in development.',
+      'status.product':'Product','status.stage':'Version','status.note':'Current focus',
+      'status.summaryEyebrow':'SUMMARY','status.summaryTitle':'Products with a complete V1','status.summaryText':'The rest of the portfolio is in development and moving forward with Mnemosine.',
+      'status.reviewEyebrow':'UPDATE','status.review':'Reviewed: Dec 7, 2026','status.reviewText':'Each product’s version is updated as its development progresses.',
+      'status.link':'Request a technical brief ↗',
+      'status.footnote':'Versions describe each product’s engineering progress, not its commercial availability. Code samples are conceptual, and we do not publish client data, uptime or SLAs without an agreement and verifiable evidence.',
+
+      'cases.eyebrow':'DESIGN · ENGINEERING · LEARNING','cases.title':'Engineering decisions behind every product.',
+      'cases.text':'Real challenges and the technical decisions we used to solve them.',
+      'case.0':'Mnemosine · Engineering with AI agents','case.0d':'Give AI agents memory, context and a verifiable work route so they can build software without losing track of the project.',
+      'case.0a':'Memory graph with requirements, architecture, tables, rules and tests.','case.0b':'Tasks ordered by dependencies and delivered as pull requests with CI.','case.0c':'Agents connected through MCP, a direct API or autonomous mode; V1 complete.',
+      'case.1':'Hefesto · Business operations','case.1d':'Bring inventory, purchasing, sales and operational controls together without losing traceability or contextual permissions.',
+      'case.1a':'React/Vite frontend and Spring Boot API on PostgreSQL.','case.1b':'Permissions by operation, business and branch.','case.1c':'V1 complete: catalog, inventory, purchasing, sales, roles and audit.',
+      'case.2':'Helios · Computer vision','case.2d':'Organize versioned biometric services with usage boundaries, data protection and specialist validations.',
+      'case.2a':'FastAPI, analysis worker and Angular console.','case.2b':'Tests with synthetic material and consented internal volunteers.','case.2c':'In development, validated in controlled environments.',
+      'case.3':'Afrodita · Business channels','case.3d':'Prepare an extensible architecture for official Meta services, with interchangeable adapters per channel.',
+      'case.3a':'Interchangeable contracts and adapters.','case.3b':'Multi-tenant isolation and resilience as design criteria.','case.3c':'In development, with public source code.',
+      'case.4':'Fitness · Experience and privacy','case.4d':'Separate measurements, calculations and projections, with privacy by default and local processing as design principles.',
+      'case.4a':'Separate React/TypeScript frontend and FastAPI API.','case.4b':'Versioned contracts and consent.','case.4c':'In development: accounts, 3D avatar and projections.',
+
+      'pricing.eyebrow':'ENGAGEMENT MODELS','pricing.title':'The right investment starts with understanding the challenge.',
+      'pricing.text':'Every project has different requirements. We define an engagement model and proposal after understanding scope, environment, risks and operational responsibilities.',
+      'pricing.1tag':'FIRST STEP','pricing.1':'Discovery','pricing.1price':'Let’s discuss','pricing.1d':'For evaluating an idea, product or integration before committing to implementation.',
+      'pricing.1a':'Use-case discovery','pricing.1b':'Initial feasibility review','pricing.1c':'Recommended next steps','pricing.1cta':'Ask about this model ↗',
+      'pricing.2tag':'PRODUCT & INTEGRATION','pricing.2':'Implementation','pricing.2price':'Custom quote','pricing.2d':'For organizations requiring custom software, APIs, automation or systems integration.',
+      'pricing.2a':'Planning and preview with Mnemosine','pricing.2b':'Milestones, validation and documentation','pricing.2c':'Support plan defined by contract','pricing.2cta':'Request a proposal ↗',
+      'pricing.3tag':'CONTINUOUS EVOLUTION','pricing.3':'Ongoing partnership','pricing.3price':'By agreement','pricing.3d':'For products requiring maintenance, improvements, observability or technical evolution.',
+      'pricing.3a':'Shared backlog and priorities','pricing.3b':'Maintenance and iterative improvements','pricing.3c':'Metrics agreed for each scope','pricing.3cta':'Talk to the team ↗',
+
+      'contact.eyebrow':'LET’S DISCUSS YOUR PROJECT','contact.title':'Turn a real challenge into a useful solution.',
+      'contact.text':'Tell us what you want to solve. We will review the context, the right product and possible next steps.',
+      'contact.email':'Direct email','contact.founder':'Founder','contact.location':'Ecuador · Technology startup',
+      'form.title':'Start a conversation','form.name':'Name','form.email':'Business email','form.company':'Organization','form.product':'Product or service',
+      'form.environment':'Environment of interest','form.usecase':'Tell us about your use case',
+      'form.consent':'I agree that EcuApp may use this information to respond to my request. Do not include passwords, tokens or private keys.',
+      'form.submit':'Prepare request ↗','form.note':'Your email application will open with a draft ready to send.','form.feedback':'An email draft will be prepared for you to review and send.',
+      'form.namePlaceholder':'First and last name','form.emailPlaceholder':'name@company.com','form.companyPlaceholder':'Company (optional)','form.usecasePlaceholder':'What process do you want to solve? Which systems are involved?',
+      'form.envDiscovery':'Discovery / consulting','form.envSandbox':'Evaluation / sandbox','form.envImplementation':'Implementation','form.envSupport':'Support / evolution',
+      'form.general':'General inquiry','form.services':'Services','form.products':'EcuApp products',
+
+      'footer.tagline':'Ecuadorian custom-software startup, powered by Mnemosine.','footer.founder':'Founded and developed by',
+      'footer.country':'Designed and developed in Ecuador.','footer.company':'Company','footer.products':'Products','footer.resources':'Resources',
+      'footer.about':'Who we are','footer.allProducts':'View all ↗','footer.founderLink':'Founder','footer.startup':'Ecuadorian technology startup.','footer.rights':'All rights reserved.',
+
+      'modal.stage':'Version','modal.access':'Request evaluation access','modal.contact':'Ask about this product','modal.section':'See it in action',
+
+      'credentials.eyebrow':'CONTROLLED ACCESS','credentials.title':'Request access to an EcuApp product.',
+      'credentials.description':'Requests are reviewed based on the product, organization and use case. EcuApp will confirm the available options. Never share passwords or tokens by email.',
+      'credentials.email':'Business email','credentials.organization':'Organization','credentials.product':'Product',
+      'credentials.role':'Requested access profile','credentials.roleEvaluation':'Technical evaluation','credentials.roleDeveloper':'Developer / integration',
+      'credentials.roleBusiness':'Business user','credentials.rolePartner':'Partner / provider','credentials.purpose':'Purpose and scope',
+      'credentials.purposePlaceholder':'Describe what you need to evaluate or integrate. Do not include secrets.',
+      'credentials.consent':'I authorize EcuApp to use this information to review and respond to my request.',
+      'credentials.submit':'Prepare access request','credentials.note':'An email draft will open for you to review before sending.',
+      'credentials.feedback':'An email draft will be prepared for you to review and send.'
     }
   };
 
-
-  Object.assign(COPY.es, {
-    'hero.titlePrefix':'La infraestructura digital para la','hero.titleHighlight':'evolución de tu empresa.',
-    'mega.hefestoLabel':'ERP · Operación comercial','mega.peithoLabel':'ERP · CRM · Analítica','mega.heliosLabel':'Biometría · Visión','mega.tyrLabel':'Identidad · Confianza digital','mega.afroditaLabel':'Integración de canales','mega.mercurioLabel':'Tributario · Contable',
-    'mega.platformTitle':'Ingeniería para conectar procesos.','mega.platformText':'Servicios modulares para crear, integrar y evolucionar tecnología.','mega.custom':'Software a medida','mega.customDesc':'Aplicaciones y sistemas','mega.apis':'APIs e integraciones','mega.apisDesc':'Servicios y datos conectados','mega.ai':'IA aplicada','mega.aiDesc':'Automatización con controles','mega.modern':'Modernización','mega.modernDesc':'Arquitectura y evolución','mega.status':'Estado del ecosistema','mega.statusDesc':'Madurez y transparencia','mega.statusLink':'Consultar estado',
-    'hero.title':'La infraestructura digital para la evolución de tu empresa.','hero.copy':'Copiar ejemplo',
-    'status.hefestoStage':'Desarrollo local','status.hefestoNote':'Pruebas locales documentadas; no desplegado. Integraciones comerciales pendientes.',
-    'status.peithoStage':'Alcance inicial','status.peithoNote':'Descripción funcional breve; alcance e integraciones por validar.',
-    'status.heliosStage':'Validación controlada','status.heliosNote':'No apto para producción; bloqueos legales, calibración y seguridad abiertos.',
-    'status.tyrStage':'Arquitectura','status.tyrNote':'Visión y arquitectura objetivo; escala no demostrada.',
-    'status.afroditaStage':'Base técnica','status.afroditaNote':'Contratos y adaptadores; runtime e integración real pendientes.',
-    'status.mercurioStage':'Por validar','status.mercurioNote':'Dirección definida en el prototipo; alcance técnico por confirmar.',
-    'status.fitnessStage':'Implementación inicial','status.fitnessNote':'Base frontend/API; funciones principales siguen en construcción.',
-    'status.mnemosineStage':'V1 implementada','status.mnemosineNote':'Validación integral y preparación para producción continúan.',
-    'case.1a':'Frontend React/Vite y API Spring Boot sobre PostgreSQL.','case.1b':'Permisos por operación, negocio y sucursal.','case.1c':'Pruebas locales documentadas; no son mediciones de producción.',
-    'case.2a':'FastAPI, worker de análisis y consola Angular.','case.2b':'Pruebas con material sintético y voluntarios internos con consentimiento.','case.2c':'No habilitado para producción ni decisiones sobre personas reales.',
-    'case.3a':'Contratos y adaptadores intercambiables.','case.3b':'Aislamiento multi-tenant y resiliencia como criterios de diseño.','case.3c':'Runtime y pruebas reales aún pendientes.',
-    'case.4a':'Frontend React/TypeScript y API FastAPI separados.','case.4b':'Contratos versionados y consentimiento.','case.4c':'Funciones principales todavía en implementación.',
-    'pricing.1a':'Entendimiento del caso de uso','pricing.1b':'Revisión inicial de viabilidad','pricing.1c':'Recomendación de siguientes pasos',
-    'pricing.2a':'Alcance y entregables acordados','pricing.2b':'Hitos, validación y documentación','pricing.2c':'Plan de soporte según contrato',
-    'pricing.3a':'Backlog y prioridades compartidas','pricing.3b':'Mantenimiento y mejoras iterativas','pricing.3c':'Métricas acordadas según alcance',
-    'form.namePlaceholder':'Nombre y apellido','form.emailPlaceholder':'nombre@empresa.com','form.companyPlaceholder':'Empresa (opcional)','form.usecasePlaceholder':'¿Qué proceso quieres resolver? ¿Qué sistemas participan?',
-    'search.open':'Buscar en EcuApp','theme.change':'Cambiar tema','theme.light':'Cambiar a tema claro','theme.dark':'Cambiar a tema oscuro'
-  });
-  Object.assign(COPY.en, {
-    'hero.titlePrefix':'Digital infrastructure for your company’s','hero.titleHighlight':'evolution.',
-    'mega.hefestoLabel':'ERP · Business operations','mega.peithoLabel':'ERP · CRM · Analytics','mega.heliosLabel':'Biometrics · Vision','mega.tyrLabel':'Identity · Digital trust','mega.afroditaLabel':'Channel integration','mega.mercurioLabel':'Tax · Accounting',
-    'mega.platformTitle':'Engineering to connect operations.','mega.platformText':'Modular services to build, integrate and evolve technology.','mega.custom':'Custom software','mega.customDesc':'Applications and systems','mega.apis':'APIs and integrations','mega.apisDesc':'Connected services and data','mega.ai':'Applied AI','mega.aiDesc':'Automation with controls','mega.modern':'Modernization','mega.modernDesc':'Architecture and evolution','mega.status':'Ecosystem status','mega.statusDesc':'Maturity and transparency','mega.statusLink':'Check status',
-    'hero.title':'Digital infrastructure for your company’s evolution.','hero.copy':'Copy example',
-    'status.hefestoStage':'Local development','status.hefestoNote':'Local tests documented; not deployed. Commercial integrations remain pending.',
-    'status.peithoStage':'Initial scope','status.peithoNote':'Brief functional description; scope and integrations require validation.',
-    'status.heliosStage':'Controlled validation','status.heliosNote':'Not production-ready; legal, calibration and security blockers remain.',
-    'status.tyrStage':'Architecture','status.tyrNote':'Vision and target architecture; scale is not demonstrated.',
-    'status.afroditaStage':'Technical foundation','status.afroditaNote':'Contracts and adapters; runtime and live integration remain pending.',
-    'status.mercurioStage':'To be validated','status.mercurioNote':'Direction appears in the prototype; technical scope needs confirmation.',
-    'status.fitnessStage':'Initial implementation','status.fitnessNote':'Frontend/API foundation; core features remain under development.',
-    'status.mnemosineStage':'V1 implemented','status.mnemosineNote':'End-to-end validation and production readiness remain in progress.',
-    'case.1a':'React/Vite frontend and Spring Boot API on PostgreSQL.','case.1b':'Permissions by operation, business and branch.','case.1c':'Local tests are documented; they are not production measurements.',
-    'case.2a':'FastAPI, analysis worker and Angular console.','case.2b':'Tests with synthetic material and consented internal volunteers.','case.2c':'Not production-ready and not for decisions about real people.',
-    'case.3a':'Interchangeable contracts and adapters.','case.3b':'Multi-tenant isolation and resilience as design criteria.','case.3c':'Runtime and real integration tests remain pending.',
-    'case.4a':'Separate React/TypeScript frontend and FastAPI API.','case.4b':'Versioned contracts and consent.','case.4c':'Core features remain under implementation.',
-    'pricing.1a':'Use-case discovery','pricing.1b':'Initial feasibility review','pricing.1c':'Recommended next steps',
-    'pricing.2a':'Agreed scope and deliverables','pricing.2b':'Milestones, validation and documentation','pricing.2c':'Support plan defined by contract',
-    'pricing.3a':'Shared backlog and priorities','pricing.3b':'Maintenance and iterative improvements','pricing.3c':'Metrics agreed for each scope',
-    'form.namePlaceholder':'First and last name','form.emailPlaceholder':'name@company.com','form.companyPlaceholder':'Company (optional)','form.usecasePlaceholder':'What process do you want to solve? Which systems are involved?',
-    'search.open':'Search EcuApp','theme.change':'Toggle theme','theme.light':'Switch to light theme','theme.dark':'Switch to dark theme'
-  });
-
-
-  Object.assign(COPY.es, {
-    'status.footnote':'Los estados de proyecto no son indicadores de disponibilidad. No se publica uptime, telemetría, SLA o SLO sin un servicio desplegado y datos operativos verificables.',
-    'form.envDiscovery':'Exploración / asesoría','form.envSandbox':'Evaluación / sandbox','form.envImplementation':'Implementación','form.envSupport':'Soporte / evolución'
-  });
-  Object.assign(COPY.en, {
-    'status.footnote':'Project stages are not availability indicators. Uptime, telemetry, SLA or SLO are not published without a deployed service and verifiable operational data.',
-    'form.envDiscovery':'Discovery / consulting','form.envSandbox':'Evaluation / sandbox','form.envImplementation':'Implementation','form.envSupport':'Support / evolution'
-  });
-
-  Object.assign(COPY.es, {
-    'nav.integrations':'Integraciones','nav.company':'Empresa','nav.platforms':'Servicios',
-    'hero.kicker':'PRODUCTOS PROPIOS · SOFTWARE A MEDIDA · INTEGRACIONES',
-    'hero.titlePrefix':'Software a medida para tu operación.','hero.titleHighlight':'Conectado a lo que ya usas.',
-    'hero.title':'Software a medida para tu operación. Conectado a lo que ya usas.',
-    'hero.subtitle':'EcuApp crea productos propios y desarrolla sistemas para otras empresas. Diseñamos interfaces, APIs B2B e integraciones con tus herramientas; MCP cuando aporta valor y con permisos definidos.',
-    'hero.primary':'Hablemos de tu proyecto','hero.secondary':'Ver productos y servicios',
-    'hero.meta1':'Software a medida','hero.meta2':'APIs B2B · MCP','hero.meta3':'Interfaces propias',
-    'hero.coreSub':'Engineering partner','hero.caption':'Productos propios y soluciones a medida pueden convivir dentro de una misma arquitectura.',
-    'mega.apis':'APIs B2B','mega.apisDesc':'Conexión sistema a sistema',
-    'mega.ai':'MCP e IA aplicada','mega.aiDesc':'Capacidades con permisos definidos',
-    'mega.modern':'Integración con lo existente','mega.modernDesc':'ERP, CRM y plataformas externas',
-    'solutions.title':'Construimos la pieza que tu operación necesita.',
-    'solutions.text':'Partimos de tus flujos, sistemas y restricciones. Combinamos interfaz, API, MCP y automatización donde tenga sentido.',
-    'service.1':'Software a medida','service.1d':'Aplicaciones y sistemas internos creados para tus procesos y reglas de negocio.',
-    'service.2':'Interfaces de trabajo','service.2d':'Portales y paneles propios para que tus equipos operen con claridad.',
-    'service.3':'APIs B2B','service.3d':'Contratos y servicios para intercambiar datos entre tus sistemas y los de tus socios.',
-    'service.4':'MCP e IA aplicada','service.4d':'Capacidades para herramientas y agentes autorizados, con permisos y alcance definidos.',
-    'service.5':'Integración de sistemas','service.5d':'Adaptadores para ERP, CRM, servicios internos y plataformas de terceros.',
-    'service.6':'Modernización y evolución','service.6d':'Mejoras graduales para mantener, ampliar y conectar la tecnología que ya utilizas.',
-    'story.eyebrow':'HEFESTO · VISTAS DE DESARROLLO',
-    'story.title':'Así toma forma un sistema hecho para operar.',
-    'story.text':'Explora tres vistas de Hefesto: gestión de operaciones, inventario e integraciones. Son capturas del desarrollo local; muestran el enfoque de EcuApp para diseñar software alrededor de cada negocio.',
-    'story.tab1':'Vista general','story.tab2':'Inventario','story.tab3':'Integraciones','story.tabs':'Vistas de Hefesto',
-    'story.detailKicker':'HEFESTO / OPERACIÓN COMERCIAL',
-    'story.step1':'Una vista clara para cada tarea.','story.step1d':'Paneles y flujos que traducen el trabajo diario en una experiencia propia.',
-    'story.step2':'Inventario conectado a la operación.','story.step2d':'Productos, existencias y movimientos dentro del contexto de cada sucursal.',
-    'story.step3':'Conexiones pensadas para tu ecosistema.','story.step3d':'APIs B2B y webhooks para adaptar el intercambio de datos a cada sistema.',
-    'story.gallery':'Capturas de desarrollo del sistema Hefesto',
-    'story.screen1':'Mapa de operaciones','story.screen2':'Control de inventario','story.screen3':'Conexiones y webhooks',
-    'story.note':'Capturas de Hefesto en desarrollo local. Son vistas de trabajo, no evidencia de un servicio en producción.',
-    'modal.access':'Solicitar acceso de evaluación','modal.contact':'Consultar sobre este producto',
-    'service.action':'Consultar este servicio ↗',
-    'brand.eyebrow':'QUIÉNES SOMOS · ECUADOR',
-    'brand.title':'Ingeniería que entiende el contexto antes de construir.',
-    'brand.text':'EcuApp crea productos propios y acompaña a otras organizaciones a resolver necesidades reales con tecnología que se adapta a su entorno.',
-    'brand.mission':'Hacer que la tecnología responda a la operación real.',
-    'brand.missionText':'Diseñamos soluciones digitales útiles, seguras e interoperables para resolver procesos, conectar sistemas y evolucionar con claridad.',
-    'brand.vision':'Ser el socio de ingeniería que crece junto a cada empresa.',
-    'brand.visionText':'Queremos que las organizaciones de Ecuador y la región nos elijan para adaptar, conectar y hacer evolucionar su ecosistema digital.',
-    'brand.principlesLabel':'CÓMO TRABAJAMOS','brand.principles':'Ajuste al contexto · Interoperabilidad · Seguridad · Claridad',
-    'dev.eyebrow':'INGENIERÍA PARA SISTEMAS Y EQUIPOS',
-    'dev.title':'Conecta personas, sistemas y agentes.',
-    'dev.text':'Diseñamos APIs B2B, MCP e integraciones alrededor de tu arquitectura, tus permisos y tu operación. Las muestras son conceptuales; no representan endpoints ni servicios activos.',
-    'dev.b1':'Contratos y versiones explícitas','dev.b2':'Permisos definidos por caso de uso','dev.b3':'Interfaces que conviven con tus sistemas',
-    'dev.docs':'Diseñar una integración','dev.sample':'Ejemplo conceptual · no es un servicio activo',
-    'dev.tabApi':'API B2B','dev.tabMcp':'MCP','dev.tabInterface':'Interfaz',
-    'footer.tagline':'Ingeniería que se adapta a tu operación.'
-  });
-  Object.assign(COPY.en, {
-    'nav.integrations':'Integrations','nav.company':'Company','nav.platforms':'Services',
-    'hero.kicker':'OUR PRODUCTS · CUSTOM SOFTWARE · INTEGRATIONS',
-    'hero.titlePrefix':'Custom software for your operations.','hero.titleHighlight':'Connected to what you already use.',
-    'hero.title':'Custom software for your operations. Connected to what you already use.',
-    'hero.subtitle':'EcuApp develops its own products and builds systems for other businesses. We design interfaces, B2B APIs and integrations around your tools; MCP where it adds value and with defined permissions.',
-    'hero.primary':'Discuss your project','hero.secondary':'Explore products and services',
-    'hero.meta1':'Custom software','hero.meta2':'B2B APIs · MCP','hero.meta3':'Purpose-built interfaces',
-    'hero.coreSub':'Engineering partner','hero.caption':'EcuApp products and custom solutions can work together in one architecture.',
-    'mega.apis':'B2B APIs','mega.apisDesc':'System-to-system connections',
-    'mega.ai':'MCP and applied AI','mega.aiDesc':'Capabilities with defined permissions',
-    'mega.modern':'Integration with existing systems','mega.modernDesc':'ERP, CRM and third-party platforms',
-    'solutions.title':'We build the piece your operations need.',
-    'solutions.text':'We start with your workflows, systems and constraints. We combine interfaces, APIs, MCP and automation where they make sense.',
-    'service.1':'Custom software','service.1d':'Applications and internal systems built around your processes and business rules.',
-    'service.2':'Operational interfaces','service.2d':'Purpose-built portals and dashboards that help your teams work clearly.',
-    'service.3':'B2B APIs','service.3d':'Contracts and services for exchanging data across your systems and partners.',
-    'service.4':'MCP and applied AI','service.4d':'Capabilities for authorized tools and agents, with defined scope and permissions.',
-    'service.5':'System integration','service.5d':'Adapters for ERP, CRM, internal services and third-party platforms.',
-    'service.6':'Modernization and evolution','service.6d':'Incremental improvements that maintain, extend and connect the technology you already use.',
-    'story.eyebrow':'HEFESTO · DEVELOPMENT VIEWS',
-    'story.title':'A system takes shape around the work.',
-    'story.text':'Explore three Hefesto views: operations, inventory and integrations. These local development screenshots show how EcuApp shapes software around each business.',
-    'story.tab1':'Overview','story.tab2':'Inventory','story.tab3':'Integrations','story.tabs':'Hefesto views',
-    'story.detailKicker':'HEFESTO / BUSINESS OPERATIONS',
-    'story.step1':'A clear view for every task.','story.step1d':'Dashboards and flows turn day-to-day work into a purpose-built experience.',
-    'story.step2':'Inventory connected to operations.','story.step2d':'Products, stock and movements in the context of each branch.',
-    'story.step3':'Connections designed for your ecosystem.','story.step3d':'B2B APIs and webhooks adapt data exchange to each system.',
-    'story.gallery':'Hefesto development screenshots',
-    'story.screen1':'Operations map','story.screen2':'Inventory controls','story.screen3':'Connections and webhooks',
-    'story.note':'Hefesto screenshots from local development. They show work in progress, not a production service.',
-    'modal.access':'Request evaluation access','modal.contact':'Ask about this product',
-    'service.action':'Ask about this service ↗',
-    'brand.eyebrow':'WHO WE ARE · ECUADOR',
-    'brand.title':'Engineering that understands the context before building.',
-    'brand.text':'EcuApp creates its own products and helps other organizations solve real needs with technology that fits their environment.',
-    'brand.mission':'Make technology respond to real operations.',
-    'brand.missionText':'We design useful, secure and interoperable digital solutions to improve processes, connect systems and evolve with clarity.',
-    'brand.vision':'Be the engineering partner that grows with every business.',
-    'brand.visionText':'We want organizations across Ecuador and the region to choose us to adapt, connect and evolve their digital ecosystem.',
-    'brand.principlesLabel':'HOW WE WORK','brand.principles':'Context fit · Interoperability · Security · Clarity',
-    'dev.eyebrow':'ENGINEERING FOR SYSTEMS AND TEAMS',
-    'dev.title':'Connect people, systems and agents.',
-    'dev.text':'We design B2B APIs, MCP and integrations around your architecture, permissions and operations. The samples are conceptual; they do not represent active endpoints or services.',
-    'dev.b1':'Explicit contracts and versions','dev.b2':'Permissions scoped to each use case','dev.b3':'Interfaces that work alongside your systems',
-    'dev.docs':'Design an integration','dev.sample':'Conceptual example · not an active service',
-    'dev.tabApi':'B2B API','dev.tabMcp':'MCP','dev.tabInterface':'Interface',
-    'footer.tagline':'Engineering that adapts to your operations.'
-  });
-
-
-  Object.assign(COPY.es, {
-    'credentials.eyebrow':'ACCESO CONTROLADO','credentials.title':'Solicita acceso a un producto EcuApp.',
-    'credentials.description':'La solicitud se revisa según el producto, la organización y el caso de uso. Pedir acceso no garantiza un entorno activo; EcuApp confirmará las opciones disponibles. Nunca compartas contraseñas ni tokens por correo.',
-    'credentials.email':'Correo corporativo','credentials.organization':'Organización','credentials.product':'Producto',
-    'credentials.role':'Perfil de acceso solicitado','credentials.roleEvaluation':'Evaluación técnica',
-    'credentials.roleDeveloper':'Desarrollador / integración','credentials.roleBusiness':'Usuario empresarial',
-    'credentials.rolePartner':'Socio / proveedor','credentials.purpose':'Propósito y alcance',
-    'credentials.purposePlaceholder':'Describe qué necesitas evaluar o integrar. No incluyas secretos.',
-    'credentials.consent':'Autorizo que EcuApp use estos datos para revisar y responder mi solicitud.',
-    'credentials.submit':'Preparar solicitud de acceso',
-    'credentials.note':'Se abrirá un borrador de correo que podrás revisar. Este formulario no crea cuentas ni emite credenciales automáticamente.',
-    'credentials.feedback':'Se preparará un correo para que lo revises y envíes.',
-    'theme.light':'Cambiar a tema claro','theme.dark':'Cambiar a tema oscuro','menu.open':'Abrir menú','menu.close':'Cerrar menú'
-  });
-  Object.assign(COPY.en, {
-    'credentials.eyebrow':'CONTROLLED ACCESS','credentials.title':'Request access to an EcuApp product.',
-    'credentials.description':'Requests are reviewed based on the product, organization and use case. Requesting access does not guarantee an active environment; EcuApp will confirm available options. Never share passwords or tokens by email.',
-    'credentials.email':'Business email','credentials.organization':'Organization','credentials.product':'Product',
-    'credentials.role':'Requested access profile','credentials.roleEvaluation':'Technical evaluation',
-    'credentials.roleDeveloper':'Developer / integration','credentials.roleBusiness':'Business user',
-    'credentials.rolePartner':'Partner / provider','credentials.purpose':'Purpose and scope',
-    'credentials.purposePlaceholder':'Describe what you need to evaluate or integrate. Do not include secrets.',
-    'credentials.consent':'I authorize EcuApp to use this information to review and respond to my request.',
-    'credentials.submit':'Prepare access request',
-    'credentials.note':'An email draft will open for your review. This form does not create accounts or issue credentials automatically.',
-    'credentials.feedback':'An email draft will be prepared for you to review and send.',
-    'theme.light':'Switch to light theme','theme.dark':'Switch to dark theme','menu.open':'Open menu','menu.close':'Close menu'
-  });
-
   let language = 'es';
   let activeFilter = 'all';
-  let activeStoryStep = 'overview';
   let activeCredentialProduct = '';
+  const storyState = {};
   const $ = (selector, root=document) => root.querySelector(selector);
   const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
   const t = key => (COPY[language] && COPY[language][key]) || COPY.es[key] || key;
-  const summary = product => language === 'en' ? product.summaryEn : product.summaryEs;
-  const category = product => language === 'en' ? product.categoryEn : product.categoryEs;
-  const stage = product => language === 'en' ? product.stageEn : product.stageEs;
-  const detail = product => language === 'en' ? product.detailEn : product.detailEs;
+  const localized = (product, field) => language === 'en' ? product[field + 'En'] : product[field + 'Es'];
+  const stageLabel = product => STAGES[product.stage][language] || STAGES[product.stage].es;
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+
+  function productIcon(product) {
+    return '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-' + (product.icon || 'grid') + '"></use></svg>';
+  }
+  function stagePill(product) {
+    return '<span class="stage-pill stage-' + product.stage + '">' + stageLabel(product) + '</span>';
+  }
 
   function safeStorageGet(key) {
     try { return window.localStorage.getItem(key); } catch (_) { return null; }
@@ -294,6 +527,10 @@
     if (menuButton) menuButton.setAttribute('aria-label', t(menuButton.getAttribute('aria-expanded') === 'true' ? 'menu.close' : 'menu.open'));
     renderDiagram();
     renderProducts();
+    renderMegaMenu();
+    renderFooterProducts();
+    renderStatusTable();
+    renderStats();
     fillProductSelect();
     updateResponsiveTableLabels();
     syncInterfaceStory();
@@ -316,20 +553,26 @@
       : 'Solicita acceso de evaluación para ' + product.name + '.';
   }
 
+  function codeLink(product, className) {
+    if (!product.code) return '';
+    return '<a class="' + className + '" href="' + escapeHtml(product.code) + '" target="_blank" rel="noopener">' + t('code') + ' ↗</a>';
+  }
+
   function productCard(product) {
     return '<article class="product-card reveal" data-category="' + product.group + '">' +
-      '<div class="product-card-top"><span class="product-logo" aria-hidden="true">' + productIcon(product) + '</span><span class="stage-pill stage-' + product.stage + '">' + stage(product) + '</span></div>' +
-      '<span class="product-category">' + category(product) + '</span><h3>' + product.name + '</h3><p>' + summary(product) + '</p>' +
-      '<div class="product-card-bottom"><small>' + product.tags.slice(0,3).join(' · ') + '</small><button class="product-detail-button" type="button" data-open-product="' + product.id + '">' + t('details') + ' ↗</button></div>' +
+      '<div class="product-card-top"><span class="product-logo" aria-hidden="true">' + productIcon(product) + '</span>' + stagePill(product) + '</div>' +
+      '<span class="product-category">' + localized(product, 'category') + '</span><h3>' + product.name + '</h3><p>' + localized(product, 'summary') + '</p>' +
+      '<div class="product-card-bottom"><small>' + product.tags.slice(0,3).join(' · ') + '</small>' + codeLink(product, 'product-code-link') +
+      '<button class="product-detail-button" type="button" data-open-product="' + product.id + '">' + t('details') + ' ↗</button></div>' +
       '</article>';
   }
 
   function renderDiagram() {
     const target = $('#network-nodes');
     if (!target) return;
-    target.innerHTML = PRODUCTS.slice(0, 7).map(product =>
-      '<button class="network-node node-' + product.id + '" type="button" data-open-product="' + product.id + '" aria-label="' + product.name + ': ' + summary(product) + '">' +
-      '<span class="node-icon" aria-hidden="true">' + productIcon(product) + '</span><span><b>' + product.name + '</b><small>' + category(product) + '</small></span></button>'
+    target.innerHTML = PRODUCTS.filter(product => product.slot > 0).sort((a, b) => a.slot - b.slot).map(product =>
+      '<button class="network-node node-slot-' + product.slot + '" type="button" data-open-product="' + product.id + '" aria-label="' + product.name + ': ' + escapeHtml(localized(product, 'summary')) + '">' +
+      '<span class="node-icon" aria-hidden="true">' + productIcon(product) + '</span><span><b>' + product.name + '</b><small>' + localized(product, 'category') + '</small></span></button>'
     ).join('');
   }
 
@@ -344,19 +587,54 @@
     observeReveals();
   }
 
+  function renderMegaMenu() {
+    const target = $('#mega-product-links');
+    if (!target) return;
+    target.innerHTML = PRODUCTS.filter(product => product.menu).map(product =>
+      '<a href="#ecosistema" data-open-product="' + product.id + '"><span class="mega-icon">' + productIcon(product) + '</span>' +
+      '<span><b>' + product.name + '</b><small>' + localized(product, 'category') + '</small></span></a>'
+    ).join('');
+    bindMegaMenuLinks();
+  }
+
+  function renderFooterProducts() {
+    const target = $('#footer-products');
+    if (!target) return;
+    target.innerHTML = '<strong>' + t('footer.products') + '</strong>' +
+      PRODUCTS.filter(product => product.footer).map(product => '<a href="#ecosistema" data-open-product="' + product.id + '">' + product.name + '</a>').join('') +
+      '<a class="footer-all" href="#ecosistema">' + t('footer.allProducts') + '</a>';
+  }
+
+  function renderStatusTable() {
+    const target = $('#status-rows');
+    if (!target) return;
+    const ordered = PRODUCTS.filter(product => product.stage === 'release').concat(PRODUCTS.filter(product => product.stage !== 'release'));
+    target.innerHTML = ordered.map(product =>
+      '<tr><td><button class="status-product" type="button" data-open-product="' + product.id + '">' + product.name + '</button></td>' +
+      '<td>' + stagePill(product) + '</td><td>' + localized(product, 'note') + '</td></tr>'
+    ).join('');
+  }
+
+  function renderStats() {
+    const stats = {
+      products: PRODUCTS.length,
+      released: PRODUCTS.filter(product => product.stage === 'release').length
+    };
+    $$('[data-stat]').forEach(node => {
+      if (stats[node.dataset.stat] !== undefined) node.textContent = String(stats[node.dataset.stat]);
+    });
+  }
+
   function fillProductSelect() {
-    const first = language === 'en' ? 'General inquiry' : 'Consulta general';
     ['#request-product', '#credentials-product'].forEach(selector => {
       const select = $(selector);
       if (!select) return;
       const current = select.value;
-      const services = selector === '#request-product' ? (language === 'en' ? [
-        ['custom-software','Custom software'],['b2b-api','B2B API'],['system-integration','System integration'],['mcp-ai','MCP and applied AI'],['custom-interface','Purpose-built interface'],['modernization','Modernization']
-      ] : [
-        ['custom-software','Software a medida'],['b2b-api','API B2B'],['system-integration','Integración de sistemas'],['mcp-ai','MCP e IA aplicada'],['custom-interface','Interfaz propia'],['modernization','Modernización']
-      ]) : [];
-      const serviceHtml = services.length ? '<optgroup label="' + (language === 'en' ? 'Services' : 'Servicios') + '">' + services.map(item => '<option value="' + item[0] + '">' + item[1] + '</option>').join('') + '</optgroup>' : '';
-      select.innerHTML = '<option value="General">' + first + '</option>' + serviceHtml + '<optgroup label="' + (language === 'en' ? 'EcuApp products' : 'Productos EcuApp') + '">' + PRODUCTS.map(p => '<option value="' + p.name + '">' + p.name + '</option>').join('') + '</optgroup>';
+      const serviceHtml = selector === '#request-product'
+        ? '<optgroup label="' + t('form.services') + '">' + SERVICES.map(item => '<option value="' + item[0] + '">' + (language === 'en' ? item[2] : item[1]) + '</option>').join('') + '</optgroup>'
+        : '';
+      select.innerHTML = '<option value="General">' + t('form.general') + '</option>' + serviceHtml +
+        '<optgroup label="' + t('form.products') + '">' + PRODUCTS.map(product => '<option value="' + product.name + '">' + product.name + '</option>').join('') + '</optgroup>';
       if ([...select.options].some(option => option.value === current)) select.value = current;
     });
   }
@@ -366,16 +644,19 @@
     const dialog = $('#product-dialog');
     if (!product || !dialog) return;
     dialog.dataset.product = id;
+    const sectionLink = product.section ? '<a class="button button-outline" href="' + product.section + '" data-dialog-jump>' + t('modal.section') + ' ↗</a>' : '';
     $('#product-dialog-content').innerHTML =
-      '<span class="eyebrow">' + category(product) + '</span><h2 id="product-dialog-title"><span class="product-dialog-icon">' + productIcon(product) + '</span>' + product.name + '</h2>' +
-      '<p>' + detail(product) + '</p><div class="dialog-meta"><span>' + t('modal.stage') + ': ' + stage(product) + '</span>' +
+      '<span class="eyebrow">' + localized(product, 'category') + '</span><h2 id="product-dialog-title"><span class="product-dialog-icon">' + productIcon(product) + '</span>' + product.name + '</h2>' +
+      '<p>' + localized(product, 'detail') + '</p><div class="dialog-meta"><span>' + t('modal.stage') + ': ' + stageLabel(product) + '</span>' +
       product.tags.map(tag => '<span>' + tag + '</span>').join('') + '</div><div class="dialog-actions">' +
       '<button class="button button-primary" type="button" data-open-credentials data-credential-product="' + product.id + '">' + t('modal.access') + ' ↗</button>' +
-      '<a class="button button-outline" href="#contacto" data-dialog-contact>' + t('modal.contact') + ' ↗</a></div>';
-    $('[data-dialog-contact]', $('#product-dialog-content'))?.addEventListener('click', () => {
+      '<a class="button button-outline" href="#contacto" data-dialog-jump>' + t('modal.contact') + ' ↗</a>' + sectionLink +
+      codeLink(product, 'button button-outline') + '</div>';
+    $$('[data-dialog-jump]', $('#product-dialog-content')).forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
       dialog.close();
-      document.querySelector('#contacto')?.scrollIntoView({behavior: motionOK ? 'smooth' : 'auto'});
-    });
+      document.querySelector(link.getAttribute('href'))?.scrollIntoView({behavior: motionOK ? 'smooth' : 'auto'});
+    }));
     if (show && !dialog.open) dialog.showModal();
   }
 
@@ -383,6 +664,13 @@
     $$('.nav-item.is-open').forEach(item => {
       item.classList.remove('is-open');
       $('.nav-trigger', item)?.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function bindMegaMenuLinks() {
+    $$('.mega-menu a').forEach(link => {
+      if (link.dataset.menuBound) return;
+      link.dataset.menuBound = 'true';
+      link.addEventListener('click', closeMegaMenus);
     });
   }
   function setupNavigation() {
@@ -399,7 +687,7 @@
     document.addEventListener('click', event => {
       if (!event.target.closest('.nav-item')) closeMegaMenus();
     });
-    $$('.mega-menu a').forEach(link => link.addEventListener('click', closeMegaMenus));
+    bindMegaMenuLinks();
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape') closeMegaMenus();
     });
@@ -417,10 +705,7 @@
     };
     $$('#mobile-nav a').forEach(link => link.addEventListener('click', closeMobileMenu));
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1150) {
-        mobile?.classList.remove('is-open');
-        menuButton?.setAttribute('aria-expanded', 'false');
-      }
+      if (window.innerWidth > 1150) closeMobileMenu();
     });
   }
 
@@ -482,7 +767,16 @@
     response: '{\n  "jsonrpc": "2.0",\n  "method": "tools/call",\n  "params": {\n    "name": "inventory_lookup",\n    "arguments": { "branch_id": "..." }\n  }\n}',
     policy: '{\n  "surface": "operations-console",\n  "roles": ["manager", "inventory"],\n  "modules": ["catalog", "branches", "orders"],\n  "system_of_record": "existing-erp"\n}'
   };
+  const HERO_EXAMPLE = '{\n  "plan": "mnemosine",\n  "previsualizar": ["bd", "api", "ui"],\n  "canales": ["interfaz", "api_b2b", "mcp"]\n}';
   let activeExample = 'request';
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(t('toast.copied'));
+    } catch (_) {
+      showToast(t('toast.copyError'));
+    }
+  }
   function setupCodeExamples() {
     const output = $('#code-sample');
     $$('.code-tab').forEach(button => button.addEventListener('click', () => {
@@ -490,20 +784,8 @@
       $$('.code-tab').forEach(tab => tab.setAttribute('aria-selected', String(tab === button)));
       if (output) output.textContent = EXAMPLES[activeExample] || EXAMPLES.request;
     }));
-    $('#copy-code')?.addEventListener('click', async () => {
-      const text = EXAMPLES[activeExample] || EXAMPLES.request;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(t('toast.copied'));
-      } catch (_) {
-        showToast(t('toast.copyError'));
-      }
-    });
-    $('[data-copy-hero]')?.addEventListener('click', async () => {
-      const text = '{\n  "canales": ["interfaz", "api_b2b", "mcp"],\n  "sistemas": ["erp", "crm"],\n  "acceso": "por-permisos"\n}';
-      try { await navigator.clipboard.writeText(text); showToast(t('toast.copied')); }
-      catch (_) { showToast(t('toast.copyError')); }
-    });
+    $('#copy-code')?.addEventListener('click', () => copyText(EXAMPLES[activeExample] || EXAMPLES.request));
+    $('[data-copy-hero]')?.addEventListener('click', () => copyText(HERO_EXAMPLE));
   }
 
   let toastTimer = 0;
@@ -537,8 +819,7 @@
         'No incluir credenciales, contraseñas, tokens ni claves privadas / Do not include secrets.'
       ];
       $('#form-feedback').textContent = t('form.feedback');
-      const mailto = 'mailto:ecuappmail@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-      window.location.href = mailto;
+      window.location.href = 'mailto:ecuappmail@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     });
   }
 
@@ -547,7 +828,7 @@
   const pointerEnhancedElements = new WeakSet();
   function setupPointerEnhancements(root = document) {
     if (!motionOK || !window.matchMedia('(pointer:fine)').matches) return;
-    const cards = root.querySelectorAll('.product-card, .service-card, .case-card, .pricing-card, .status-card');
+    const cards = root.querySelectorAll('.product-card, .service-card, .case-card, .pricing-card, .status-card, .process-step, .mnemosine-pillar');
     cards.forEach(card => {
       if (pointerEnhancedElements.has(card)) return;
       pointerEnhancedElements.add(card);
@@ -557,12 +838,10 @@
         if (!rect.width || !rect.height) return;
         const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
         const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-        const tiltX = ((x - .5) * 3.2).toFixed(2);
-        const tiltY = ((.5 - y) * 2.4).toFixed(2);
         card.style.setProperty('--spot-x', (x * 100).toFixed(1) + '%');
         card.style.setProperty('--spot-y', (y * 100).toFixed(1) + '%');
-        card.style.setProperty('--tilt-x', tiltX + 'deg');
-        card.style.setProperty('--tilt-y', tiltY + 'deg');
+        card.style.setProperty('--tilt-x', ((x - .5) * 3.2).toFixed(2) + 'deg');
+        card.style.setProperty('--tilt-y', ((.5 - y) * 2.4).toFixed(2) + 'deg');
         card.classList.add('is-pointer-active');
       });
       card.addEventListener('pointerleave', () => {
@@ -599,60 +878,60 @@
     elements.forEach(element => revealObserver.observe(element));
   }
 
+  /* Tabbed screenshot stories (Mnemosine and Hefesto). Each [data-interface-story] keeps its own state. */
   function syncInterfaceStory() {
-    const story = $('[data-interface-story]');
-    if (!story) return;
-    const steps = $$('[data-story-step]', story);
-    const active = steps.find(step => step.dataset.storyStep === activeStoryStep) || steps[0];
-    if (!active) return;
-    activeStoryStep = active.dataset.storyStep;
-    steps.forEach(step => {
-      const selected = step === active;
-      step.classList.toggle('is-active', selected);
-      step.setAttribute('aria-selected', String(selected));
+    $$('[data-interface-story]').forEach(story => {
+      const name = story.dataset.interfaceStory;
+      const steps = $$('[data-story-step]', story);
+      const active = steps.find(step => step.dataset.storyStep === storyState[name]) || steps[0];
+      if (!active) return;
+      storyState[name] = active.dataset.storyStep;
+      steps.forEach(step => {
+        const selected = step === active;
+        step.classList.toggle('is-active', selected);
+        step.setAttribute('aria-selected', String(selected));
+      });
+      const title = $('[data-story-title]', story);
+      const text = $('[data-story-text]', story);
+      const caption = $('[data-story-caption]', story);
+      const number = $('[data-story-number]', story);
+      const image = $('[data-story-image]', story);
+      if (title) title.textContent = t(active.dataset.titleKey);
+      if (text) text.textContent = t(active.dataset.textKey);
+      if (caption) caption.textContent = t(active.dataset.caption);
+      if (number) number.textContent = String(steps.indexOf(active) + 1).padStart(2, '0');
+      if (image) image.alt = language === 'en' ? active.dataset.altEn : active.dataset.altEs;
+      $('[role="tabpanel"]', story)?.setAttribute('aria-labelledby', active.id);
     });
-    const copyNumber = activeStoryStep === 'overview' ? '1' : activeStoryStep === 'inventory' ? '2' : '3';
-    const image = $('[data-story-image]', story);
-    const caption = $('[data-story-caption]', story);
-    const title = $('#story-step-title');
-    const description = $('#story-step-text');
-    const copyKeys = activeStoryStep === 'overview' ? ['story.step1','story.step1d'] : activeStoryStep === 'inventory' ? ['story.step2','story.step2d'] : ['story.step3','story.step3d'];
-    if (title) title.textContent = t(copyKeys[0]);
-    if (description) description.textContent = t(copyKeys[1]);
-    if (caption) caption.textContent = t(active.dataset.caption);
-    const number = $('[data-story-number]', story);
-    if (number) number.textContent = copyNumber.padStart(2, '0');
-    if (image) image.alt = language === 'en' ? active.dataset.altEn : active.dataset.altEs;
-    $('#hefesto-screen')?.setAttribute('aria-labelledby', active.id);
   }
 
   function setupInterfaceStory() {
-    const story = $('[data-interface-story]');
-    if (!story) return;
-    const steps = $$('[data-story-step]', story);
-    const image = $('[data-story-image]', story);
-    if (!steps.length || !image) return;
-    steps.forEach((step, index) => {
-      step.addEventListener('click', () => {
-        if (step.dataset.storyStep !== activeStoryStep) {
+    $$('[data-interface-story]').forEach(story => {
+      const name = story.dataset.interfaceStory;
+      const steps = $$('[data-story-step]', story);
+      const image = $('[data-story-image]', story);
+      if (!steps.length || !image) return;
+      steps.forEach((step, index) => {
+        step.addEventListener('click', () => {
+          if (step.dataset.storyStep === storyState[name]) return;
           image.classList.remove('screen-transition');
           void image.offsetWidth;
           image.src = step.dataset.screen;
           image.classList.add('screen-transition');
-          activeStoryStep = step.dataset.storyStep;
+          storyState[name] = step.dataset.storyStep;
           syncInterfaceStory();
-        }
-      });
-      step.addEventListener('keydown', event => {
-        let nextIndex = index;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % steps.length;
-        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index + steps.length - 1) % steps.length;
-        else if (event.key === 'Home') nextIndex = 0;
-        else if (event.key === 'End') nextIndex = steps.length - 1;
-        else return;
-        event.preventDefault();
-        steps[nextIndex].focus();
-        steps[nextIndex].click();
+        });
+        step.addEventListener('keydown', event => {
+          let nextIndex = index;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % steps.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index + steps.length - 1) % steps.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = steps.length - 1;
+          else return;
+          event.preventDefault();
+          steps[nextIndex].focus();
+          steps[nextIndex].click();
+        });
       });
     });
     syncInterfaceStory();
@@ -694,7 +973,7 @@
     backTop?.addEventListener('click', () => window.scrollTo({top:0, behavior:motionOK ? 'smooth' : 'auto'}));
 
     const navLinks = $$('.desktop-nav a[href^="#"], .mobile-nav a[href^="#"]');
-    const sections = ['ecosistema','soluciones','integraciones','nosotros','desarrolladores','estado','casos','precios','contacto'].map(id => document.getElementById(id)).filter(Boolean);
+    const sections = ['mnemosine','ecosistema','soluciones','proceso','hefesto','nosotros','desarrolladores','estado','casos','precios','contacto'].map(id => document.getElementById(id)).filter(Boolean);
     if ('IntersectionObserver' in window && sections.length) {
       const activeObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -724,7 +1003,6 @@
     }
   }
 
-
   function setupCredentialRequests() {
     const form = $('#credentials-form');
     if (!form) return;
@@ -745,18 +1023,17 @@
         'No passwords, API keys, private keys or access tokens are included.'
       ].join('\n');
       $('#credentials-feedback').textContent = t('credentials.feedback');
-      const mailto = 'mailto:ecuappmail@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      window.location.href = mailto;
+      window.location.href = 'mailto:ecuappmail@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }
 
   function setupProductEvents() {
     document.addEventListener('click', event => {
       const button = event.target.closest('[data-open-product]');
-      if (button) {
-        if (button.tagName === 'A') event.preventDefault();
-        openProduct(button.dataset.openProduct);
-      }
+      if (!button) return;
+      if (button.tagName === 'A') event.preventDefault();
+      closeMegaMenus();
+      openProduct(button.dataset.openProduct);
     });
   }
 
@@ -775,7 +1052,8 @@
     setupInterfaceStory();
     setupScrollEffects();
     $('#language-select')?.addEventListener('change', event => setLanguage(event.target.value));
-    $('#year') && ($('#year').textContent = String(new Date().getFullYear()));
+    const year = $('#year');
+    if (year) year.textContent = String(new Date().getFullYear());
     renderTranslations();
     observeReveals();
   }
