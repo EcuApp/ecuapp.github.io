@@ -9,12 +9,12 @@ const publicHtml = readFileSync(resolve(root, "index.html"), "utf8");
 const publicJs = readFileSync(resolve(root, "assets/site.js"), "utf8");
 
 // Only source code that is already public may be linked. Private product sources must never ship.
-const PUBLIC_SOURCE_LINKS = ["https://github.com/EcuApp/afrodita"];
+const PUBLIC_SOURCE_LINKS = [];
 const withoutPublicSources = text => PUBLIC_SOURCE_LINKS.reduce((result, url) => result.split(url).join(""), text);
 assert.doesNotMatch(withoutPublicSources(publicHtml + publicJs), /github\.com|repositori|repository/i, "Internal repository details must not ship in public source");
 
 // Expected portfolio shape. Update these numbers together with PRODUCTS in assets/site.js.
-const EXPECTED_PRODUCTS = 15;
+const EXPECTED_PRODUCTS = 17;
 const EXPECTED_BUSINESS = 5;
 const EXPECTED_RELEASED = 2;
 const EXPECTED_DIAGRAM_NODES = 7;

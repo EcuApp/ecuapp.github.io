@@ -37,7 +37,7 @@ La plataforma de marca —propósito, voz, mensajes aprobados, paleta y reglas d
 | Área | Qué incluye |
 |---|---|
 | **Mnemosine** | Capturas reales en pestañas: memoria del proyecto, ruta de trabajo, base de datos, contratos, agentes de IA y camino a producción. |
-| **Portafolio** | 15 productos con filtros, fichas de detalle y versión de cada producto. |
+| **Portafolio** | 17 productos con filtros, fichas de detalle y versión de cada producto. |
 | **Cómo construimos** | Cinco etapas, con el aporte de Mnemosine en cada una. |
 | **Quiénes somos** | Posicionamiento de startup, cifras del portafolio y tarjeta del fundador. |
 | **Ingeniería** | Stack tecnológico, ejemplos conceptuales de API B2B, MCP e interfaces, y casos de ingeniería. |
