@@ -20,7 +20,7 @@
       noteEs:'Memoria de proyecto, ruta de trabajo, diagramas de datos y agentes por MCP o API.',
       noteEn:'Project memory, work route, data diagrams and agents via MCP or API.',
       tags:['AI agents','MCP','Project memory']},
-    {id:'hefesto',name:'Hefesto',icon:'grid',group:'business',stage:'release',slot:1,menu:true,footer:true,section:'#hefesto',
+    {id:'hefesto',name:'Hefesto',icon:'grid',group:'business',stage:'release',slot:1,menu:true,footer:true,section:'#hefesto',appUrl:'https://ecuapp.net/el-veci/',
       categoryEs:'Gestión empresarial · tienda en línea',categoryEn:'Business operations · online store',
       summaryEs:'Ventas, inventario, compras, reparto y tienda en línea de cada negocio, en la web y como aplicación instalable.',
       summaryEn:'Sales, inventory, purchasing, delivery and an online store for every business, on the web and as an installable app.',
@@ -29,7 +29,7 @@
       noteEs:'Ventas, inventario, tienda en línea, roles y auditoría.',
       noteEn:'Sales, inventory, online store, roles and audit.',
       tags:['ERP','PWA','Spring Boot','React']},
-    {id:'mercurio',name:'Mercurio',icon:'receipt',group:'business',stage:'dev',slot:2,menu:true,footer:true,
+    {id:'mercurio',name:'Mercurio',icon:'receipt',group:'business',stage:'dev',slot:2,menu:true,footer:true,appUrl:'https://ecuapp.net/app-mercurio-ec',
       categoryEs:'Facturación electrónica',categoryEn:'Electronic invoicing',
       summaryEs:'Facturación electrónica para el SRI por API: genera, envía y conserva los comprobantes.',
       summaryEn:'Electronic invoicing for Ecuador’s SRI through an API: it creates, sends and keeps every document.',
@@ -65,7 +65,7 @@
       noteEs:'Datos clínicos, auditoría e interoperabilidad HL7 FHIR.',
       noteEn:'Clinical data, auditing and HL7 FHIR interoperability.',
       tags:['HealthTech','HL7 FHIR','Spring Boot']},
-    {id:'tyr',name:'TYR',icon:'shield',group:'platform',stage:'dev',slot:4,menu:true,footer:false,
+    {id:'tyr',name:'TYR',icon:'shield',group:'platform',stage:'dev',slot:4,menu:true,footer:false,appUrl:'https://ecuapp.net/app-tyr-ec',
       categoryEs:'Firma electrónica · confianza digital',categoryEn:'E-signature · digital trust',
       summaryEs:'Custodia certificados y firma documentos XML por API, con librerías ecuatorianas de firma.',
       summaryEn:'It keeps certificates and signs XML documents through an API, on Ecuadorian signature libraries.',
@@ -229,7 +229,7 @@
       'catalog.eyebrow':'PORTAFOLIO DE PRODUCTOS','catalog.title':'Productos propios, construidos con Mnemosine.',
       'catalog.text':'Cada producto avanza por versiones. Los que ya cerraron su V1 lo indican; el resto está en desarrollo.',
       'filter.label':'Filtrar productos','filter.all':'Todos','filter.business':'Gestión','filter.platform':'Plataformas','filter.innovation':'IA e innovación',
-      'count':'productos','details':'Ver detalles','code':'Ver código',
+      'count':'productos','details':'Ver detalles','code':'Ver código','app.open':'Abrir en producción',
 
       'solutions.eyebrow':'SERVICIOS','solutions.title':'Construimos la pieza que tu operación necesita.',
       'solutions.text':'Partimos de tus flujos, sistemas y restricciones. Con Mnemosine previsualizamos cada pieza —interfaz, API, MCP o automatización— antes de construirla.',
@@ -382,7 +382,7 @@
       'catalog.eyebrow':'PRODUCT PORTFOLIO','catalog.title':'Our own products, built with Mnemosine.',
       'catalog.text':'Every product moves forward in versions. Those with a complete V1 say so; the rest are in development.',
       'filter.label':'Filter products','filter.all':'All','filter.business':'Management','filter.platform':'Platforms','filter.innovation':'AI & innovation',
-      'count':'products','details':'View details','code':'View code',
+      'count':'products','details':'View details','code':'View code','app.open':'Open production app',
 
       'solutions.eyebrow':'SERVICES','solutions.title':'We build the piece your operations need.',
       'solutions.text':'We start with your workflows, systems and constraints. With Mnemosine we preview every piece —interface, API, MCP or automation— before building it.',
@@ -576,13 +576,21 @@
     return '<a class="' + className + '" href="' + escapeHtml(product.code) + '" target="_blank" rel="noopener">' + t('code') + ' ↗</a>';
   }
 
+  function appLink(product, className) {
+    if (!product.appUrl) return '';
+    return '<a class="' + className + '" href="' + escapeHtml(product.appUrl) + '" target="_blank" rel="noopener noreferrer">' + t('app.open') + ' ↗</a>';
+  }
+
   function productCard(product) {
+    const productionLink = product.appUrl
+      ? '<div class="product-repo-row">' + appLink(product, 'product-live-link') + '</div>'
+      : '';
     return '<article class="product-card reveal" data-category="' + product.group + '">' +
       '<div class="product-card-top"><span class="product-logo" aria-hidden="true">' + productIcon(product) + '</span>' + stagePill(product) + '</div>' +
       '<span class="product-category">' + localized(product, 'category') + '</span><h3>' + product.name + '</h3><p>' + localized(product, 'summary') + '</p>' +
       '<div class="product-card-bottom"><small>' + product.tags.slice(0,3).join(' · ') + '</small>' + codeLink(product, 'product-code-link') +
       '<button class="product-detail-button" type="button" data-open-product="' + product.id + '">' + t('details') + ' ↗</button></div>' +
-      '</article>';
+      productionLink + '</article>';
   }
 
   function renderDiagram() {
@@ -663,11 +671,13 @@
     if (!product || !dialog) return;
     dialog.dataset.product = id;
     const sectionLink = product.section ? '<a class="button button-outline" href="' + product.section + '" data-dialog-jump>' + t('modal.section') + ' ↗</a>' : '';
+    const launchLink = appLink(product, 'button button-primary');
+    const accessButtonClass = product.appUrl ? 'button button-outline' : 'button button-primary';
     $('#product-dialog-content').innerHTML =
       '<span class="eyebrow">' + localized(product, 'category') + '</span><h2 id="product-dialog-title"><span class="product-dialog-icon">' + productIcon(product) + '</span>' + product.name + '</h2>' +
       '<p>' + localized(product, 'detail') + '</p><div class="dialog-meta"><span>' + t('modal.stage') + ': ' + stageLabel(product) + '</span>' +
       product.tags.map(tag => '<span>' + tag + '</span>').join('') + '</div><div class="dialog-actions">' +
-      '<button class="button button-primary" type="button" data-open-credentials data-credential-product="' + product.id + '">' + t('modal.access') + ' ↗</button>' +
+      launchLink + '<button class="' + accessButtonClass + '" type="button" data-open-credentials data-credential-product="' + product.id + '">' + t('modal.access') + ' ↗</button>' +
       '<a class="button button-outline" href="#contacto" data-dialog-jump>' + t('modal.contact') + ' ↗</a>' + sectionLink +
       codeLink(product, 'button button-outline') + '</div>';
     $$('[data-dialog-jump]', $('#product-dialog-content')).forEach(link => link.addEventListener('click', event => {
