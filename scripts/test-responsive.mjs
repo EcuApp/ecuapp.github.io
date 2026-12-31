@@ -288,7 +288,7 @@ try {
   const productionLinks = await page.locator("#product-grid .product-live-link").evaluateAll(links => links.map(link => ({
     href: link.href,
     target: link.target,
-    rel: link.rel.split(/\\s+/)
+    rel: link.rel.split(/\s+/)
   })));
   assert.deepEqual(productionLinks.map(link => link.href).sort(), Object.values(PRODUCTION_APP_LINKS).sort(),
     "Hefesto, Mercurio and TYR must expose their production URLs in the catalog");
