@@ -19,6 +19,11 @@ const EXPECTED_BUSINESS = 5;
 const EXPECTED_RELEASED = 2;
 const EXPECTED_DIAGRAM_NODES = 7;
 const FOUNDER_PROFILE = "https://jhonnyminian92.github.io/";
+const PRODUCTION_APP_LINKS = {
+  hefesto: "https://ecuapp.net/el-veci/",
+  mercurio: "https://ecuapp.net/app-mercurio-ec",
+  tyr: "https://ecuapp.net/app-tyr-ec"
+};
 
 const port = 4173;
 const mime = {
@@ -279,6 +284,17 @@ try {
   const codeLinks = await page.locator("#product-grid .product-code-link").evaluateAll(links => links.map(link => link.href));
   assert.deepEqual(codeLinks, PUBLIC_SOURCE_LINKS, "Unexpected source-code links in the catalog");
 
+  // Production destinations must be visible from the catalog and open safely in a new tab.
+  const productionLinks = await page.locator("#product-grid .product-live-link").evaluateAll(links => links.map(link => ({
+    href: link.href,
+    target: link.target,
+    rel: link.rel.split(/\\s+/)
+  })));
+  assert.deepEqual(productionLinks.map(link => link.href).sort(), Object.values(PRODUCTION_APP_LINKS).sort(),
+    "Hefesto, Mercurio and TYR must expose their production URLs in the catalog");
+  assert.ok(productionLinks.every(link => link.target === "_blank" && link.rel.includes("noopener") && link.rel.includes("noreferrer")),
+    "Production app links must open in a safe new tab");
+
   // Mnemosine story tabs switch screenshot, caption and copy independently of the Hefesto story.
   await clickCentered(page.locator("#mnemosine-tab-database"));
   const mnemosineStory = await page.evaluate(() => ({
@@ -345,6 +361,9 @@ try {
   assert.equal(await page.locator(".nav-item.is-open").count(), 0, "Mega-menu should close after choosing a product");
   assert.match(await page.locator("#product-dialog-content").innerText(), /Hefesto/, "Mega-menu opened the wrong product");
   assert.match(await page.locator("#product-dialog-content").innerText(), /V1 cerrada/, "Hefesto must show its closed V1");
+  const hefestoProductionLink = page.locator("#product-dialog-content a[href=\"" + PRODUCTION_APP_LINKS.hefesto + "\"]");
+  assert.equal(await hefestoProductionLink.count(), 1, "Hefesto product detail must link to El Veci in production");
+  assert.equal(await hefestoProductionLink.getAttribute("target"), "_blank", "Hefesto production link must open in a new tab");
   assert.doesNotMatch(await page.locator("#product-dialog-content").innerText(), /github|repositorio|repository/i, "Product detail exposed internal source data");
   await page.locator(".dialog-close").click();
 
