@@ -246,6 +246,8 @@ html[data-theme="dark"] .gradient-text { background-image: linear-gradient(100de
 .product-repo-row { position: relative; z-index: 1; margin-top: 9px; }
 .product-repo { color: var(--blue); font-size: 10px; font-weight: 700; }
 .product-repo:hover { text-decoration: underline; text-underline-offset: 3px; }
+.product-live-link { color: var(--blue); font-size: 10px; font-weight: 800; }
+.product-live-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .small-print { color: var(--soft); font-size: 10px; }
 .product-detail-button { padding: 0; border: 0; color: var(--blue); background: transparent; font-size: 11px; font-weight: 800; cursor: pointer; }
 .product-detail-button:hover { text-decoration: underline; text-underline-offset: 3px; }
