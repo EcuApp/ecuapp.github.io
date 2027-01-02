@@ -220,6 +220,7 @@ for (const reducedMotion of ["reduce", "no-preference"]) tests[`escenas de produ
   const later = await copy("#lienzo-fitness");
   assert.notEqual(later, today, "El tiempo no cambia la figura");
   assert.equal(await page.locator("#fit-tiempo").getAttribute("aria-valuetext"), "Con tu rutina");
+  for (const product of ["Fitness", "Fierro Slug"]) assert.equal(await page.locator(`[data-socio][href$="${encodeURIComponent(`socio de ${product}.`)}"]`).count(), 1, `Falta invitar a socios en ${product}`);
   await page.click("#fit-girar");
   await page.waitForTimeout(1300);
   assert.notEqual(await copy("#lienzo-fitness"), later, "El botón no gira la figura");

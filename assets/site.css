@@ -446,11 +446,16 @@ html[data-theme="dark"] .con-para > div:first-child h3 { color: var(--info); }
 .js .p-helios:not(.es-viva) .lectura li i::before { transform: scaleX(0); }
 .p-fitness { --muted: #cfc8ea; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; background: #150d33 radial-gradient(46% 62% at 66% 46%, #5c1650, transparent 74%), radial-gradient(50% 70% at 98% 50%, #123f78, transparent 76%); background-color: #150d33; background-image: radial-gradient(46% 62% at 66% 46%, #5c1650, transparent 74%), radial-gradient(50% 70% at 98% 50%, #123f78, transparent 76%); }
 .fitness-figura { position: relative; align-self: stretch; min-height: 440px; margin-left: -40px; }
-.fitness-figura canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; } .fitness-figura canvas:active { cursor: grabbing; }
+.fitness-figura canvas { position: absolute; inset: 0; mask-image: linear-gradient(90deg, transparent, #000 13%, #000 92%, transparent); cursor: grab; touch-action: pan-y; } .fitness-figura canvas:active { cursor: grabbing; }
 .fitness-control { display: grid; gap: 6px; margin-block: 18px 12px; }
 .fitness-control label { font-weight: 650; }
 .fitness-control p { display: flex; justify-content: space-between; font-size: .875rem; }
-.fitness-control .button { justify-self: start; min-height: 44px; margin-top: 6px; }
+.fit-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; } .fitness-control .button { min-height: 44px; padding-inline: 16px; }
+.socios { display: grid; justify-items: start; gap: 10px; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .2); } .socios .button { min-height: 44px; padding-inline: 16px; }
+.fit-sexos { display: flex; padding: 3px; border-radius: var(--radius); background: rgb(255 255 255 / .12); }
+.fit-sexos button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 7px; background: none; color: var(--ink); font-weight: 650; cursor: pointer; transition: background-color var(--fast), color var(--fast); } .fit-sexos [aria-pressed="true"] { background: var(--ink); color: #150d33; }
+/* El suelo de la escena: la figura trae su propia sombra. */
+.fitness-figura::before { position: absolute; right: 0; bottom: 0; left: 0; height: 24%; content: ""; background: radial-gradient(50% 50% at 50% 50%, rgb(91 124 255 / .34), transparent); }
 .fitness-control input { --v: 0%; appearance: none; width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; }
 .fitness-control input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff4a8a, #46b0ff) 0 / var(--v) 100% no-repeat, rgb(255 255 255 / .22); }
 .fitness-control input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #ff4a8a, #46b0ff) 0 / var(--v) 100% no-repeat, rgb(255 255 255 / .22); }
@@ -674,7 +679,7 @@ canvas.juego-pixeles.juego-pixeles { width: 104%; height: 106%; }
   .p-helios, .p-fitness { grid-template-columns: 1fr; } .helios-rostro { min-height: 320px; margin-block: -24px; } 
   /* La figura queda pegada a sus controles: se ve cambiar mientras se mueve el tiempo. */
   .p-fitness { padding-block: 22px; } .p-fitness .p-texto { display: contents; } .p-fitness .p-texto > * { margin-inline: 22px; }
-  .fitness-figura { order: 1; min-height: 300px; margin: 0; } .p-fitness .fitness-control { order: 2; } .p-fitness :is(.nota, .text-link) { order: 3; }
+  .fitness-figura { order: 1; min-height: 300px; margin: 0; } .p-fitness .fitness-control { order: 2; } .p-fitness :is(.nota, .text-link, .socios) { order: 3; } .p-fitness .socios .nota { order: 0; }
   .momentos > div, .con-para, .servicios, .canales { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .site-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }

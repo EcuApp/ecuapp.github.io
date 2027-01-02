@@ -214,8 +214,7 @@ function figuras() {
 
   const lienzo = $('#lienzo-fitness'), tiempo = $('#fit-tiempo');
   alAcercarse(lienzo, '200px 0px', conFallo(async () => {
-    const { cuerpo } = await motor(), figura = await cuerpo(lienzo);
-    figura.girar(.45);
+    const { persona } = await motor(), figura = await persona(lienzo);
     const mover = () => {
       figura.formar(tiempo.value / 100);
       tiempo.style.setProperty('--v', `${tiempo.value}%`);
@@ -224,11 +223,19 @@ function figuras() {
     tiempo.addEventListener('input', mover);
     alCambiarIdioma(mover);
     mover();
-    $('#fit-girar').addEventListener('click', () => figura.sumar(Math.PI / 2));
+    $('#fit-girar').addEventListener('click', () => figura.girar(6));
+    const sexos = $$('[data-sexo]');
+    let pedido = 0;
+    sexos.forEach(boton => boton.addEventListener('click', async () => {
+      const turno = ++pedido;
+      sexos.forEach(otro => otro.setAttribute('aria-pressed', String(otro === boton)));
+      if (turno === pedido) await figura.vestir(boton.dataset.sexo === 'm');
+    }));
     let antes = null;
+    lienzo.addEventListener('pointerenter', () => figura.preparar());
     lienzo.addEventListener('pointerdown', evento => { antes = evento.clientX; lienzo.setPointerCapture(evento.pointerId); });
-    lienzo.addEventListener('pointermove', evento => { if (antes === null) return; figura.sumar((evento.clientX - antes) / 110); antes = evento.clientX; });
-    for (const fin of ['pointerup', 'pointercancel']) lienzo.addEventListener(fin, () => { antes = null; });
+    lienzo.addEventListener('pointermove', evento => { if (antes === null) return; figura.arrastrar((evento.clientX - antes) / 18); antes = evento.clientX; });
+    for (const fin of ['pointerup', 'pointercancel']) lienzo.addEventListener(fin, () => { if (antes !== null) { antes = null; figura.soltar(); } });
   }));
 }
 

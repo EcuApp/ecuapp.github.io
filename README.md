@@ -41,8 +41,9 @@ assets/site.js             Textos en inglés e interacciones
 assets/fonts/              Manrope y DM Sans (OFL)
 assets/mnemosine-vistas/   Recortes de Mnemosine que usa la página
 assets/vivo.js             Demostraciones: venta de prueba, versiones, voz y héroes
-assets/figuras.js          Figuras de puntos en Canvas 2D; se cargan al acercarse
-assets/figuras.bin         Puntos del rostro y del cuerpo
+assets/figuras.js          Figuras en Canvas 2D; se cargan al acercarse
+assets/figuras.bin         Puntos del rostro de Helios
+assets/productos/fitness/  Vistas de la persona de Fitness: {h,m}-{momento}-{giro}.webp
 assets/productos/          Arte de Fierro Slug
 assets/mnemosine/          Capturas originales; no se publican
 assets/screens/            Capturas de la versión anterior; no se publican

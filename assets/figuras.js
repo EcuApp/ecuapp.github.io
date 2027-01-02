@@ -1,5 +1,5 @@
 /*
- * Figuras hechas de puntos en un lienzo 2D: la memoria de Mnemosine, el rostro de Helios y la figura de Fitness.
+ * Figuras en un lienzo 2D: la memoria de Mnemosine y el rostro de Helios, hechos de puntos, y la persona de Fitness.
  * site.js carga este módulo cuando una de ellas está por entrar en la pantalla.
  * Un lienzo solo dibuja mientras se ve y algo se mueve; después se queda quieto y no gasta batería.
  */
@@ -39,26 +39,23 @@ class Lienzo {
   }
 }
 
-/* ---------- Cuerpo y rostro: los genera scripts/build-figuras.mjs ---------- */
-let archivo;
-async function leerFiguras() {
-  archivo ??= fetch('/assets/figuras.bin').then(respuesta => { if (!respuesta.ok) throw new Error(respuesta.status); return respuesta.arrayBuffer(); });
-  const datos = await archivo;
-  const [CUERPO, ROSTRO] = new Uint16Array(datos, 0, 2);
-  let lugar = 4;
-  const tomar = (Tipo, cantidad) => { const parte = new Tipo(datos.slice(lugar, lugar += cantidad * Tipo.BYTES_PER_ELEMENT)); return parte; };
-  const cuerpo = { total: CUERPO, puntos: tomar(Int16Array, CUERPO * 3), meta: tomar(Int16Array, CUERPO * 3), normales: tomar(Int8Array, CUERPO * 3), partes: tomar(Uint8Array, CUERPO) };
-  const rostro = { total: ROSTRO, puntos: tomar(Int16Array, ROSTRO * 3), normales: tomar(Int8Array, ROSTRO * 3), partes: tomar(Uint8Array, ROSTRO) };
-  return { cuerpo, rostro };
+/* ---------- Rostro de Helios: lo genera scripts/build-figuras.mjs ---------- */
+async function leerRostro() {
+  const respuesta = await fetch('/assets/figuras.bin');
+  if (!respuesta.ok) throw new Error(respuesta.status);
+  const datos = await respuesta.arrayBuffer(), [total] = new Uint16Array(datos, 0, 1);
+  let lugar = 2;
+  const tomar = (Tipo, cantidad) => new Tipo(datos.slice(lugar, lugar += cantidad * Tipo.BYTES_PER_ELEMENT));
+  return { total, puntos: tomar(Int16Array, total * 3), normales: tomar(Int8Array, total * 3), partes: tomar(Uint8Array, total) };
 }
 
 /* Los colores se calculan una vez: una lista por tono y por nivel de luz. */
 const NIVELES = 8;
 const paleta = (oscuro, claro) => Array.from({ length: NIVELES }, (_, n) => color(mezclar(oscuro, claro, n / (NIVELES - 1)), .3 + .7 * n / (NIVELES - 1)));
 
-function figura3D(canvas, { total, puntos, meta, normales, partes }, { escala, centro = .5, pintura, barrido = false }) {
+function figura3D(canvas, { total, puntos, normales, partes }, { escala, centro = .5, pintura }) {
   const rnd = azar(7), nube = Float32Array.from({ length: total * 3 }, () => (rnd() - .5) * 2.6);
-  const estado = { giro: 0, giroA: 0, alza: 0, alzaA: 0, forma: 0, formaA: 0, llegada: 0, linea: -1 };
+  const estado = { giro: 0, giroA: 0, alza: 0, alzaA: 0, llegada: 0, linea: -1 };
   const vista = new Float32Array(total * 7);
   let fondo = new Float32Array(0);
   const lienzo = new Lienzo(canvas, (ctx, ancho, alto, paso) => {
@@ -68,9 +65,9 @@ function figura3D(canvas, { total, puntos, meta, normales, partes }, { escala, c
       estado[clave] += falta * (1 - Math.exp(-paso / ritmo));
       return true;
     };
-    let sigue = [acercar('giro', 190), acercar('alza', 190), acercar('forma', 130)].some(Boolean);
+    let sigue = [acercar('giro', 190), acercar('alza', 190)].some(Boolean);
     if (estado.llegada < 1) { estado.llegada = Math.min(1, estado.llegada + paso / 1300); sigue = true; }
-    if (barrido && estado.linea >= 0) { estado.linea += paso / 2400; if (estado.linea > 1) estado.linea = -1; else sigue = true; }
+    if (estado.linea >= 0) { estado.linea += paso / 2400; if (estado.linea > 1) estado.linea = -1; else sigue = true; }
     const cg = Math.cos(estado.giro), sg = Math.sin(estado.giro), ca = Math.cos(estado.alza), sa = Math.sin(estado.alza);
     const radio = Math.min(alto * escala, ancho * .5 * escala * 2.1), cx = ancho / 2, cy = alto * centro, grano = entre(radio / 190, .8, 1.9);
     const altura = estado.linea < 0 ? 9 : 1.1 - estado.linea * 2.2;
@@ -79,10 +76,8 @@ function figura3D(canvas, { total, puntos, meta, normales, partes }, { escala, c
     if (fondo.length !== columnas * (Math.ceil(alto / CELDA) + 1)) fondo = new Float32Array(columnas * (Math.ceil(alto / CELDA) + 1));
     fondo.fill(-9);
     for (let i = 0; i < total; i++) {
-      const j = i * 3, m = estado.forma;
-      let x = puntos[j], y = puntos[j + 1], z = puntos[j + 2];
-      if (meta && m) { x += (meta[j] - x) * m; y += (meta[j + 1] - y) * m; z += (meta[j + 2] - z) * m; }
-      x /= 24000; y /= 24000; z /= 24000;
+      const j = i * 3;
+      let x = puntos[j] / 24000, y = puntos[j + 1] / 24000, z = puntos[j + 2] / 24000;
       if (estado.llegada < 1) {
         const falta = 1 - suave(entre((estado.llegada - (1 - y) * .25) / .5, 0, 1));
         x += nube[j] * falta; y += nube[j + 1] * falta; z += nube[j + 2] * falta;
@@ -113,18 +108,15 @@ function figura3D(canvas, { total, puntos, meta, normales, partes }, { escala, c
   });
   return {
     girar(giro, alza = 0) { estado.giroA = giro; estado.alzaA = alza; lienzo.mover(); },
-    sumar(giro) { estado.giroA += giro; lienzo.mover(); },
-    formar(valor) { estado.formaA = valor; lienzo.mover(); },
-    barrer() { if (!quieto.matches && estado.linea < 0) { estado.linea = 0; lienzo.mover(); } },
-    get giro() { return estado.giroA; }
+    barrer() { if (!quieto.matches && estado.linea < 0) { estado.linea = 0; lienzo.mover(); } }
   };
 }
 
 export async function rostro(canvas) {
-  const { rostro: datos } = await leerFiguras();
+  const datos = await leerRostro();
   const base = paleta([24, 84, 112], [214, 246, 255]), rasgo = paleta([150, 226, 245], [255, 255, 255]);
   const figura = figura3D(canvas, datos, {
-    escala: .56, centro: .56, barrido: true,
+    escala: .56, centro: .56,
     pintura(nx, ny, nz, parte, y, linea) {
       /* Luz desde arriba a la izquierda y un filo de luz a la derecha: el tamaño de cada punto dibuja la sombra. */
       const frente = Math.max(0, nx * -.56 + ny * .5 + nz * .66), filo = Math.max(0, nx) * (1 - nz) ** 1.5;
@@ -137,19 +129,60 @@ export async function rostro(canvas) {
   return figura;
 }
 
-export async function cuerpo(canvas) {
-  const { cuerpo: datos } = await leerFiguras();
-  const rosa = [255, 74, 138], azul = [70, 176, 255], TONOS = 9;
-  const tonos = claro => Array.from({ length: TONOS }, (_, t) => { const tono = mezclar(rosa, azul, t / (TONOS - 1)); return paleta(mezclar(tono, [40, 30, 90], .62), mezclar(tono, [255, 255, 255], claro)); });
-  const piel = tonos(.42), ropa = paleta([64, 66, 130], [206, 245, 120]), pelo = tonos(.1);
-  return figura3D(canvas, datos, {
-    escala: .465, centro: .5,
-    pintura(nx, ny, nz, parte) {
-      const borde = (1 - nz) ** 1.6, luz = entre(.36 + borde * .8 + Math.abs(nx) * .22 + Math.max(0, ny) * .15, 0, 1), nivel = Math.round(luz * (NIVELES - 1)), tono = Math.round((nx * .5 + .5) * (TONOS - 1));
-      if (parte === 1) return { tinta: ropa[Math.round(entre(luz - .05, 0, 1) * (NIVELES - 1))], tamano: 1.9 };
-      return { tinta: (parte === 2 ? pelo : piel)[tono][nivel], tamano: 1.55 + luz * .8 };
+/* ---------- Persona de Fitness: la misma figura de la aplicación, tomada en 24 giros y 3 momentos ---------- */
+const GIROS = 24, MOMENTOS = 3;
+export async function persona(canvas) {
+  const cuadros = new Map(), nombre = (sexo, momento, giro) => `${sexo}-${momento}-${String(((giro % GIROS) + GIROS) % GIROS).padStart(2, '0')}`;
+  const pedir = clave => {
+    if (!cuadros.has(clave)) cuadros.set(clave, (async () => {
+      const imagen = new Image();
+      imagen.src = `/assets/productos/fitness/${clave}.webp`;
+      try { await imagen.decode(); cuadros.set(clave, imagen); } catch { cuadros.delete(clave); }
+    })());
+    return cuadros.get(clave);
+  };
+  const momentos = (sexo, giro) => Promise.all(Array.from({ length: MOMENTOS }, (_, m) => pedir(nombre(sexo, m, giro))));
+  const estado = { giro: 21, giroA: 21, forma: 0, formaA: 0, mujer: 0, mujerA: 0, llegada: 0 };
+  const sexoA = () => estado.mujerA ? 'm' : 'h';
+  const vuelta = () => Promise.all(Array.from({ length: GIROS }, (_, g) => pedir(nombre(sexoA(), Math.round(estado.formaA), g))));
+  await momentos('h', estado.giro);
+  let ultimo = null;
+  const lienzo = new Lienzo(canvas, (ctx, ancho, alto, paso) => {
+    let sigue = false;
+    for (const [clave, ritmo] of [['giro', 200], ['forma', 130], ['mujer', 150]]) {
+      const falta = estado[`${clave}A`] - estado[clave];
+      if (Math.abs(falta) < .01) estado[clave] = estado[`${clave}A`];
+      else { estado[clave] += falta * (1 - Math.exp(-paso / ritmo)); sigue = true; }
     }
+    if (estado.llegada < 1) { estado.llegada = Math.min(1, estado.llegada + paso / 1100); sigue = true; }
+    /* Entre dos imágenes se suma una parte de cada una: así el cambio es continuo. */
+    const partes = [], mitades = (valor, maximo) => { const a = Math.floor(valor), t = valor - a; return t < .001 ? [[a, 1]] : [[a, 1 - t], [Math.min(a + 1, maximo), t]]; };
+    for (const [sexo, s] of [['h', 1 - estado.mujer], ['m', estado.mujer]]) if (s > .001)
+      for (const [momento, m] of mitades(estado.forma, MOMENTOS - 1)) for (const [giro, g] of mitades(estado.giro, Infinity)) {
+        const imagen = cuadros.get(nombre(sexo, momento, giro));
+        if (imagen instanceof Image) partes.push([imagen, s * m * g]);
+      }
+    const suma = partes.reduce((total, [, peso]) => total + peso, 0);
+    if (partes.length) ultimo = partes.reduce((a, b) => b[1] > a[1] ? b : a)[0];
+    else if (ultimo) partes.push([ultimo, 1]);
+    const largo = alto, lado = largo * 602 / 860, corte = alto * (1 - suave(estado.llegada));
+    ctx.save();
+    if (corte > 0) { ctx.beginPath(); ctx.rect(0, corte, ancho, alto); ctx.clip(); }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const [imagen, peso] of partes) { ctx.globalAlpha = peso / (suma || 1); ctx.drawImage(imagen, (ancho - lado) / 2, 0, lado, largo); }
+    ctx.restore();
+    if (corte > 0) { ctx.fillStyle = `rgb(197 243 118 / ${(1 - estado.llegada).toFixed(2)})`; ctx.fillRect((ancho - lado * .7) / 2, corte, lado * .7, 2); }
+    return sigue;
   });
+  const quedar = async () => { estado.giroA = Math.round(estado.giroA); await momentos(sexoA(), estado.giroA); lienzo.mover(); };
+  return {
+    preparar: vuelta,
+    formar(valor) { estado.formaA = valor * (MOMENTOS - 1); lienzo.mover(); },
+    async girar(pasos) { const desde = Math.round(estado.giroA); await Promise.all(Array.from({ length: pasos + 1 }, (_, g) => pedir(nombre(sexoA(), Math.round(estado.formaA), desde + g)))); estado.giroA = Math.round(estado.giroA) + pasos; lienzo.mover(); quedar(); },
+    arrastrar(pasos) { estado.giroA += pasos; lienzo.mover(); },
+    soltar: quedar,
+    async vestir(mujer) { await momentos(mujer ? 'm' : 'h', Math.round(estado.giroA)); estado.mujerA = Number(mujer); lienzo.mover(); }
+  };
 }
 
 /* ---------- Memoria de Mnemosine: los mismos puntos toman la forma de cada paso ---------- */

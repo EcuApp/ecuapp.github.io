@@ -38,6 +38,8 @@ for (const [link] of all(html, /<a[^>]*target="_blank"[^>]*>/g)) assert.match(li
 
 // Cada archivo que usa la página existe y se publica
 const used = [...all(html, /(?:src|href)="\/(assets\/[^"#?]+)"/g), ...all(html, /https:\/\/ecuapp\.net\/(assets\/[^"]+)"/g), ...all(css, /url\("\/(assets\/[^"]+)"\)/g), ...all(vivo + figuras, /'\/(assets\/[^']+)'/g)].map(m => m[1]);
+// figuras.js arma el nombre de cada vista de la persona de Fitness: hombre o mujer, tres momentos y 24 giros.
+for (const sexo of "hm") for (let m = 0; m < 3; m++) for (let g = 0; g < 24; g++) used.push(`assets/productos/fitness/${sexo}-${m}-${String(g).padStart(2, "0")}.webp`);
 // vivo.js arma el nombre de cada héroe y de su lugar con los datos de su botón.
 for (const [, heroe, lugar] of all(html, /data-heroe="(\w+)" data-lugar="(\w+)"/g)) used.push(`assets/productos/fierro-${heroe}.webp`, `assets/productos/fierro-${lugar}.webp`);
 for (const file of used) assert.ok(published.has(file), `La página usa un archivo que no se publica: ${file}`);
@@ -83,8 +85,9 @@ for (const [, path] of all(html, /href="(\/(?:veci|app-|skill-)[^"#]*)"/g)) asse
 // Peso de lo que se carga
 const kb = file => statSync(file).size / 1024;
 assert.ok(kb("index.html") < 70 && kb("assets/site.css") < 60 && kb("assets/site.js") < 30, "HTML, CSS o JS pasan su presupuesto");
-assert.ok(kb("assets/vivo.js") < 18 && kb("assets/figuras.js") < 20 && kb("assets/figuras.bin") < 120, "Las escenas pasan su presupuesto");
+assert.ok(kb("assets/vivo.js") < 18 && kb("assets/figuras.js") < 20 && kb("assets/figuras.bin") < 70, "Las escenas pasan su presupuesto");
 assert.doesNotMatch(html, /<(?:script|link)[^>]*figuras/, "Las figuras solo se cargan cuando la persona se acerca a ellas");
 for (const file of published) if (/\.(webp|woff2)$/.test(file)) assert.ok(kb(file) < 120, `${file} pesa más de 120 KB`);
+for (const file of published) if (file.includes("/fitness/")) assert.ok(kb(file) < 30, `${file} pesa más de 30 KB`);
 
 console.log(`Sitio válido: ${published.size} archivos públicos, ${keys.size} textos traducidos, ${visible.length} preguntas, ${shown.length} planes.`);

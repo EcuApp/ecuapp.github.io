@@ -1,6 +1,6 @@
 # Decisión de diseño: productos vivos
 
-Fecha: 2027-01-01 · Veredicto de la clasificación: HUMAN_DECIDES · Estado: PROVISIONAL, falta la revisión del propietario · No publicado
+Fecha: 2027-01-01 · Veredicto de la clasificación: HUMAN_DECIDES · Estado: APROBADO por el propietario, que ordenó publicarlo
 
 ## Decisión
 
@@ -11,7 +11,7 @@ Cada producto se dibuja y funciona dentro de la página, con el fondo de su prop
 | El Veci | Vende, cobra y ve cambiar su inventario, su factura y su día | HTML, CSS y SVG |
 | Mnemosine | Recorre seis pasos: los mismos puntos pasan de idea a plan, datos y pantallas; elige una versión | Canvas 2D y HTML con datos de un proyecto real |
 | Helios | El rostro la sigue y una línea lo recorre; ve valores de una prueba real | Canvas 2D |
-| Fitness | Mueve el tiempo y gira la figura | Canvas 2D |
+| Fitness | Mueve el tiempo, gira la figura y elige hombre o mujer | Canvas 2D con vistas del modelo 3D de la aplicación |
 | Soundtrack | Cambia entre voz a texto, texto a voz y voz clonada | HTML y CSS |
 | Fierro Slug | Elige un héroe; el lugar cambia por bloques, como en un videojuego | Arte del juego y Canvas 2D |
 
@@ -35,10 +35,10 @@ Las dos primeras empatan (1,13 veces). Se construyó la primera porque un marco 
 
 ## Motor, presupuesto y respaldo
 
-- Sin bibliotecas. `vivo.js` 14 KB, `figuras.js` 16 KB y `figuras.bin` 102 KB. Las figuras no se piden hasta que la persona se acerca a Mnemosine o a los próximos productos.
+- Sin bibliotecas. `vivo.js` 14 KB, `figuras.js` 16 KB y `figuras.bin` 57 KB. Fitness pide 3 vistas al acercarse (unos 75 KB) y las demás solo al girarla o cambiar de persona. Las figuras no se piden hasta que la persona se acerca a Mnemosine o a los próximos productos.
 - Un lienzo solo dibuja mientras se ve y algo se mueve.
 - Movimiento reducido: figuras formadas y quietas. Sin JavaScript: se ocultan las demostraciones y queda el texto.
-- Origen de las figuras: malla MakeHuman HM08, CC0, la misma del proyecto Fitness. `scripts/build-figuras.mjs` las crea.
+- Origen: el rostro de Helios sale de la malla MakeHuman HM08 (CC0) con `scripts/build-figuras.mjs`. La persona de Fitness se tomó del visor de la aplicación; licencias en `DESIGN.md`.
 
 ## Juez
 
@@ -57,3 +57,9 @@ Un agente independiente, que no construyó la página, la usó a 360 y 1280 px.
 ## Cómo medir
 
 La página no usa analítica. Con Search Console y los mensajes que llegan por WhatsApp se compara el antes y el después; para el KPI exacto hace falta que el propietario apruebe una analítica sin cookies. Sin ella, prueba de cinco segundos y tarea con cinco dueños de negocio: «muéstrame cómo se hace una venta».
+
+## Cambios pedidos por el propietario en su revisión
+
+- Fitness usa la figura actual de la aplicación, con hombre y mujer, también en las versiones A y B de Mnemosine.
+- Fitness y Fierro Slug tienen un botón «Quiero invertir o ser socio» que abre WhatsApp con el mensaje escrito. Dice solo lo confirmado: serán gratis y tendrán publicidad. No promete ganancias.
+- El juez revisó la página antes de estos cambios; después se comprobaron con las pruebas y mirándolos a 360, 820 y 1280 px.

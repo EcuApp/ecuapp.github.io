@@ -79,7 +79,7 @@ Frases cortas, con palabras del cliente. Primero qué recibe; después cómo se 
 - Narrative scale: tres momentos, los recorridos de productos, la ruta de Mnemosine y las escenas de los próximos productos. Lo demás solo responde a una acción.
 - Reduced motion: las figuras aparecen formadas y quietas, y las demostraciones muestran el resultado sin recorrido.
 - Focus, hover, pressed, feedback, undo and recovery: conservar foco visible, controles nativos y mensajes accesibles.
-- Budgets: HTML < 70 KB, CSS < 60 KB, `site.js` < 30 KB, `vivo.js` < 18 KB, `figuras.js` < 20 KB, `figuras.bin` < 120 KB, cada imagen < 120 KB; los comprueba `validate-site.mjs`. Medir rendimiento en navegador; objetivo Core Web Vitals: LCP <= 2.5 s, INP <= 200 ms y CLS <= 0.1 en el percentil 75.
+- Budgets: HTML < 70 KB, CSS < 60 KB, `site.js` < 30 KB, `vivo.js` < 18 KB, `figuras.js` < 20 KB, `figuras.bin` < 70 KB, cada imagen < 120 KB y cada vista de la persona de Fitness < 30 KB; los comprueba `validate-site.mjs`. Medir rendimiento en navegador; objetivo Core Web Vitals: LCP <= 2.5 s, INP <= 200 ms y CLS <= 0.1 en el percentil 75.
 
 ## Accesibilidad <!-- accessibility -->
 
@@ -95,9 +95,11 @@ Objetivo WCAG 2.2 AA. Usar HTML semántico, etiquetas visibles, teclado, foco vi
 
 ## Imágenes e iconografía <!-- imagery and iconography -->
 
-- Helios y Fitness: figuras de puntos en `assets/figuras.bin`, hechas con la malla MakeHuman HM08 (CC0). No son la foto ni el cuerpo de ninguna persona. Los valores que muestra Helios salen de una prueba real.
+- Helios: rostro de puntos en `assets/figuras.bin`, hecho con la malla MakeHuman HM08 (CC0).
+- Fitness: la persona de la aplicación, hombre y mujer, en 3 momentos y 24 giros (`assets/productos/fitness/{h,m}-{0..2}-{00..23}.webp`). Cuerpo: MakeHuman (CC0) y Momentum Human Rig de Meta (Apache-2.0, modificado); rostro, pelo y ropa: recursos de MakeHuman (CC0). Cuando cambie el modelo de la aplicación se vuelven a tomar las 144 vistas y las versiones A y B de Mnemosine.
+- Ninguna figura es la foto ni el cuerpo de una persona. Los valores que muestra Helios salen de una prueba real.
 - Fierro Slug: `assets/productos/` tiene personajes, lugares y dron del propio juego.
-- Mnemosine: los pasos Plan, Predicción y Modelo son HTML con los datos de un proyecto real (`.vista`); se leen a 360 px y se traducen. Las versiones A, B y C son las de una revisión real de Fitness. `idea.webp` solo se usa sin JavaScript.
+- Mnemosine: los pasos Plan, Predicción y Modelo son HTML con los datos de un proyecto real (`.vista`); se leen a 360 px y se traducen. Las versiones A, B y C son las de una revisión real de Fitness, con la figura actual. `idea.webp` solo se usa sin JavaScript.
 - El Veci: la tienda, los productos y la venta de prueba están dibujados en SVG, con datos de ejemplo, y así se dice.
 - Iconos de línea propios, de 24 px.
 
@@ -107,7 +109,7 @@ Objetivo WCAG 2.2 AA. Usar HTML semántico, etiquetas visibles, teclado, foco vi
 |---|---|---|---|---|---|
 | Base visual existente | `HEAD` | Baseline documented; not a new visual approval | Project implementation | 2027-01-01 | `assets/site.css`, `IDENTIDAD_ECUAPP.md` |
 | Homepage first view | `two-routes` | Approved for local implementation; not published | Owner | 2027-01-01 | `docs/design/decisions/ecuapp-home.md` |
-| Escenas de productos | `productos-vivos` | Provisional: hecho en local, falta la revisión del propietario; no publicado | Project implementation | 2027-01-01 | `docs/design/decisions/sitio-vivo-2027-01.md` |
+| Escenas de productos | `productos-vivos` | Aprobado: el propietario lo revisó en local, pidió tres cambios y ordenó publicarlo | Propietario | 2027-01-01 | `docs/design/decisions/sitio-vivo-2027-01.md` |
 | Sitio completo | `dos-puertas` | Revisado por el propietario, que autorizó publicarlo | Propietario | 2027-01-01 | `docs/design/decisions/sitio-2027-01.md` |
 
 - Decision records: `docs/design/decisions/`
@@ -121,4 +123,4 @@ Objetivo WCAG 2.2 AA. Usar HTML semántico, etiquetas visibles, teclado, foco vi
 | 2027-01-01 | Se registra la aprobación del propietario y la implementación local de la portada de dos rutas; no autoriza publicación. | HOME-2027-01 |
 | 2027-01-01 | La portada de escritorio alinea su contenido al inicio para mostrar también el método Mnemosine sin desplazamiento. | HOME-2027-01 |
 | 2027-01-01 | Se rehace el sitio completo sobre la composición de dos rutas: planes con precio, recorridos de productos, fuentes propias y nuevos tokens. | SITIO-2027-01 |
-| 2027-01-01 | Las imágenes enmarcadas se cambian por escenas que funcionan dentro de la página. Provisional, sin publicar. | SITIO-VIVO-2027-01 |
+| 2027-01-01 | Las imágenes enmarcadas se cambian por escenas que funcionan dentro de la página. Fitness usa la figura actual de la aplicación; Fitness y Fierro Slug invitan a inversionistas y socios. Aprobado por el propietario. | SITIO-VIVO-2027-01 |
