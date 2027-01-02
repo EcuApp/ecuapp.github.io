@@ -4,17 +4,20 @@ Plataforma de marca propuesta para el sitio institucional y las comunicaciones c
 
 ## Esencia
 
-**EcuApp convierte necesidades operativas en tecnología que encaja con la empresa.** Diseña software, interfaces, APIs e integraciones que pueden convivir con los sistemas que una organización ya utiliza.
+**EcuApp desarrolla software con IA y para IA.**
 
-EcuApp es una **startup tecnológica ecuatoriana** de ingeniería de software. Combina servicios de desarrollo e integración para organizaciones con un portafolio propio de productos digitales. El trabajo puede tomar la forma que requiera cada proyecto: una interfaz para personas, una API B2B para conectar sistemas, un servidor MCP para exponer capacidades a herramientas y agentes autorizados, o una combinación de esas piezas.
+- **Con IA:** agentes de inteligencia artificial planifican, programan y prueban; una persona aprueba cada entrega.
+- **Para IA:** cada software queda listo para que otros agentes lo usen, con API y servidor MCP.
 
-**Lema:** Pensar como startup. Construir con disciplina de ingeniería.
+EcuApp es una startup de Ecuador. Vende El Veci, un sistema listo para manejar negocios, y crea software a medida para otras empresas.
+
+El sitio no usa antetítulos que enumeren etiquetas sobre la empresa: lo dice el titular.
 
 ## Mnemosine, la tecnología central
 
-Mnemosine es la plataforma con la que EcuApp crea cada proyecto a medida. Conserva la memoria del proyecto (conocimiento, reglas, requerimientos, tareas y skills reutilizables) y la sirve a agentes de IA, que trabajan por MCP, API directa o de forma autónoma y entregan cada tarea como un pull request verificable.
+Mnemosine es un sistema operativo de memoria para agentes de IA. Combina embeddings, un orquestador, clasificación, predicción y un análisis constante de su propio software.
 
-Mensaje principal: **analiza, prevé y previsualiza** la base de datos, el backend y el frontend antes de desarrollar. Formulación aprobada: "Los errores se detectan en el diseño, no en producción." Evitar promesas absolutas como "sin errores".
+Mensaje principal: **«Primero ves tu software. Después se escribe el código.»** La idea se gestiona, se planifica, se predice, se modela y se diseña en Mnemosine antes de programar. Evitar promesas absolutas como "sin errores".
 
 ## Fundador
 
@@ -26,11 +29,11 @@ Hacer que la tecnología responda a la operación real de cada organización.
 
 ## Misión
 
-Diseñar y desarrollar soluciones digitales útiles, seguras e interoperables que ayuden a las organizaciones a resolver sus retos operativos, conectar sus sistemas y evolucionar con una base tecnológica mantenible.
+Crear software útil y seguro con inteligencia artificial, que ahorre tiempo a las empresas y se conecte con lo que ya usan.
 
 ## Visión
 
-Ser un socio tecnológico de confianza para organizaciones de Ecuador y la región, reconocido por adaptar la ingeniería a cada contexto y por construir ecosistemas digitales que puedan crecer sin perder control ni continuidad.
+Ser la empresa de tecnología de confianza en Ecuador y la región para trabajar con inteligencia artificial: personas, empresas y agentes en un mismo sistema.
 
 ## Posicionamiento
 
@@ -75,7 +78,7 @@ Estas capacidades describen lo que EcuApp puede diseñar y construir como servic
 - **Ajuste al contexto:** entender primero los flujos, restricciones y objetivos de la empresa.
 - **Interoperabilidad:** permitir que los sistemas compartan información con contratos explícitos y límites claros.
 - **Seguridad y privacidad desde el diseño:** definir permisos, acceso y tratamiento de datos como parte de la solución.
-- **Claridad y honestidad:** diferenciar una idea, un prototipo, una validación y un servicio en producción. **Regla de versión:** un producto se comunica como *V1 cerrada* solo cuando su primera versión está cerrada; cualquier otro producto se comunica como *En desarrollo*.
+- **Claridad y honestidad:** diferenciar una idea, un prototipo, una validación y un servicio en producción. El sitio usa los estados descritos en `DESIGN.md`.
 - **Ingeniería sostenible:** favorecer soluciones legibles, mantenibles y ampliables.
 - **Colaboración responsable:** acordar alcance, responsabilidades y siguientes pasos con cada cliente.
 
@@ -107,17 +110,20 @@ EcuApp se expresa como un equipo de ingeniería cercano, claro, riguroso y prác
 
 ## Arquitectura de marca
 
-- **EcuApp:** startup de ingeniería de software e integración.
-- **Mnemosine:** plataforma central con la que se construyen los servicios y los productos.
-- **Servicios EcuApp:** proyectos a medida, desarrollo con agentes de IA, integración, APIs B2B, MCP, interfaces y modernización.
-- **Productos EcuApp:** portafolio de iniciativas propias, cada una con identidad, alcance y versión documentada.
+- **EcuApp:** la empresa.
+- **El Veci:** marca pública del sistema para negocios. Por dentro lo forman Hefesto, Mercurio, Tyr, Peitho, Afrodita y Hermes.
+- **Software a medida:** el servicio para empresas.
+- **Mnemosine:** la tecnología con la que se construye todo.
+- **Skills:** guías públicas para agentes de IA; hoy, planificación y diseño.
+- **Próximos productos:** Helios, Soundtrack (Loki, Forcis y Poseido), Fitness y Fierro Slug. La lectura de documentos forma parte de Helios.
+
+Hay productos de uso interno que no se nombran en ningún texto público. `scripts/validate-site.mjs` lo comprueba sin nombrarlos.
 
 ## Mensajes clave para el sitio
 
-1. EcuApp construye software a medida para otras organizaciones.
-2. Puede integrarse con la tecnología existente de cada empresa.
-3. Una solución puede exponer capacidades mediante una interfaz, API B2B o MCP según el caso.
-4. Los productos propios son una parte del ecosistema, no la única oferta de EcuApp.
-5. La etapa de madurez de cada iniciativa se comunica con precisión.
-6. EcuApp es una startup ecuatoriana y Mnemosine es su tecnología central.
-7. Las advertencias de alcance se concentran en una sola nota (sección de estado), en lugar de repetirse en cada sección.
+1. Desarrollamos software con IA y para IA.
+2. Hay dos formas de comprar: El Veci, con precio publicado, o un software a medida, con cotización.
+3. Con Mnemosine ves tu software antes de que se escriba el código.
+4. Cada producto se crea para personas, para empresas por API y para agentes de IA por MCP. Se dice cuál de las tres ya se puede usar.
+5. El estado de cada producto coincide con lo que dice su propia página.
+

@@ -1,0 +1,39 @@
+# EcuApp
+
+> EcuApp es una startup de Ecuador que desarrolla software con inteligencia artificial y para inteligencia artificial. Vende El Veci, un sistema listo para manejar negocios, y crea software a medida, agentes de IA y servidores MCP para empresas.
+
+Con IA: agentes de inteligencia artificial planifican, programan y prueban el software, y una persona aprueba cada entrega.
+Para IA: el software queda listo para que otros agentes lo usen, mediante APIs y servidores MCP con permisos definidos.
+
+## Qué se puede comprar hoy
+
+- [El Veci](https://ecuapp.net/veci/): ventas, inventario, caja y tienda en línea para negocios de Ecuador. Precios al mes con IVA: Emprendedor $23.00, Pro $34.50, El Vecinazo $57.50. Prueba de 15 días con RUC, sin tarjeta. Pro incluye hasta 2.000 comprobantes electrónicos del SRI al mes y El Vecinazo no tiene límite; Emprendedor no incluye facturación electrónica. La API está en preparación.
+- [Software a medida](https://ecuapp.net/#a-medida): aplicaciones y sistemas internos, agentes de IA, servidores MCP, APIs entre empresas, integraciones y modernización. Se cotiza por proyecto.
+
+## Acceso por solicitud
+
+- [Mercurio](https://ecuapp.net/app-mercurio-ec): API que convierte una venta en comprobantes electrónicos del SRI.
+- [Tyr](https://ecuapp.net/app-tyr-ec): API que custodia la firma electrónica y firma los comprobantes XML.
+- [Afrodita](https://ecuapp.net/app-afrodita-ec): campañas y chats de varias redes, con agentes de IA y operadores.
+- [Peitho](https://ecuapp.net/app-peitho-ec): análisis y proyección de las ventas de un negocio.
+
+## Tecnología propia
+
+- [Mnemosine](https://ecuapp.net/#mnemosine): sistema operativo de memoria para agentes de IA. Planifica, predice, modela y diseña cada software antes de escribir el código.
+- [Skill de planificación](https://ecuapp.net/skill-planner): guía para que un agente de IA lleve un software de la idea a la publicación.
+- [Skill de diseño](https://ecuapp.net/skill-design): guía para que un agente de IA diseñe pantallas con evidencia.
+
+## En desarrollo, todavía no se venden
+
+- Helios: reconocimiento de personas y objetos en imágenes y video.
+- Soundtrack: Forcis (audio y video a texto), Poseido (texto a audio) y Loki (clonación de voz con permiso).
+- Fitness: proyección del cuerpo en 3D según la rutina. Será gratis.
+- Fierro Slug: juego de acción y supervivencia en Latinoamérica, con seis misiones en Ecuador para empezar. Será gratis.
+
+## Contacto
+
+- WhatsApp, teléfono y Telegram: +593 98 110 0645
+- Correo: ecuappmail@gmail.com
+- Instagram: https://www.instagram.com/ecuapp.ec
+- TikTok: https://www.tiktok.com/@ecuappec
+- Fundador: Jhonny Miñan, https://jhonnyminian92.github.io/

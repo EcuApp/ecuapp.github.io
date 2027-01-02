@@ -3,6 +3,8 @@ name: Deploy EcuApp website
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 10 * * *" # Cada día: copia los precios de El Veci que tenga Hefesto
   workflow_dispatch:
 
 permissions:
@@ -58,12 +60,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Copy El Veci prices and collect public files
+        run: |
+          node scripts/sync-plans.mjs
+          node scripts/validate-site.mjs
+          node scripts/public-files.mjs _site
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

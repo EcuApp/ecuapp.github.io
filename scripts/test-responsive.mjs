@@ -1,397 +1,253 @@
+/* Abre la página en Chrome y prueba lo que una persona ve y toca. Los anchos corren en paralelo. */
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { existsSync, readFileSync } from "node:fs";
-import { extname, resolve, sep } from "node:path";
+import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
 import { chromium } from "playwright";
+import { PUBLIC_FILES } from "./public-files.mjs";
 
-const root = process.cwd();
-const publicHtml = readFileSync(resolve(root, "index.html"), "utf8");
-const publicJs = readFileSync(resolve(root, "assets/site.js"), "utf8");
-
-// Only source code that is already public may be linked. Private product sources must never ship.
-const PUBLIC_SOURCE_LINKS = [];
-const withoutPublicSources = text => PUBLIC_SOURCE_LINKS.reduce((result, url) => result.split(url).join(""), text);
-assert.doesNotMatch(withoutPublicSources(publicHtml + publicJs), /github\.com|repositori|repository/i, "Internal repository details must not ship in public source");
-
-// Expected portfolio shape. Update these numbers together with PRODUCTS in assets/site.js.
-const EXPECTED_PRODUCTS = 17;
-const EXPECTED_BUSINESS = 5;
-const EXPECTED_RELEASED = 2;
-const EXPECTED_DIAGRAM_NODES = 7;
-const FOUNDER_PROFILE = "https://jhonnyminian92.github.io/";
-
-const port = 4173;
-const mime = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".webp": "image/webp",
-  ".xml": "application/xml",
-  ".txt": "text/plain; charset=utf-8"
-};
-
-const server = createServer((request, response) => {
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
+const isPublic = path => PUBLIC_FILES.some(file => path === file || path.startsWith(`${file}/`));
+// Respuesta de Hefesto con la forma real y los precios de hoy.
+const PLANS = [["EMPRENDEDOR", 23], ["PRO", 34.5], ["VECINAZO", 57.5]].map(([code, monthlyPriceWithIvaUsd]) => ({ code, monthlyPriceWithIvaUsd, active: true }));
+const server = createServer(async (request, response) => {
+  const path = new URL(request.url, "http://localhost").pathname.slice(1) || "index.html";
+  if (path.endsWith("/public/plans")) return response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(PLANS));
   try {
-    const url = new URL(request.url ?? "/", "http://127.0.0.1");
-    const pathname = decodeURIComponent(url.pathname);
-    const relative = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    const file = resolve(root, relative);
-    if (file !== root && !file.startsWith(root + sep)) {
-      response.writeHead(403).end("Forbidden");
-      return;
-    }
-    if (!existsSync(file)) {
-      response.writeHead(404).end("Not found");
-      return;
-    }
-    response.writeHead(200, {
-      "content-type": mime[extname(file)] ?? "application/octet-stream",
-      "cache-control": "no-store"
-    });
-    response.end(readFileSync(file));
-  } catch {
-    response.writeHead(400).end("Bad request");
+    if (!isPublic(path) || path.includes("..")) throw new Error("no publicado");
+    const body = await readFile(path);
+    response.writeHead(200, { "content-type": MIME[extname(path)] ?? "application/octet-stream" }).end(body);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise(ready => server.listen(0, "127.0.0.1", ready));
+const url = `http://127.0.0.1:${server.address().port}/`;
+
+const launch = { headless: true };
+if (process.env.PUBLIC_AUDIT_BROWSER_CHANNEL) launch.channel = process.env.PUBLIC_AUDIT_BROWSER_CHANNEL;
+if (process.env.PUBLIC_AUDIT_BROWSER_EXECUTABLE) launch.executablePath = process.env.PUBLIC_AUDIT_BROWSER_EXECUTABLE;
+const browser = await chromium.launch(launch);
+
+async function open(options, run) {
+  const context = await browser.newContext({ reducedMotion: "reduce", ...options });
+  const page = await context.newPage();
+  const problems = [];
+  page.on("pageerror", error => problems.push(error.message));
+  page.on("console", message => message.type() === "error" && problems.push(message.text()));
+  page.on("response", response => response.status() >= 400 && problems.push(`${response.status()} ${response.url()}`));
+  await page.goto(url);
+  await page.evaluate(() => document.fonts.ready);
+  try { await run(page, context); assert.deepEqual(problems, [], "Errores en la consola"); } finally { await context.close(); }
+}
+
+/* Contraste real de cada texto con su fondo, sin contar los que están sobre una imagen. */
+const contrastFailures = () => {
+  const canvas = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgba = color => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); const d = canvas.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const light = ([r, g, b]) => { const f = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+  const failures = [];
+  for (const node of document.querySelectorAll("body *")) {
+    if (![...node.childNodes].some(child => child.nodeType === 3 && child.textContent.trim()) || !node.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    let back = node, background;
+    while (back) { background = rgba(getComputedStyle(back).backgroundColor); if (background[3] > .99) break; back = back.parentElement; }
+    if (!background) continue;
+    const style = getComputedStyle(node), size = parseFloat(style.fontSize);
+    const [a, b] = [light(rgba(style.color)), light(background)].sort((x, y) => y - x);
+    const ratio = (a + .05) / (b + .05), needed = size >= 24 || (size >= 18.66 && style.fontWeight >= 700) ? 3 : 4.5;
+    if (ratio < needed) failures.push(`${ratio.toFixed(2)} ${node.textContent.trim().slice(0, 40)}`);
   }
-});
-
-await new Promise((resolveListen, reject) => {
-  server.once("error", reject);
-  server.listen(port, "127.0.0.1", resolveListen);
-});
-
-let browser;
-const failures = [];
-const pageErrors = [];
-const viewports = [
-  { width: 280, height: 760 }, { width: 300, height: 760 }, { width: 320, height: 800 },
-  { width: 344, height: 800 }, { width: 360, height: 800 }, { width: 375, height: 812 },
-  { width: 390, height: 844 }, { width: 414, height: 896 }, { width: 430, height: 900 },
-  { width: 480, height: 900 }, { width: 520, height: 900 }, { width: 600, height: 900 },
-  { width: 640, height: 900 }, { width: 641, height: 900 }, { width: 700, height: 900 },
-  { width: 701, height: 900 }, { width: 760, height: 900 }, { width: 768, height: 900 },
-  { width: 820, height: 900 }, { width: 900, height: 900 }, { width: 901, height: 900 },
-  { width: 1024, height: 900 }, { width: 1080, height: 900 }, { width: 1120, height: 900 },
-  { width: 1150, height: 900 }, { width: 1151, height: 900 }, { width: 1280, height: 900 },
-  { width: 1440, height: 1000 }, { width: 1920, height: 1080 }
-];
-const waitForCatalog = page => page.waitForFunction(count => document.querySelectorAll("#product-grid .product-card").length === count, EXPECTED_PRODUCTS, { timeout: 5000 });
-// Center the target first so the sticky header never covers it on small screens.
-const clickCentered = async locator => {
-  await locator.evaluate(element => element.scrollIntoView({ block: "center", behavior: "auto" }));
-  await locator.click();
+  return failures;
 };
 
-try {
-  const launchOptions = { headless: true, args: ["--no-sandbox"] };
-  if (process.env.PUBLIC_AUDIT_BROWSER_CHANNEL) launchOptions.channel = process.env.PUBLIC_AUDIT_BROWSER_CHANNEL;
-  if (process.env.PUBLIC_AUDIT_BROWSER_EXECUTABLE) launchOptions.executablePath = process.env.PUBLIC_AUDIT_BROWSER_EXECUTABLE;
-  browser = await chromium.launch(launchOptions);
-  const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
-    deviceScaleFactor: 1,
-    isMobile: false
-  });
-  page.on("pageerror", error => pageErrors.push(error.message));
-  page.on("console", message => {
-    if (message.type() === "error") pageErrors.push("console: " + message.text());
-  });
-
-  for (const viewport of viewports) {
-    await page.setViewportSize(viewport);
-    await page.goto("http://127.0.0.1:" + port + "/", { waitUntil: "load" });
-    await waitForCatalog(page);
-    await page.waitForTimeout(80);
-
-    const layout = await page.evaluate(() => {
-      const rect = element => {
-        const box = element.getBoundingClientRect();
-        return { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height };
-      };
-      const overlaps = boxes => {
-        const collisions = [];
-        for (let i = 0; i < boxes.length; i++) {
-          for (let j = i + 1; j < boxes.length; j++) {
-            const a = boxes[i];
-            const b = boxes[j];
-            const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-            const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-            if (overlapX > 1 && overlapY > 1) collisions.push([i, j]);
-          }
-        }
-        return collisions;
-      };
-      const nodes = [...document.querySelectorAll("#network-nodes .network-node")];
-      const products = [...document.querySelectorAll("#product-grid .product-card")];
-      const mnemosineTabs = [...document.querySelectorAll(".mnemosine-story .interface-step")];
-      const processSteps = [...document.querySelectorAll(".process-step")];
-      const parts = [
-        document.querySelector(".network-core"),
-        ...nodes,
-        document.querySelector(".hero-code-panel")
-      ].filter(Boolean);
-      const header = rect(document.querySelector(".site-header"));
-      const headerContent = rect(document.querySelector(".header-inner"));
-      const visual = document.querySelector(".hero-visual");
-      return {
-        documentWidth: document.documentElement.scrollWidth,
-        bodyWidth: document.body.scrollWidth,
-        header,
-        headerContent,
-        productCount: products.length,
-        nodeCount: nodes.length,
-        visualDisplay: getComputedStyle(visual).display,
-        diagramNodePosition: nodes[0] ? getComputedStyle(nodes[0]).position : "missing",
-        productColumns: getComputedStyle(document.querySelector("#product-grid")).gridTemplateColumns.split(" ").length,
-        serviceColumns: getComputedStyle(document.querySelector(".service-grid")).gridTemplateColumns.split(" ").length,
-        statusTableDisplay: getComputedStyle(document.querySelector(".status-table")).display,
-        mobileToggleDisplay: getComputedStyle(document.querySelector(".mobile-menu-toggle")).display,
-        desktopNavDisplay: getComputedStyle(document.querySelector(".desktop-nav")).display,
-        heroCodePanel: rect(document.querySelector(".hero-code-panel")),
-        heroCodeCopy: rect(document.querySelector(".hero-code-panel .code-copy")),
-        heroCodeHeaderText: rect(document.querySelector(".hero-code-panel .code-panel-top > span:nth-child(2)")),
-        contactColumns: getComputedStyle(document.querySelector(".contact-band")).gridTemplateColumns.split(" ").length,
-        revealCount: document.querySelectorAll(".reveal").length,
-        statusLabels: [...document.querySelectorAll(".status-table tbody td")].filter(cell => cell.dataset.label).length,
-        heroCollisions: overlaps(parts.map(rect)),
-        nodeCollisions: overlaps(nodes.map(rect)),
-        productCollisions: overlaps(products.map(rect)),
-        mnemosineTabCount: mnemosineTabs.length,
-        mnemosineTabCollisions: overlaps(mnemosineTabs.map(rect)),
-        mnemosineFrame: rect(document.querySelector("#mnemosine-screen")),
-        processCollisions: overlaps(processSteps.map(rect)),
-        founderCard: rect(document.querySelector(".founder-card")),
-        headerWithinViewport: headerContent.left >= -1 && headerContent.right <= window.innerWidth + 1
-      };
-    });
-
-    const at = " at " + viewport.width + "px";
-    assert.equal(layout.productCount, EXPECTED_PRODUCTS, "Expected " + EXPECTED_PRODUCTS + " rendered products" + at);
-    assert.equal(layout.nodeCount, EXPECTED_DIAGRAM_NODES, "Expected " + EXPECTED_DIAGRAM_NODES + " ecosystem nodes" + at);
-    assert.ok(layout.documentWidth <= viewport.width + 1, "Horizontal document overflow" + at + ": " + layout.documentWidth);
-    if (viewport.width <= 700) assert.ok(layout.documentWidth <= viewport.width, "Small-screen document must not scroll horizontally" + at);
-    assert.ok(layout.bodyWidth <= viewport.width + 1, "Horizontal body overflow" + at + ": " + layout.bodyWidth);
-    assert.ok(layout.header.left >= -1 && layout.header.right <= viewport.width + 1, "Header escapes viewport" + at);
-    assert.equal(layout.headerWithinViewport, true, "Header content overflows" + at);
-    assert.ok(layout.heroCodePanel.left >= -1 && layout.heroCodePanel.right <= viewport.width + 1,
-      "Hero code panel escapes viewport" + at + ": " + JSON.stringify(layout.heroCodePanel));
-    const codeHeaderOverlap = layout.heroCodeCopy.left < layout.heroCodeHeaderText.right - 1 &&
-      layout.heroCodeCopy.right > layout.heroCodeHeaderText.left + 1 &&
-      layout.heroCodeCopy.top < layout.heroCodeHeaderText.bottom - 1 &&
-      layout.heroCodeCopy.bottom > layout.heroCodeHeaderText.top + 1;
-    assert.equal(codeHeaderOverlap, false, "Hero code copy button overlaps its header" + at);
-    if (viewport.width <= 700) assert.equal(layout.contactColumns, 1, "Contact block must stack into one column" + at);
-    assert.ok(layout.revealCount >= 30, "Reveal targets were not initialized" + at);
-    assert.deepEqual(layout.nodeCollisions, [], "Product nodes overlap" + at);
-    assert.deepEqual(layout.heroCollisions, [], "Hero diagram elements overlap" + at);
-    assert.deepEqual(layout.productCollisions, [], "Product cards overlap" + at);
-    assert.equal(layout.mnemosineTabCount, 6, "Mnemosine story should have six tabs" + at);
-    assert.deepEqual(layout.mnemosineTabCollisions, [], "Mnemosine tabs overlap" + at);
-    assert.ok(layout.mnemosineFrame.left >= -1 && layout.mnemosineFrame.right <= viewport.width + 1,
-      "Mnemosine screenshot escapes viewport" + at + ": " + JSON.stringify(layout.mnemosineFrame));
-    assert.ok(layout.mnemosineFrame.height > 80, "Mnemosine screenshot frame collapsed" + at);
-    assert.deepEqual(layout.processCollisions, [], "Process steps overlap" + at);
-    assert.ok(layout.founderCard.left >= -1 && layout.founderCard.right <= viewport.width + 1, "Founder card escapes viewport" + at);
-    if (viewport.width <= 1150) {
-      assert.equal(layout.visualDisplay, "grid", "Tablet/mobile diagram should use grid" + at);
-      assert.equal(layout.diagramNodePosition, "relative", "Tablet/mobile nodes must be in normal flow" + at);
-      assert.equal(layout.desktopNavDisplay, "none", "Desktop navigation must yield to the mobile menu" + at);
-      assert.equal(layout.mobileToggleDisplay, "flex", "Mobile menu control missing" + at);
-    } else {
-      assert.notEqual(layout.desktopNavDisplay, "none", "Desktop navigation should be visible above 1150px");
+const tests = {};
+// Cada grupo carga la página una vez y recorre sus anchos.
+for (const sizes of [
+  [[280, 653], [360, 640], [430, 932], [641, 900], [860, 900], [1141, 800]],
+  [[320, 640], [390, 844], [640, 900], [768, 1024], [861, 900], [1140, 800]],
+  [[1024, 768], [1280, 720], [1440, 900], [1920, 1080], [2560, 1300]]
+]) {
+  tests[`anchos ${sizes.map(([width]) => width).join(", ")}`] = () => open({ viewport: { width: sizes[0][0], height: sizes[0][1] } }, async page => {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      // Al cambiar de tamaño hay un instante intermedio: cuenta lo que queda cuando la página se asienta.
+      await page.waitForTimeout(80);
+      await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, null, { timeout: 1000 }).catch(() => {});
+      const layout = await page.evaluate(() => ({
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        small: [...document.querySelectorAll("button, select, input, textarea, .button, .main-nav a, .site-footer nav a, .canales a, summary")].filter(e => e.checkVisibility({ visibilityProperty: true })).filter(e => { const r = e.getBoundingClientRect(); return r.height < 24 || r.width < 24; }).map(e => e.outerHTML.slice(0, 80)),
+        cut: [...document.querySelectorAll("h1, h2, h3, h4, .button, .estado, .door p, .plan p")].filter(e => e.checkVisibility({ visibilityProperty: true }) && e.scrollWidth > e.clientWidth + 1 && e.clientWidth).map(e => e.textContent.trim().slice(0, 40)),
+        doors: [...document.querySelectorAll(".door .button")].map(e => e.getBoundingClientRect().bottom)
+      }));
+      assert.ok(layout.overflow <= 0, `A ${width} se desborda ${layout.overflow} px`);
+      assert.deepEqual(layout.small, [], `A ${width} hay controles demasiado pequeños`);
+      assert.deepEqual(layout.cut, [], `A ${width} hay textos cortados`);
+      assert.ok(layout.doors[0] <= height, `A ${width} el botón de El Veci no cabe en la primera vista`);
+      if (width > 640) assert.ok(layout.doors[1] <= height, `A ${width} el botón de software a medida no cabe en la primera vista`);
     }
-    assert.equal(layout.productColumns, viewport.width <= 640 ? 1 : viewport.width <= 900 ? 2 : 3,
-      "Unexpected product grid columns" + at + ": " + layout.productColumns);
-    assert.equal(layout.serviceColumns, viewport.width <= 640 ? 1 : viewport.width <= 900 ? 2 : 3,
-      "Unexpected service grid columns" + at + ": " + layout.serviceColumns);
-    assert.equal(layout.statusTableDisplay, viewport.width <= 700 ? "block" : "table",
-      "Status table should become stacked cards on small screens" + at);
-    assert.equal(layout.statusLabels, EXPECTED_PRODUCTS * 3, "Responsive table labels are missing or stale" + at);
-    console.log("Responsive viewport OK:", viewport.width + "x" + viewport.height);
+  });
+}
+
+for (const colorScheme of ["light", "dark"]) for (const width of [360, 1280]) {
+  tests[`contraste ${colorScheme} ${width}`] = () => open({ viewport: { width, height: 800 }, colorScheme }, async page => {
+    await page.evaluate(() => document.querySelectorAll("details").forEach(item => { item.removeAttribute("name"); item.open = true; }));
+    assert.deepEqual(await page.evaluate(contrastFailures), []);
+    assert.equal(await page.locator("html").getAttribute("data-theme"), colorScheme, "No sigue el tema del sistema");
+  });
+}
+
+tests["inglés"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  const spanish = await page.locator("body").innerText();
+  await page.selectOption("#language-select", "en");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  assert.match(await page.locator("h1").innerText(), /with AI and for AI/);
+  assert.match(await page.title(), /with AI and for AI/);
+  const mixed = (await page.locator("main").innerText()).match(/\b(nuestra?|negocio|desarrollo|cuando|para tu|próximos?|escríbenos)\b/gi);
+  assert.equal(mixed, null, `Queda español en la versión inglesa: ${mixed}`);
+  for (const width of [320, 360, 768, 1141, 1280]) {
+    await page.setViewportSize({ width, height: 720 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `El inglés se desborda a ${width}`);
   }
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.reload();
+  assert.equal(await page.locator("#language-select").inputValue(), "en", "No recuerda el idioma");
+  await page.selectOption("#language-select", "es");
+  assert.equal(await page.locator("body").innerText(), spanish, "El español no vuelve igual");
+});
 
-  // Interaction smoke tests at a common mobile viewport.
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("http://127.0.0.1:" + port + "/", { waitUntil: "load" });
-  await waitForCatalog(page);
+tests["precios de Hefesto"] = () => open({ viewport: { width: 1280, height: 720 } }, async (page, context) => {
+  const shown = () => page.locator("[data-precio]").evaluateAll(nodes => nodes.map(node => node.textContent));
+  const plans = [{ code: "EMPRENDEDOR", monthlyPriceWithIvaUsd: 25.3 }, { code: "PRO", monthlyPriceWithIvaUsd: 40 }, { code: "VECINAZO", monthlyPriceWithIvaUsd: 57.5 }];
+  await context.route("**/public/plans", route => route.fulfill({ json: plans }));
+  await page.reload();
+  await page.locator('[data-precio="PRO"]').getByText("$40").first().waitFor();
+  assert.deepEqual(await shown(), ["$25,30", "$25,30", "$40", "$57,50", "$25,30", "$40", "$57,50"]);
+  await page.selectOption("#language-select", "en");
+  assert.deepEqual((await shown()).slice(0, 4), ["$25.30", "$25.30", "$40", "$57.50"]);
+  await page.selectOption("#language-select", "es");
+  for (const answer of [{ json: [{ code: "PRO", monthlyPriceWithIvaUsd: null }] }, { body: "<html>" }, { json: { error: true } }]) {
+    await context.unroute("**/public/plans");
+    await context.route("**/public/plans", route => route.fulfill(answer));
+    await page.reload();
+    await page.waitForLoadState("networkidle");
+    assert.deepEqual(await shown(), ["$23", "$23", "$34,50", "$57,50", "$23", "$34,50", "$57,50"], "Una respuesta mala cambió los precios");
+  }
+});
 
-  // Every reveal target must become visible after a normal page scroll.
-  await page.evaluate(async () => {
-    document.documentElement.style.scrollBehavior = "auto";
-    const targets = [...document.querySelectorAll(".reveal")];
-    for (const target of targets) {
-      target.scrollIntoView({ block: "center", behavior: "auto" });
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      await new Promise(resolve => setTimeout(resolve, 100));
-    }
-    window.scrollTo(0, document.documentElement.scrollHeight);
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    window.scrollTo(0, 0);
-  });
-  await page.waitForFunction(() => [...document.querySelectorAll(".reveal")].every(element => element.classList.contains("is-visible")), { timeout: 6000 });
-  // The last revealed block may still be mid-fade (about 0.7s); let transitions settle before measuring.
-  await page.waitForFunction(() => [...document.querySelectorAll(".reveal")].every(element => Number(getComputedStyle(element).opacity) >= 0.98), { timeout: 3000 }).catch(() => {});
-  const hiddenRevealCount = await page.evaluate(() => [...document.querySelectorAll(".reveal")].filter(element => Number(getComputedStyle(element).opacity) < 0.98).length);
-  assert.equal(hiddenRevealCount, 0, "Some page sections remain visually hidden after scrolling");
+tests["tema oscuro sin parpadeo"] = () => open({ viewport: { width: 1280, height: 720 }, colorScheme: "dark" }, async (page, context) => {
+  await context.route("**/assets/site.js", route => route.fulfill({ contentType: "text/javascript", body: "" }));
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "El tema espera a site.js");
+});
 
-  await page.locator(".theme-toggle").click();
-  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "Theme toggle did not switch to dark");
-  await page.locator(".theme-toggle").click();
-  assert.equal(await page.locator("html").getAttribute("data-theme"), "light", "Theme toggle did not switch back to light");
+tests["tema"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  await page.click("#theme-toggle");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  assert.equal(await page.locator("#theme-toggle").getAttribute("aria-label"), "Usar tema claro");
+  await page.reload();
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "No recuerda el tema");
+});
 
-  await page.locator("#language-select").selectOption("en");
-  assert.match(await page.locator("#hero-title").innerText(), /Designed before it is written/i, "English translation did not update");
-  assert.equal(await page.locator(".status-table tbody td").first().getAttribute("data-label"), "Product", "Responsive table labels did not translate to English");
-  assert.match(await page.locator("#mnemosine-title").innerText(), /before writing a single line/i, "Mnemosine section did not translate to English");
-  assert.match(await page.locator("#product-grid .stage-pill").first().innerText(), /V1 complete/i, "Product stages did not translate to English");
-  await page.locator("#language-select").selectOption("es");
-  assert.match(await page.locator("#hero-title").innerText(), /Diseñado antes de escribirse/i, "Spanish translation did not restore");
-  assert.equal(await page.locator(".status-table tbody td").first().getAttribute("data-label"), "Producto", "Responsive table labels did not restore to Spanish");
+tests["menú del teléfono"] = () => open({ viewport: { width: 360, height: 640 } }, async page => {
+  const menu = page.locator("#menu"), toggle = page.locator("#menu-toggle");
+  assert.equal(await menu.isVisible(), false);
+  await toggle.click();
+  assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Escape");
+  await menu.waitFor({ state: "hidden" });
+  assert.equal(await page.evaluate(() => document.activeElement.id), "menu-toggle", "Escape no devuelve el foco");
+  await toggle.click();
+  await menu.getByText("Contacto").click();
+  await page.waitForFunction(() => Math.abs(document.querySelector("#contacto").getBoundingClientRect().top) < 120);
+  await toggle.click();
+  await menu.getByText("Nosotros").click();
+  await menu.waitFor({ state: "hidden" });
+  await page.waitForFunction(() => Math.abs(document.querySelector("#nosotros").getBoundingClientRect().top) < 120);
+  await page.locator("#barra-compra").getByText("Probar El Veci").waitFor({ state: "visible" });
+  await page.locator("#contacto").scrollIntoViewIfNeeded();
+  await page.locator("#barra-compra").waitFor({ state: "hidden" });
+});
 
-  // Portfolio data: counts, stage rule and status table come from the same product list.
-  const portfolio = await page.evaluate(() => ({
-    released: [...document.querySelectorAll("#product-grid .stage-release")].length,
-    statusRows: document.querySelectorAll("#status-rows tr").length,
-    statProducts: document.querySelector('[data-stat="products"]').textContent.trim(),
-    statReleased: document.querySelector('[data-stat="released"]').textContent.trim(),
-    stages: [...new Set([...document.querySelectorAll("#product-grid .stage-pill")].map(pill => pill.textContent.trim()))].sort(),
-    footerProducts: document.querySelectorAll("#footer-products [data-open-product]").length,
-    megaProducts: document.querySelectorAll("#mega-product-links [data-open-product]").length,
-    requestOptions: document.querySelectorAll("#request-product option").length
-  }));
-  assert.equal(portfolio.released, EXPECTED_RELEASED, "Only products with a closed V1 may show the V1 stage");
-  assert.deepEqual(portfolio.stages, ["En desarrollo", "V1 cerrada"], "Products must be either 'V1 cerrada' or 'En desarrollo'");
-  assert.equal(portfolio.statusRows, EXPECTED_PRODUCTS, "Status table must list every product");
-  assert.equal(portfolio.statProducts, String(EXPECTED_PRODUCTS), "Product counter is stale");
-  assert.equal(portfolio.statReleased, String(EXPECTED_RELEASED), "V1 counter is stale");
-  assert.ok(portfolio.footerProducts >= 4, "Footer product links were not rendered");
-  assert.equal(portfolio.megaProducts, 8, "Mega menu should list Mnemosine and the seven diagram products");
-  assert.ok(portfolio.requestOptions >= EXPECTED_PRODUCTS + 2, "Contact form should list services and every product");
+tests["pestañas de Mnemosine"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  const tabs = page.getByRole("tab");
+  assert.equal(await tabs.count(), 6);
+  for (let i = 0; i < 6; i++) {
+    await tabs.nth(i).click();
+    const panel = page.locator(`#${await tabs.nth(i).getAttribute("aria-controls")}`);
+    await panel.waitFor({ state: "visible" });
+    assert.equal(await page.locator(".ruta-panel.is-active").count(), 1);
+    await page.waitForFunction(id => document.querySelector(`#${id} img`).naturalWidth > 0, await panel.getAttribute("id"));
+  }
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await tabs.first().getAttribute("aria-selected"), "true");
+  await page.keyboard.press("End");
+  assert.equal(await tabs.last().getAttribute("aria-selected"), "true");
+});
 
-  await page.locator('[data-filter="business"]').click();
-  assert.equal(await page.locator("#product-grid .product-card").count(), EXPECTED_BUSINESS, "Business filter should show the management products");
-  await page.locator('[data-filter="all"]').click();
-  assert.equal(await page.locator("#product-grid .product-card").count(), EXPECTED_PRODUCTS, "All filter should restore the catalog");
+tests["copiar comando"] = () => open({ viewport: { width: 1280, height: 720 }, permissions: ["clipboard-read", "clipboard-write"] }, async page => {
+  await page.locator("[data-copy]").first().click();
+  await page.getByText("Comando copiado").waitFor({ state: "attached" });
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "npx skills add https://ecuapp.net/skill-planner");
+});
 
-  // Only already-public source code is linked, and only from the products that have it.
-  const codeLinks = await page.locator("#product-grid .product-code-link").evaluateAll(links => links.map(link => link.href));
-  assert.deepEqual(codeLinks, PUBLIC_SOURCE_LINKS, "Unexpected source-code links in the catalog");
+tests["formulario"] = () => open({ viewport: { width: 360, height: 640 } }, async (page, context) => {
+  await context.route("https://wa.me/**", route => route.fulfill({ body: "ok" }));
+  await page.evaluate(() => { window.opened = []; window.open = address => { window.opened.push(address); }; });
+  const send = page.getByRole("button", { name: "Enviar por WhatsApp" });
+  await send.click();
+  assert.deepEqual(await page.evaluate(() => window.opened), [], "Envía sin los datos obligatorios");
+  await page.getByLabel("Tu nombre").fill("Ana & Luis");
+  await page.getByLabel("Qué quieres resolver").fill("x");
+  await send.click();
+  assert.deepEqual(await page.evaluate(() => window.opened), [], "Envía un interés que la persona no eligió");
+  await page.getByLabel("Qué te interesa").selectOption("El Veci");
+  await page.getByLabel("Qué quieres resolver").fill("Necesito controlar 2 locales.");
+  await send.click();
+  const [address] = await page.evaluate(() => window.opened);
+  assert.ok(address.startsWith("https://wa.me/593981100645?text="));
+  assert.equal(new URL(address).searchParams.get("text"), "Hola EcuApp, soy Ana & Luis.\nMe interesa: El Veci para mi negocio.\n\nNecesito controlar 2 locales.");
+  await page.getByText("Solo falta que lo envíes.").waitFor();
+});
 
-  // Mnemosine story tabs switch screenshot, caption and copy independently of the Hefesto story.
-  await clickCentered(page.locator("#mnemosine-tab-database"));
-  const mnemosineStory = await page.evaluate(() => ({
-    src: document.querySelector('#mnemosine-screen [data-story-image]').getAttribute("src"),
-    caption: document.querySelector('#mnemosine-screen [data-story-caption]').textContent.trim(),
-    number: document.querySelector('#mnemosine-screen [data-story-number]').textContent.trim(),
-    selected: document.querySelector("#mnemosine-tab-database").getAttribute("aria-selected"),
-    labelledBy: document.querySelector("#mnemosine-screen").getAttribute("aria-labelledby"),
-    hefestoSrc: document.querySelector('#hefesto-screen [data-story-image]').getAttribute("src")
-  }));
-  assert.match(mnemosineStory.src, /mnemosine-database\.webp$/, "Mnemosine tab did not swap the screenshot");
-  assert.equal(mnemosineStory.caption, "Diagrama de base de datos", "Mnemosine caption did not update");
-  assert.equal(mnemosineStory.number, "03", "Mnemosine step number did not update");
-  assert.equal(mnemosineStory.selected, "true", "Mnemosine tab selection state did not update");
-  assert.equal(mnemosineStory.labelledBy, "mnemosine-tab-database", "Mnemosine panel label did not follow the active tab");
-  assert.match(mnemosineStory.hefestoSrc, /hefesto-overview\.webp$/, "Hefesto story must keep its own state");
-  const mnemosineImageLoaded = await page.locator('#mnemosine-screen [data-story-image]').evaluate(image => image.complete || new Promise(resolve => image.addEventListener("load", resolve, { once: true })).then(() => true));
-  assert.ok(mnemosineImageLoaded, "Mnemosine screenshot failed to load");
+tests["imágenes"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  await page.evaluate(() => document.querySelectorAll("img").forEach(image => { image.loading = "eager"; }));
+  await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
+});
 
-  // Founder profile is linked from the founder card, contact block and footer.
-  const founderLinks = await page.locator('a[href="' + FOUNDER_PROFILE + '"]').count();
-  assert.ok(founderLinks >= 3, "Founder profile should be linked from about, contact and footer");
+tests["teclado"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  await page.keyboard.press("Tab");
+  const skip = page.locator(".skip-link");
+  assert.ok(await skip.evaluate(e => e === document.activeElement && e.getBoundingClientRect().top >= 0), "El primer Tab no muestra «Saltar al contenido»");
+  const hidden = [];
+  for (let i = 0; i < 70; i++) {
+    await page.keyboard.press("Tab");
+    const state = await page.evaluate(() => { const e = document.activeElement; if (e === document.body) return null; const s = getComputedStyle(e); return { html: e.outerHTML.slice(0, 70), seen: e.checkVisibility({ visibilityProperty: true, opacityProperty: true }), ring: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 }; });
+    if (!state) break;
+    if (!state.seen || !state.ring) hidden.push(state);
+  }
+  assert.deepEqual(hidden, [], "Foco oculto o sin contorno");
+});
 
-  // Product dialog opens from the catalog and never exposes private source details.
-  await clickCentered(page.locator('#product-grid [data-open-product="helios"]'));
-  assert.equal(await page.locator("#product-dialog").evaluate(element => element.open), true, "Catalog did not open product detail");
-  assert.match(await page.locator("#product-dialog-content").innerText(), /Helios/, "Wrong product detail opened");
-  assert.doesNotMatch(await page.locator("#product-dialog-content").innerText(), /github|repositorio|repository/i, "Internal source details must not appear in the public product modal");
-  await page.locator('#product-dialog [data-open-credentials]').click();
-  assert.equal(await page.locator("#credentials-dialog").evaluate(element => element.open), true, "Credential request dialog did not open from product detail");
-  assert.equal(await page.locator("#credentials-product option").count(), EXPECTED_PRODUCTS + 1, "Credential form should include general inquiry plus all products");
-  assert.equal(await page.locator("#credentials-product").inputValue(), "Helios", "Credential form should preselect the product");
-  await page.locator(".credentials-close").click();
+tests["sin JavaScript"] = () => open({ viewport: { width: 360, height: 640 }, javaScriptEnabled: false }, async page => {
+  for (const text of ["Desarrollamos software con IA y para IA.", "Los datos se dibujan", "Nuestra visión", "$57,50"]) assert.ok(await page.getByText(text).first().isVisible(), `Sin JavaScript no se ve: ${text}`);
+});
 
-  // Mobile navigation opens and closes after choosing a destination.
-  await page.locator(".mobile-menu-toggle").click();
-  assert.equal(await page.locator("#mobile-nav").evaluate(element => element.classList.contains("is-open")), true, "Mobile navigation did not open");
-  await page.locator('#mobile-nav a[href="#mnemosine"]').click();
-  assert.equal(await page.locator("#mobile-nav").evaluate(element => element.classList.contains("is-open")), false, "Mobile navigation should close after selecting a section");
+tests["con movimiento"] = () => open({ viewport: { width: 1280, height: 720 }, reducedMotion: "no-preference" }, async page => {
+  await page.locator(".rail").first().scrollIntoViewIfNeeded();
+  await page.locator(".rail.is-live").first().waitFor();
+  await page.locator("#contacto").scrollIntoViewIfNeeded();
+  const shift = await page.evaluate(() => new Promise(done => { let total = 0; new PerformanceObserver(list => list.getEntries().forEach(e => { if (!e.hadRecentInput) total += e.value; })).observe({ type: "layout-shift", buffered: true }); setTimeout(() => done(total), 400); }));
+  assert.ok(shift <= .1, `La página se mueve al cargar: CLS ${shift}`);
+});
 
-  // Tablet menu behavior.
-  await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto("http://127.0.0.1:" + port + "/", { waitUntil: "load" });
-  await page.locator(".mobile-menu-toggle").click();
-  assert.equal(await page.locator("#mobile-nav").evaluate(element => element.classList.contains("is-open")), true, "Tablet navigation did not open at 1024px");
-  await page.locator('#mobile-nav a[href="#contacto"]').waitFor({ state: "visible", timeout: 1500 });
-  await page.locator('#mobile-nav a[href="#contacto"]').click();
-  assert.equal(await page.locator("#mobile-nav").evaluate(element => element.classList.contains("is-open")), false, "Tablet navigation did not close after selecting a section");
-
-  const publicSurface = await page.evaluate(allowed => ({
-    githubLinks: [...document.querySelectorAll('a[href*="github.com"]')].map(link => link.href).filter(href => !allowed.includes(href)).length,
-    sourceMentions: /github|repositori|repository/i.test(document.body.innerText)
-  }), PUBLIC_SOURCE_LINKS);
-  assert.equal(publicSurface.githubLinks, 0, "Public pages must not link to internal repositories");
-  assert.equal(publicSurface.sourceMentions, false, "Public pages must not mention internal repository sources");
-
-  // Mega-menu product links must open the matching product modal on desktop.
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("http://127.0.0.1:" + port + "/", { waitUntil: "load" });
-  await page.locator(".nav-trigger").first().click();
-  assert.equal(await page.locator(".nav-item.is-open").count(), 1, "Product mega-menu did not open");
-  await page.locator('.mega-menu [data-open-product="hefesto"]').click();
-  assert.equal(await page.locator("#product-dialog").evaluate(element => element.open), true, "Mega-menu product link did not open detail");
-  assert.equal(await page.locator(".nav-item.is-open").count(), 0, "Mega-menu should close after choosing a product");
-  assert.match(await page.locator("#product-dialog-content").innerText(), /Hefesto/, "Mega-menu opened the wrong product");
-  assert.match(await page.locator("#product-dialog-content").innerText(), /V1 cerrada/, "Hefesto must show its closed V1");
-  assert.doesNotMatch(await page.locator("#product-dialog-content").innerText(), /github|repositorio|repository/i, "Product detail exposed internal source data");
-  await page.locator(".dialog-close").click();
-
-  // Visual system smoke tests: transitions, ambient animations and pointer polish.
-  const visualStyles = await page.evaluate(() => {
-    const productCard = document.querySelector("#product-grid .product-card");
-    return {
-      headlineAnimation: getComputedStyle(document.querySelector(".gradient-text")).animationName,
-      networkAnimation: getComputedStyle(document.querySelector(".network-lines path")).animationName,
-      cardTransition: getComputedStyle(productCard).transitionProperty,
-      heroKeyframe: getComputedStyle(document.querySelector(".hero-copy h1")).animationName
-    };
-  });
-  assert.match(visualStyles.headlineAnimation, /gradient-flow/, "Animated gradient headline is missing");
-  assert.match(visualStyles.networkAnimation, /dash-flow/, "Animated network lines are missing");
-  assert.match(visualStyles.cardTransition, /transform/, "Product card transform transition is missing");
-  assert.match(visualStyles.heroKeyframe, /hero-copy-enter/, "Hero entrance animation is missing");
-
-  const firstCard = page.locator("#product-grid .product-card").first();
-  await firstCard.hover({ position: { x: 22, y: 30 } });
-  const pointerState = await firstCard.evaluate(element => ({
-    active: element.classList.contains("is-pointer-active"),
-    tiltX: element.style.getPropertyValue("--tilt-x")
-  }));
-  assert.equal(pointerState.active, true, "Pointer lighting interaction did not activate");
-  assert.notEqual(pointerState.tiltX, "0deg", "Pointer tilt did not respond to cursor position");
-  await page.mouse.move(4, 4);
-  await page.waitForTimeout(80);
-  assert.equal(await firstCard.evaluate(element => element.style.getPropertyValue("--tilt-x")), "0deg", "Pointer tilt did not reset on leave");
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  const reducedMotionDuration = await page.locator(".gradient-text").evaluate(element => getComputedStyle(element).animationDuration);
-  assert.ok(parseFloat(reducedMotionDuration) <= 0.001, "Reduced-motion preference did not suppress animation");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-
-  assert.deepEqual(pageErrors, [], "Browser reported runtime errors");
-  console.log("Interactive smoke tests passed: theme, language, portfolio data, filters, Mnemosine story, founder links, product dialog, credentials, mobile nav and mega-menu.");
-} catch (error) {
-  failures.push(error);
-} finally {
-  if (browser) await browser.close();
-  await new Promise(resolveClose => server.close(resolveClose));
-}
-
-if (failures.length) {
-  for (const failure of failures) console.error(failure);
-  process.exitCode = 1;
-} else {
-  console.log("EcuApp responsive browser validation passed.");
-}
+// Un grupo de páginas a la vez: rápido sin cargar la computadora.
+const queue = Object.entries(tests), failed = [];
+await Promise.all(Array.from({ length: 6 }, async () => {
+  for (let next; (next = queue.shift());) {
+    const start = Date.now();
+    try { await next[1](); } catch (error) { failed.push(next[0]); console.error(`FALLA ${next[0]}: ${error.message}\n`); }
+    if (process.env.TIMES) console.log(`${Date.now() - start} ms ${next[0]}`);
+  }
+}));
+await browser.close();
+server.close();
+console.log(`${Object.keys(tests).length - failed.length} de ${Object.keys(tests).length} pruebas pasan`);
+process.exitCode = failed.length ? 1 : 0;

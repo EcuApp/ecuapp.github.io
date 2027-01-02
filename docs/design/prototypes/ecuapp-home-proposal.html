@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ea">
+  <link rel="icon" href="../../../assets/ecuapp-logo.png">
+  <title>Propuesta de portada EcuApp · revisión</title>
+  <link rel="stylesheet" href="../../../assets/site.css">
+  <style>
+    :root {
+      --proposal-text-caption: .75rem;
+      --proposal-text-small: .875rem;
+      --proposal-text-body: 1rem;
+      --proposal-text-lead: 1.0625rem;
+      --proposal-text-brand: 1.25rem;
+      --proposal-text-mobile-brand: 1.0625rem;
+      --proposal-text-title: clamp(2.5rem, 5.25vw, 4.125rem);
+      --proposal-text-mobile-title: clamp(2.4375rem, 11vw, 3rem);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 400 16px/1.55 "DM Sans", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    .wrap { width: min(calc(100% - 48px), var(--wrap)); margin-inline: auto; }
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .header-inner { display: flex; width: min(calc(100% - 48px), var(--wrap)); align-items: center; justify-content: space-between; gap: 24px; margin-inline: auto; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: var(--proposal-text-brand); font-weight: 800; letter-spacing: -.7px; }
+    .brand img { display: block; width: 44px; height: 44px; border-radius: 12px; }
+    .nav { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: var(--proposal-text-small); font-weight: 600; }
+    .nav a:hover { color: var(--blue); }
+    .header-cta { min-height: 44px; padding: 0 16px; }
+    .mobile-menu-toggle { display: none; width: 44px; height: 44px; }
+    .language-switch { min-width: 44px; min-height: 44px; justify-content: center; padding-inline: 7px; }
+    .language-switch select { width: 36px; min-height: 42px; font-size: var(--proposal-text-caption); }
+    .icon-button { width: 44px; height: 44px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(36px, 6vw, 84px); align-items: center; padding-top: clamp(38px, 4vw, 56px); padding-bottom: 68px; }
+    .copy { max-width: 610px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: var(--proposal-text-caption); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .kicker::before { width: 22px; height: 2px; background: var(--blue); content: ""; }
+    h1 { max-width: 630px; margin: 18px 0 17px; font: 800 var(--proposal-text-title)/1.02 "Manrope", Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.055em; text-wrap: balance; }
+    h1 [data-copy="headline-second"] { color: var(--blue); }
+    .lede { max-width: 570px; margin: 0; color: var(--muted); font-size: var(--proposal-text-lead); line-height: 1.65; text-wrap: pretty; }
+    .lede strong { color: var(--ink); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; font-size: var(--proposal-text-small); font-weight: 750; transition: transform .16s ease, background-color .16s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--ink); background: var(--gold); }
+    .button-primary:hover { background: var(--gold); }
+    .button-secondary { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .button-secondary:hover { border-color: var(--blue); }
+    .phone-note { margin: 11px 0 0; color: var(--muted); font-size: var(--proposal-text-caption); }
+    .phone-note a { color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+    .method { display: flex; align-items: center; gap: 10px; margin-top: 28px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .method-mark { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--blue); background: transparent; font-weight: 800; }
+    .method-copy { min-width: 0; }
+    .method-label { display: block; color: var(--muted); font-size: var(--proposal-text-caption); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .method strong { display: block; margin-top: 2px; font-size: var(--proposal-text-small); line-height: 1.45; }
+    .showcase { position: relative; min-width: 0; }
+    .showcase-label { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .showcase-label span:first-child { color: var(--blue); font-size: var(--proposal-text-caption); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .showcase-label span:last-child { color: var(--muted); font-size: var(--proposal-text-caption); }
+    .product-frame { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+    .product-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1.8; object-fit: cover; object-position: center top; }
+    .product-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+    .product-caption strong { display: block; font-size: var(--proposal-text-small); }
+    .product-caption span { display: block; margin-top: 2px; color: var(--muted); font-size: var(--proposal-text-caption); }
+    .product-caption a { color: var(--blue); font-size: var(--proposal-text-caption); font-weight: 750; white-space: nowrap; }
+    .product-caption a span { display: inline; margin: 0; color: inherit; font-size: inherit; }
+    .route-band { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .route { min-width: 0; padding: 15px 16px; border-top: 2px solid var(--blue); background: var(--surface-2); }
+    .route:nth-child(2) { border-color: var(--ink); }
+    .route-label { color: var(--muted); font-size: var(--proposal-text-caption); font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .route h2 { margin: 5px 0 3px; font-size: var(--proposal-text-small); line-height: 1.3; }
+    .route p { margin: 0; color: var(--muted); font-size: var(--proposal-text-caption); line-height: 1.45; }
+    .route a { display: inline-block; margin-top: 8px; color: var(--blue); font-size: var(--proposal-text-caption); font-weight: 750; }
+    .route:nth-child(2) a { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .wrap, .header-inner { width: min(calc(100% - 40px), var(--wrap)); }
+      .nav { gap: 14px; font-size: var(--proposal-text-caption); }
+      .hero { gap: 34px; }
+    }
+    @media (max-width: 1150px) {
+      .nav { display: none; }
+      .mobile-menu-toggle { display: flex; }
+      .header-cta { display: none; }
+    }
+    @media (max-width: 700px) {
+      .header, .header-inner { min-height: 66px; }
+      .header-inner { width: calc(100% - 32px); gap: 12px; }
+      .brand { gap: 8px; font-size: var(--proposal-text-small); }
+      .brand img { width: 38px; height: 38px; }
+      .nav { display: none; }
+      .header-cta { min-height: 40px; padding-inline: 12px; font-size: var(--proposal-text-caption); }
+      .wrap { width: calc(100% - 32px); }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 29px; padding-top: 34px; padding-bottom: 38px; }
+      .copy { max-width: 100%; }
+      .kicker { font-size: var(--proposal-text-caption); }
+      h1 { max-width: 540px; margin: 13px 0 12px; font-size: var(--proposal-text-mobile-title); letter-spacing: -.05em; }
+      .lede { font-size: var(--proposal-text-body); line-height: 1.55; }
+      .actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 19px; }
+      .button { width: 100%; }
+      .phone-note { font-size: var(--proposal-text-caption); }
+      .method { margin-top: 18px; padding-top: 14px; }
+      .showcase-label { margin-bottom: 9px; }
+      .product-frame img { aspect-ratio: 1.55; }
+      .route-band { gap: 8px; margin-top: 12px; }
+      .route { padding: 12px 10px; }
+      .route h2 { font-size: var(--proposal-text-small); }
+    }
+    @media (max-width: 380px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-inner { width: calc(100% - 28px); gap: 8px; }
+      .brand { gap: 6px; font-size: var(--proposal-text-mobile-brand); }
+      .brand img { width: 34px; height: 34px; }
+      .header-cta { min-height: 38px; padding-inline: 9px; font-size: var(--proposal-text-caption); }
+      .route-band { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Saltar al contenido</a>
+  <header class="header site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://ecuapp.net/" aria-label="EcuApp, inicio">
+        <img src="../../../assets/ecuapp-logo.png" width="44" height="44" alt="">
+        <span>EcuApp</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#software" data-copy="nav-vec">El Veci</a>
+        <a href="#desarrollo" data-copy="nav-development">Desarrollo</a>
+        <a href="#mnemosine">Mnemosine</a>
+      </nav>
+      <div class="header-actions">
+        <label class="language-switch"><select id="language-select" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option></select></label>
+        <button class="icon-button theme-toggle" type="button" aria-label="Cambiar a tema oscuro" title="Cambiar tema"><span class="theme-glyph" aria-hidden="true">☼</span></button>
+        <a class="button button-primary header-cta" href="https://wa.me/593981100645" target="_blank" rel="noopener" data-copy="header-contact">WhatsApp</a>
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" aria-hidden="true">
+      <a href="#software" data-copy="nav-vec">El Veci</a>
+      <a href="#desarrollo" data-copy="nav-development">Desarrollo</a>
+      <a href="#mnemosine">Mnemosine</a>
+      <a href="https://wa.me/593981100645" target="_blank" rel="noopener" data-copy="header-contact">WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="copy">
+        <span class="kicker" data-copy="kicker">Software para negocios y agentes</span>
+        <h1 id="hero-title"><span data-copy="headline-first">Software con IA</span> <span data-copy="headline-second">y para IA.</span></h1>
+        <p class="lede"><strong>El Veci</strong> <span data-copy="lede-vec">gestiona tu negocio.</span> <span data-copy="lede-development">Desarrollamos software a medida e integraciones para tu operación y tus agentes.</span> <strong>Mnemosine</strong> <span data-copy="lede-mnemosine">planifica, predice y modela antes del código.</span></p>
+        <div class="actions">
+          <a class="button button-primary" href="https://ecuapp.net/veci/" target="_blank" rel="noopener"><span data-copy="cta-vec">Explorar El Veci</span> <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="https://wa.me/593981100645" target="_blank" rel="noopener" data-copy="cta-development">Cotizar desarrollo a medida</a>
+        </div>
+        <p class="phone-note"><span data-copy="phone-question">¿Tienes una idea?</span> <a href="https://wa.me/593981100645" target="_blank" rel="noopener" data-copy="phone-link">Escríbenos al +593 98 110 0645</a></p>
+        <div class="method" id="mnemosine">
+          <span class="method-mark" aria-hidden="true">M</span>
+          <span class="method-copy"><span class="method-label" data-copy="method-label">Tecnología propia · Mnemosine</span><strong data-copy="method-sequence">Idea → plan → predicción → modelo → diseño → código</strong></span>
+        </div>
+      </div>
+      <div class="showcase" id="software">
+        <div class="showcase-label"><span>El Veci</span><span data-copy="showcase-label">Gestión de negocio · Hefesto</span></div>
+        <figure class="product-frame">
+          <img src="../../../assets/screens/hefesto-overview.webp" width="1440" height="788" alt="Vista real de Hefesto, el sistema de gestión empresarial que impulsa El Veci" data-alt-es="Vista real de Hefesto, el sistema de gestión empresarial que impulsa El Veci" data-alt-en="Real view of Hefesto, the business management system behind El Veci" fetchpriority="high">
+          <figcaption class="product-caption">
+            <span><strong data-copy="caption-title">Un solo lugar para operar</strong><span data-copy="caption-description">Ventas, inventario, compras y canales digitales</span></span>
+            <a href="https://ecuapp.net/veci/" target="_blank" rel="noopener"><span data-copy="caption-link">Conocer El Veci</span> <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+        <div class="route-band">
+          <article class="route">
+            <span class="route-label" data-copy="route-business">Software para negocios</span>
+            <h2>El Veci</h2>
+            <p data-copy="route-business-description">Gestión, ventas, facturación y comunicación con clientes.</p>
+            <a href="https://ecuapp.net/veci/" target="_blank" rel="noopener"><span data-copy="route-business-link">Ver producto</span> <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="route" id="desarrollo">
+            <span class="route-label" data-copy="route-custom">Software a medida</span>
+            <h2 data-copy="route-custom-title">Con IA y para agentes</h2>
+            <p data-copy="route-custom-description">Aplicaciones, integraciones, APIs y MCP para tu operación.</p>
+            <a href="https://wa.me/593981100645" target="_blank" rel="noopener"><span data-copy="route-custom-link">Conversar con EcuApp</span> <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const copy = {
+      es: {
+        skip: "Saltar al contenido", "nav-main": "Navegación principal", "nav-mobile": "Navegación móvil",
+        "nav-vec": "El Veci", "nav-development": "Desarrollo",
+        "header-contact": "WhatsApp", kicker: "Software para negocios y agentes",
+        "headline-first": "Software con IA", "headline-second": "y para IA.",
+        "lede-vec": "gestiona tu negocio.", "lede-development": "Desarrollamos software a medida e integraciones para tu operación y tus agentes.",
+        "lede-mnemosine": "planifica, predice y modela antes del código.",
+        "cta-vec": "Explorar El Veci", "cta-development": "Cotizar desarrollo a medida",
+        "phone-question": "¿Tienes una idea?", "phone-link": "Escríbenos al +593 98 110 0645",
+        "method-label": "Tecnología propia · Mnemosine", "method-sequence": "Idea → plan → predicción → modelo → diseño → código",
+        "showcase-label": "Gestión de negocio · Hefesto", "caption-title": "Un solo lugar para operar",
+        "caption-description": "Ventas, inventario, compras y canales digitales", "caption-link": "Conocer El Veci",
+        "route-business": "Software para negocios", "route-business-description": "Gestión, ventas, facturación y comunicación con clientes.",
+        "route-business-link": "Ver producto", "route-custom": "Software a medida",
+        "route-custom-title": "Con IA y para agentes", "route-custom-description": "Aplicaciones, integraciones, APIs y MCP para tu operación.",
+        "route-custom-link": "Conversar con EcuApp", "theme-light": "Cambiar a tema claro",
+        "theme-dark": "Cambiar a tema oscuro", "menu-open": "Abrir menú", "menu-close": "Cerrar menú"
+      },
+      en: {
+        skip: "Skip to content", "nav-main": "Main navigation", "nav-mobile": "Mobile navigation",
+        "nav-vec": "El Veci", "nav-development": "Development",
+        "header-contact": "WhatsApp", kicker: "Software for businesses and AI agents",
+        "headline-first": "AI-powered software", "headline-second": "and software for AI.",
+        "lede-vec": "manages your business.", "lede-development": "We build custom software and integrations for your operations and AI agents.",
+        "lede-mnemosine": "plans, predicts, and models before code.",
+        "cta-vec": "Explore El Veci", "cta-development": "Discuss a custom project",
+        "phone-question": "Have an idea?", "phone-link": "Message us at +593 98 110 0645",
+        "method-label": "Our technology · Mnemosine", "method-sequence": "Idea → plan → prediction → model → design → code",
+        "showcase-label": "Business management · Hefesto", "caption-title": "One place to run your business",
+        "caption-description": "Sales, inventory, purchasing, and digital channels", "caption-link": "Explore El Veci",
+        "route-business": "Software for businesses", "route-business-description": "Management, sales, invoicing, and customer communication.",
+        "route-business-link": "View product", "route-custom": "Custom software",
+        "route-custom-title": "With AI and for agents", "route-custom-description": "Applications, integrations, APIs, and MCP for your operations.",
+        "route-custom-link": "Talk with EcuApp", "theme-light": "Switch to light theme",
+        "theme-dark": "Switch to dark theme", "menu-open": "Open menu", "menu-close": "Close menu"
+      }
+    };
+    const language = document.querySelector("#language-select");
+    const themeButton = document.querySelector(".theme-toggle");
+    const themeGlyph = document.querySelector(".theme-glyph");
+    const menuButton = document.querySelector(".mobile-menu-toggle");
+    const mobileNav = document.querySelector("#mobile-nav");
+    const translate = () => {
+      const lang = language.value;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-copy]").forEach(node => {
+        node.textContent = copy[lang][node.dataset.copy];
+      });
+      document.querySelectorAll("[data-alt-en]").forEach(image => {
+        image.alt = image.dataset[lang === "en" ? "altEn" : "altEs"];
+      });
+      document.querySelector(".brand").setAttribute("aria-label", lang === "en" ? "EcuApp home" : "EcuApp, inicio");
+      document.querySelector(".nav").setAttribute("aria-label", copy[lang]["nav-main"]);
+      mobileNav.setAttribute("aria-label", copy[lang]["nav-mobile"]);
+      language.setAttribute("aria-label", lang === "en" ? "Language" : "Idioma");
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeGlyph.textContent = dark ? "☾" : "☼";
+      themeButton.setAttribute("aria-label", copy[lang][dark ? "theme-light" : "theme-dark"]);
+      menuButton.setAttribute("aria-label", copy[lang][menuButton.getAttribute("aria-expanded") === "true" ? "menu-close" : "menu-open"]);
+    };
+    const closeMenu = () => {
+      menuButton.setAttribute("aria-expanded", "false");
+      mobileNav.setAttribute("aria-hidden", "true");
+      mobileNav.classList.remove("is-open");
+      translate();
+    };
+    language.addEventListener("change", translate);
+    themeButton.addEventListener("click", () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === "dark" ? "#07172e" : "#f7f4ea";
+      translate();
+    });
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      mobileNav.setAttribute("aria-hidden", String(!isOpen));
+      mobileNav.classList.toggle("is-open", isOpen);
+      translate();
+    });
+    mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+    document.documentElement.dataset.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    translate();
+  </script>
+</body>
+</html>

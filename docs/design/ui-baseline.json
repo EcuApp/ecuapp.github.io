@@ -1,0 +1,734 @@
+{
+  "format": "check-ui-baseline",
+  "version": 1,
+  "findings": [
+    {
+      "file": "assets/site.css",
+      "rule": "animated_layout",
+      "text": "border-radius: 10px; color: #fff; background: #164b9e; transition: top .2s ease;",
+      "line": 69,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "animated_layout",
+      "text": "transition: min-height 240ms ease;",
+      "line": 2056,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "animated_layout",
+      "text": "transition: width 460ms var(--ease-out);",
+      "line": 1735,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "animated_layout",
+      "text": "transition: width 500ms var(--ease-out);",
+      "line": 1929,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": ".live-dot { width: 7px; height: 7px; border-radius: 50%; background: #21b47d; box-shadow: 0 0 0 5px rgba(33, 180, 125, .13); animation: pulse-dot 2s infinite; }",
+      "line": 148,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": ".network-core { animation: core-halo 4.5s ease-in-out infinite; }",
+      "line": 3085,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": ".network-lines path { fill: none; stroke: var(--blue-2); stroke-width: 1.8; stroke-dasharray: 8 10; opacity: .58; animation: dash-flow 16s linear infinite; }",
+      "line": 162,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: contact-rotate 36s linear infinite;",
+      "line": 2122,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: core-float 6.5s ease-in-out infinite, core-halo 4.5s ease-in-out infinite;",
+      "line": 1605,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: core-ring 4s ease-in-out infinite;",
+      "line": 1626,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: dash-flow 11s linear infinite, line-glow 5s ease-in-out infinite alternate;",
+      "line": 1582,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: emblem-shine 5.5s ease-in-out infinite;",
+      "line": 1642,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: gradient-flow 9s ease-in-out infinite;",
+      "line": 1540,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: grid-drift 34s linear infinite;",
+      "line": 1576,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: hero-light-drift 12s ease-in-out infinite alternate;",
+      "line": 1571,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: hero-orbit-breathe 12s ease-in-out infinite;",
+      "line": 1515,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "animation: node-pulse 3s ease-in-out infinite;",
+      "line": 1591,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "endless_animation",
+      "text": "transform: translate(-50%, -50%) rotate(45deg); animation: core-float 6s ease-in-out infinite;",
+      "line": 170,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "gradient_text",
+      "text": ".gradient-text { color: var(--blue); background: linear-gradient(100deg, #a94e16, #f08a24 54%, #d9a900); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }",
+      "line": 150,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": ".network-node:hover, .network-node:focus-visible { z-index: 4; border-color: var(--blue-2); background: var(--surface); box-shadow: 0 17px 35px rgba(34, 100, 184, .16); transform: translateY(-6px) scale(1.025); outline: none; }",
+      "line": 183,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": ".node-slot-2:hover, .node-slot-2:focus-visible { transform: translate(-50%, -6px) scale(1.025); }",
+      "line": 189,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": ".product-card:hover::after { transform: scale(1.13); }",
+      "line": 233,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: rotate(-4deg) scale(1.045);",
+      "line": 1372,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: rotate(-6deg) scale(1.08);",
+      "line": 1427,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: rotate(-8deg) scale(1.1);",
+      "line": 1665,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: scale(1.18) rotate(-9deg);",
+      "line": 1559,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: scale(1.2) rotate(-12deg);",
+      "line": 1898,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: scale(1.22) rotate(9deg);",
+      "line": 1813,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: translateY(-2px) rotate(-7deg) scale(1.07);",
+      "line": 1834,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "hover_scale",
+      "text": "transform: translateY(-3px) rotate(-8deg) scale(1.08);",
+      "line": 1909,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "root_overflow_hidden",
+      "text": "overflow-x: hidden;",
+      "line": 49,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "side_stripe",
+      "text": ".status-footnote { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; color: var(--muted); background: var(--surface-2); font-size: 10px; }",
+      "line": 293,
+      "severity": "P3"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "small_field_text",
+      "text": ".language-switch select { width: 38px; padding: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; }",
+      "line": 122,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "small_field_text",
+      "text": "color: #f2f7ff; background: #0c2035; outline: none; font-size: 11px; transition: border-color .2s ease, box-shadow .2s ease;",
+      "line": 322,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "small_field_text",
+      "text": "font-size: 10px;",
+      "line": 820,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "small_field_text",
+      "text": "font-size: 11px;",
+      "line": 2749,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "small_field_text",
+      "text": "font-size: 14px;",
+      "line": 1211,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".brand-principles b { color: var(--ink); font-size: 10px; font-weight: 700; }",
+      "line": 1118,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".case-card ul { display: grid; gap: 6px; margin: auto 0 0; padding-left: 17px; color: var(--muted); font-size: 10px; }",
+      "line": 301,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".catalog-note { display: flex; gap: 9px; margin-top: 20px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: var(--surface-2); font-size: 10px; }",
+      "line": 252,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".code-window pre { min-height: 155px; padding: 15px; font-size: 9px; }",
+      "line": 455,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".code-window-footer button { padding: 6px 9px; border: 1px solid #314d68; border-radius: 7px; color: #d6e7fa; background: #12253a; font-size: 9px; cursor: pointer; }",
+      "line": 276,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".code-window-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; border-top: 1px solid #23364c; color: #849bb6; font-size: 9px; }",
+      "line": 275,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".contact-details { display: flex; flex-wrap: wrap; gap: 14px 22px; margin-top: 20px; color: #c8d8e9; font-size: 10px; }",
+      "line": 315,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".filter-chip { padding: 7px 10px; font-size: 10px; }",
+      "line": 449,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-top: 1px solid var(--line); color: var(--soft); font-size: 9px; }",
+      "line": 342,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".footer-brand small { color: var(--soft); font-size: 9px; }",
+      "line": 337,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".footer-col a { color: var(--muted); font-size: 10px; transition: color .2s ease; }",
+      "line": 340,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".form-feedback { min-height: 18px; margin: 0; color: #8de0b8; font-size: 10px; }",
+      "line": 332,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".hero-caption { margin: 17px auto 0; color: var(--soft); text-align: center; font-size: 10px; }",
+      "line": 213,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".hero-meta { gap: 8px 13px; font-size: 9px; }",
+      "line": 420,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".interface-note { align-items: flex-start; font-size: 10px; }",
+      "line": 1152,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".interface-note { display: flex; align-items: center; gap: 10px; margin: 28px 0 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); background: color-mix(in srgb, var(--surface) 78%, transparent); font-size: 10px; }",
+      "line": 1095,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".interface-step > span:last-child { grid-column: auto; grid-row: auto; font-size: 10px; overflow-wrap: anywhere; }",
+      "line": 2899,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".interface-step-index { grid-column: auto; grid-row: auto; font-size: 8px; }",
+      "line": 2897,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".mega-links small { display: block; margin-top: 2px; color: var(--soft); font-size: 10px; line-height: 1.35; }",
+      "line": 111,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".network-core small { color: var(--muted); font-size: 9px; }",
+      "line": 175,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".network-core-content small { font-size: 9px; }",
+      "line": 2770,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".network-node small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; line-height: 1.35; }",
+      "line": 186,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".network-node small { font-size: 8px; }",
+      "line": 438,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".network-node small { font-size: 9px; }",
+      "line": 401,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".product-repo { color: var(--blue); font-size: 10px; font-weight: 700; }",
+      "line": 247,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".request-form .consent { display: flex; align-items: flex-start; gap: 8px; color: #b6c7dd; font-size: 9px; font-weight: 400; }",
+      "line": 328,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".request-form .form-note { color: #90a7c1; font-size: 9px; }",
+      "line": 330,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".request-form label { display: block; color: #d3e0ef; font-size: 10px; font-weight: 700; }",
+      "line": 319,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".screen-frame figcaption strong { font-size: 10px; }",
+      "line": 2905,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".small-print { color: var(--soft); font-size: 10px; }",
+      "line": 249,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".stage-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface-2); font-size: 9px; line-height: 1.2; }",
+      "line": 236,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".status-footnote { margin-top: 16px; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; color: var(--muted); background: var(--surface-2); font-size: 10px; }",
+      "line": 293,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": ".trust-strip { justify-content: flex-start; gap: 10px 18px; font-size: 9px; }",
+      "line": 441,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10.5px;",
+      "line": 886,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10px !important;",
+      "line": 1234,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10px;",
+      "line": 816,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10px;",
+      "line": 820,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10px;",
+      "line": 972,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 10px;",
+      "line": 1249,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 7.5px;",
+      "line": 975,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 7.5px;",
+      "line": 2688,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 8.5px;",
+      "line": 750,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 8px;",
+      "line": 889,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 8px;",
+      "line": 945,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 8px;",
+      "line": 2652,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 8px;",
+      "line": 2700,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 9px;",
+      "line": 688,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 9px;",
+      "line": 845,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 9px;",
+      "line": 898,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "tiny_text",
+      "text": "font-size: 9px;",
+      "line": 2684,
+      "severity": "P2"
+    },
+    {
+      "file": "assets/site.css",
+      "rule": "transition_all",
+      "text": ".filter-chip { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font-size: 11px; font-weight: 700; cursor: pointer; transition: all .2s ease; }",
+      "line": 222,
+      "severity": "P2"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step is-active\" type=\"button\" role=\"tab\" id=\"hefesto-tab-overview\" aria-selected=\"true\" aria-controls=\"hefesto-screen\" data-story-step=\"overview\" data-screen=\"/assets/screens/hefesto-overview.webp\" data-caption=\"story.screen1\" data-title-key=\"story.step1\" data-text-key=\"story.step1d\" data-alt-es=\"Vista de Hefesto con mapa de operaciones y sucursales\" data-alt-en=\"Hefesto view with operations and branches map\"><span class=\"interface-step-index\">01</span><svg aria-hidden=\"true\"><use href=\"#icon-window\"></use></svg><span data-i18n=\"story.tab1\">Vista general</span></button>",
+      "line": 363,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step is-active\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-graph\" aria-selected=\"true\" aria-controls=\"mnemosine-screen\" data-story-step=\"graph\" data-screen=\"/assets/screens/mnemosine-graph.webp\" data-caption=\"mnemo.screen1\" data-title-key=\"mnemo.step1\" data-text-key=\"mnemo.step1d\" data-alt-es=\"Grafo de conocimiento de un proyecto en Mnemosine\" data-alt-en=\"Project knowledge graph in Mnemosine\"><span class=\"interface-step-index\">01</span><svg aria-hidden=\"true\"><use href=\"#icon-graph\"></use></svg><span data-i18n=\"mnemo.tab1\">Memoria</span></button>",
+      "line": 268,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"hefesto-tab-integrations\" aria-selected=\"false\" aria-controls=\"hefesto-screen\" data-story-step=\"integrations\" data-screen=\"/assets/screens/hefesto-integrations.webp\" data-caption=\"story.screen3\" data-title-key=\"story.step3\" data-text-key=\"story.step3d\" data-alt-es=\"Vista de Hefesto con gestión de integraciones y webhooks\" data-alt-en=\"Hefesto view with integrations and webhook management\"><span class=\"interface-step-index\">03</span><svg aria-hidden=\"true\"><use href=\"#icon-link\"></use></svg><span data-i18n=\"story.tab3\">Integraciones</span></button>",
+      "line": 365,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"hefesto-tab-inventory\" aria-selected=\"false\" aria-controls=\"hefesto-screen\" data-story-step=\"inventory\" data-screen=\"/assets/screens/hefesto-inventory.webp\" data-caption=\"story.screen2\" data-title-key=\"story.step2\" data-text-key=\"story.step2d\" data-alt-es=\"Vista de Hefesto con resumen de inventario\" data-alt-en=\"Hefesto view with inventory summary\"><span class=\"interface-step-index\">02</span><svg aria-hidden=\"true\"><use href=\"#icon-grid\"></use></svg><span data-i18n=\"story.tab2\">Inventario</span></button>",
+      "line": 364,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-agents\" aria-selected=\"false\" aria-controls=\"mnemosine-screen\" data-story-step=\"agents\" data-screen=\"/assets/screens/mnemosine-agents.webp\" data-caption=\"mnemo.screen5\" data-title-key=\"mnemo.step5\" data-text-key=\"mnemo.step5d\" data-alt-es=\"Conexión de agentes de IA por MCP, API directa o modo autónomo en Mnemosine\" data-alt-en=\"AI agent connection through MCP, direct API or autonomous mode in Mnemosine\"><span class=\"interface-step-index\">05</span><svg aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"mnemo.tab5\">Agentes de IA</span></button>",
+      "line": 272,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-contracts\" aria-selected=\"false\" aria-controls=\"mnemosine-screen\" data-story-step=\"contracts\" data-screen=\"/assets/screens/mnemosine-contracts.webp\" data-caption=\"mnemo.screen4\" data-title-key=\"mnemo.step4\" data-text-key=\"mnemo.step4d\" data-alt-es=\"Archivos de análisis, arquitectura y contratos de un proyecto en Mnemosine\" data-alt-en=\"Analysis, architecture and contract files of a project in Mnemosine\"><span class=\"interface-step-index\">04</span><svg aria-hidden=\"true\"><use href=\"#icon-file\"></use></svg><span data-i18n=\"mnemo.tab4\">Contratos</span></button>",
+      "line": 271,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-database\" aria-selected=\"false\" aria-controls=\"mnemosine-screen\" data-story-step=\"database\" data-screen=\"/assets/screens/mnemosine-database.webp\" data-caption=\"mnemo.screen3\" data-title-key=\"mnemo.step3\" data-text-key=\"mnemo.step3d\" data-alt-es=\"Diagrama de base de datos con tablas y relaciones en Mnemosine\" data-alt-en=\"Database diagram with tables and relations in Mnemosine\"><span class=\"interface-step-index\">03</span><svg aria-hidden=\"true\"><use href=\"#icon-database\"></use></svg><span data-i18n=\"mnemo.tab3\">Base de datos</span></button>",
+      "line": 270,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-production\" aria-selected=\"false\" aria-controls=\"mnemosine-screen\" data-story-step=\"production\" data-screen=\"/assets/screens/mnemosine-production.webp\" data-caption=\"mnemo.screen6\" data-title-key=\"mnemo.step6\" data-text-key=\"mnemo.step6d\" data-alt-es=\"Camino a producción de un proyecto con etapas y criterios en Mnemosine\" data-alt-en=\"A project's path to production with stages and criteria in Mnemosine\"><span class=\"interface-step-index\">06</span><svg aria-hidden=\"true\"><use href=\"#icon-chart\"></use></svg><span data-i18n=\"mnemo.tab6\">Producción</span></button>",
+      "line": 273,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<button class=\"interface-step\" type=\"button\" role=\"tab\" id=\"mnemosine-tab-route\" aria-selected=\"false\" aria-controls=\"mnemosine-screen\" data-story-step=\"route\" data-screen=\"/assets/screens/mnemosine-route.webp\" data-caption=\"mnemo.screen2\" data-title-key=\"mnemo.step2\" data-text-key=\"mnemo.step2d\" data-alt-es=\"Ruta de trabajo ordenada por dependencias en Mnemosine\" data-alt-en=\"Dependency-ordered work route in Mnemosine\"><span class=\"interface-step-index\">02</span><svg aria-hidden=\"true\"><use href=\"#icon-route\"></use></svg><span data-i18n=\"mnemo.tab2\">Ruta de trabajo</span></button>",
+      "line": 269,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<figcaption><span>HEFESTO / <b data-story-number>01</b></span><strong data-story-caption data-i18n=\"story.screen1\">Mapa de operaciones</strong></figcaption>",
+      "line": 375,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<figcaption><span>MNEMOSINE / <b data-story-number>01</b></span><strong data-story-caption data-i18n=\"mnemo.screen1\">Grafo de conocimiento</strong></figcaption>",
+      "line": 283,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<li class=\"process-step reveal reveal-delay-1\"><span class=\"process-index\">02</span><h3 data-i18n=\"process.2\">Diseñar</h3><p data-i18n=\"process.2d\">Definimos producto, experiencia, arquitectura, datos y seguridad.</p><span class=\"process-mnemo\"><svg class=\"icon-svg\" aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"process.2m\">Base de datos, backend y frontend se previsualizan.</span></span></li>",
+      "line": 346,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<li class=\"process-step reveal reveal-delay-1\"><span class=\"process-index\">05</span><h3 data-i18n=\"process.5\">Evolucionar</h3><p data-i18n=\"process.5d\">Medimos, aprendemos, mantenemos y añadimos nuevas capacidades.</p><span class=\"process-mnemo\"><svg class=\"icon-svg\" aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"process.5m\">La memoria conserva el contexto para cada nueva versión.</span></span></li>",
+      "line": 349,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<li class=\"process-step reveal reveal-delay-2\"><span class=\"process-index\">03</span><h3 data-i18n=\"process.3\">Construir</h3><p data-i18n=\"process.3d\">Desarrollamos frontend, backend, APIs e integraciones por módulos.</p><span class=\"process-mnemo\"><svg class=\"icon-svg\" aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"process.3m\">Agentes de IA siguen la ruta de trabajo por dependencias.</span></span></li>",
+      "line": 347,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<li class=\"process-step reveal\"><span class=\"process-index\">01</span><h3 data-i18n=\"process.1\">Descubrir</h3><p data-i18n=\"process.1d\">Entendemos el negocio, los usuarios, los procesos y el problema real.</p><span class=\"process-mnemo\"><svg class=\"icon-svg\" aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"process.1m\">Requisitos y reglas entran a la memoria del proyecto.</span></span></li>",
+      "line": 345,
+      "severity": "P3"
+    },
+    {
+      "file": "index.html",
+      "rule": "section_number",
+      "text": "<li class=\"process-step reveal\"><span class=\"process-index\">04</span><h3 data-i18n=\"process.4\">Validar</h3><p data-i18n=\"process.4d\">Probamos funcionalidad, rendimiento, accesibilidad y seguridad.</p><span class=\"process-mnemo\"><svg class=\"icon-svg\" aria-hidden=\"true\"><use href=\"#icon-spark\"></use></svg><span data-i18n=\"process.4m\">Cada entrega pasa por pruebas automáticas y criterios verificables.</span></span></li>",
+      "line": 348,
+      "severity": "P3"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "decision": "Full EcuApp homepage: explain El Veci's distributed system, Mnemosine and the route to purchase",
+  "goal": "comprehension",
+  "kpi": "Share of first-time visitors who identify the offer, the purchase path and the role of Mnemosine after five seconds",
+  "attended": true,
+  "surface": "persuade",
+  "support": "widely",
+  "store": "no",
+  "options": [
+    {
+      "id": "no-change",
+      "name": "Keep the current centered hero and general product network",
+      "no_change": true
+    },
+    {
+      "id": "vecisystem-first",
+      "name": "Two routes, then the El Veci system map",
+      "no_change": false,
+      "kpi_effect": "After the approved two-route first view, the visitor sees the six connected El Veci products and their actual jobs before the Mnemosine explanation, making the offer and its purchase path easier to identify.",
+      "layout": "Two-column approved hero, then full-width El Veci workflow diagram, followed by editorial technology and product sections.",
+      "composition": "Hero: real Hefesto capture and two clear actions. Next: three grouped flows that show Hefesto with Mercurio and Tyr for SRI transactions, and Hefesto with Peitho, Afrodita and Hermes for analysis and outreach. Then Mnemosine, EcuApp skills, the remaining public portfolio, services, engineering process, technical details, pricing modalities and contact.",
+      "style": "Keep the existing EcuApp tokens, use real product captures, restrained borders and one distinct visual system map. No invented metrics, customer logos, or decorative AI network.",
+      "components": [
+        "two-route hero with real product screenshot",
+        "El Veci system map with six named modules and explicit relationships",
+        "Mnemosine workflow and real screenshot tabs",
+        "extensible EcuApp skills section",
+        "public product portfolio with accurate availability",
+        "existing services, process, engineering, pricing and contact content"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "signaling_principle",
+          "mechanism": "A small number of labeled arrows distinguish the real links among Hefesto, Mercurio, Tyr, Peitho, Afrodita and Hermes, so the system is understandable without reading every technical detail."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "The first view frames the true choice as ready-to-use business software through El Veci or a custom software project through EcuApp, with a matching next action for each."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 3,
+      "effort": 4.0,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Uses owner-provided product relationships and capabilities. Keep the first view concise, the diagram keyboard-readable and responsive, and product links limited to verified destinations. No exact prices or unsupported performance claims."
+    },
+    {
+      "id": "mnemosine-first",
+      "name": "Technology story before the distributed system",
+      "no_change": false,
+      "kpi_effect": "Explains EcuApp's proprietary planning technology before the product suite, helping technical buyers understand the engineering method before comparing products.",
+      "layout": "Two-column approved hero, then a Mnemosine feature story, followed by the El Veci system map and the rest of the portfolio.",
+      "composition": "Hero: two acquisition routes. Next: Mnemosine's planning, prediction and modeling flow with real screenshots. Then the six-module El Veci map, EcuApp skills, other products, services, process, technical details, pricing modalities and contact.",
+      "style": "Keep the existing EcuApp tokens, real screenshots and restrained editorial rhythm; avoid technical jargon in the hero.",
+      "components": [
+        "two-route hero with real product screenshot",
+        "Mnemosine workflow and real screenshot tabs",
+        "El Veci system map with six named modules and explicit relationships",
+        "extensible EcuApp skills section",
+        "existing public portfolio and contact content"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "attention_above_the_fold",
+          "mechanism": "The approved first view still names both offers and their next actions before the visitor scrolls; deeper technical information follows in a labeled section."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "The two real acquisition paths remain distinct: use El Veci for business operations or contact EcuApp for custom software."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 2,
+      "effort": 4.0,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "All product relationships and capabilities come from the owner. The first-view routes remain visible, and no unsupported price, metric or customer result is shown."
+    },
+    {
+      "id": "catalog-first",
+      "name": "Portfolio explorer before product stories",
+      "no_change": false,
+      "kpi_effect": "Places a searchable or filterable product portfolio immediately after the hero so visitors can identify a named product without reading the full story.",
+      "layout": "Two-column approved hero, followed by a category-based portfolio explorer; El Veci and Mnemosine receive expanded sections after the grid.",
+      "composition": "Hero: two acquisition routes. Next: public product categories with labeled cards and filters. Then expanded El Veci system map, Mnemosine, skills, services, process, technical details, pricing modalities and contact.",
+      "style": "Use existing EcuApp tokens, the current catalog interaction and real screenshots; no extra motion or third-party search engine.",
+      "components": [
+        "two-route hero with real product screenshot",
+        "filterable public product catalog",
+        "expanded El Veci system map",
+        "Mnemosine workflow and skills",
+        "existing services, process and contact content"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "visual_complexity_and_prototypicality",
+          "mechanism": "A familiar product catalog with named products and visible details signals that this is a software offer, while one real El Veci map supplies the distinctive moment."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "The catalog distinguishes ready-to-use products from a custom project without hiding price conditions or implying that every item is available."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 1,
+      "effort": 4.5,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Filters retain accessible labels and status text. Include only public products and verified product destinations; no prices, customer counts or scarcity claims."
+    }
+  ]
+}

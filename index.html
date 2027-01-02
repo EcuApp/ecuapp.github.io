@@ -2,574 +2,608 @@
 <html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EcuApp | Desarrollo de software con IA y para IA en Ecuador</title>
+  <meta name="description" content="Desarrollamos software con IA y para IA: El Veci para manejar tu negocio desde $23 al mes, y software a medida, agentes de IA y servidores MCP para empresas.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="EcuApp">
   <meta name="theme-color" content="#f7f4ea">
-  <meta name="description" content="EcuApp es una startup tecnológica ecuatoriana que crea software a medida con Mnemosine, su plataforma de agentes de IA: analiza, prevé y previsualiza base de datos, backend y frontend antes de desarrollar.">
-  <meta name="keywords" content="EcuApp, startup Ecuador, Mnemosine, agentes de IA, software a medida, APIs B2B, MCP, integración empresarial, ERP, facturación electrónica">
-  <meta name="author" content="Jhonny Miñan">
+  <link rel="canonical" href="https://ecuapp.net/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EcuApp">
   <meta property="og:locale" content="es_EC">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="EcuApp — Software a medida con agentes de IA">
-  <meta property="og:description" content="Startup ecuatoriana de ingeniería de software. Con Mnemosine analizamos, prevemos y previsualizamos cada sistema antes de construirlo.">
-  <meta property="og:image" content="https://ecuapp.github.io/assets/og-ecuapp.jpg">
+  <meta property="og:url" content="https://ecuapp.net/">
+  <meta property="og:title" content="EcuApp | Desarrollamos software con IA y para IA">
+  <meta property="og:description" content="El Veci para manejar tu negocio desde $23 al mes, y software a medida, agentes de IA y servidores MCP para empresas.">
+  <meta property="og:image" content="https://ecuapp.net/assets/og-ecuapp.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="EcuApp, startup ecuatoriana de software a medida impulsada por Mnemosine">
-  <meta property="og:url" content="https://ecuapp.github.io/">
+  <meta property="og:image:alt" content="EcuApp: desarrollamos software con IA y para IA. El Veci para tu negocio y software a medida.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="EcuApp — Software a medida con agentes de IA">
-  <meta name="twitter:description" content="Startup ecuatoriana de ingeniería de software impulsada por Mnemosine.">
-  <meta name="twitter:image" content="https://ecuapp.github.io/assets/og-ecuapp.jpg">
-  <link rel="canonical" href="https://ecuapp.github.io/">
   <link rel="icon" href="/assets/ecuapp-logo.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/ecuapp-logo.png">
-  <link rel="preload" href="/assets/site.css" as="style">
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>/* El tema se decide antes de pintar, para que no parpadee. */
+    try { document.documentElement.dataset.theme = localStorage.getItem('ecuapp-theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { /* Queda el tema claro. */ }
+  </script>
   <link rel="stylesheet" href="/assets/site.css">
-  <title>EcuApp — Software a medida con agentes de IA</title>
+  <script src="/assets/site.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "EcuApp",
-    "url": "https://ecuapp.github.io/",
-    "logo": "https://ecuapp.github.io/assets/ecuapp-logo.png",
-    "email": "ecuappmail@gmail.com",
-    "slogan": "Pensar como startup. Construir con disciplina de ingeniería.",
-    "description": "Startup tecnológica ecuatoriana de software a medida, agentes de IA e integración empresarial, impulsada por la plataforma Mnemosine.",
-    "address": {"@type":"PostalAddress","addressCountry":"EC"},
-    "founder": {
-      "@type": "Person",
-      "name": "Jhonny Miñan",
-      "jobTitle": "Fundador y desarrollador",
-      "url": "https://jhonnyminian92.github.io/",
-      "sameAs": ["https://www.linkedin.com/in/jhonnyminian/"]
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ecuapp.net/#organization",
+        "name": "EcuApp",
+        "url": "https://ecuapp.net/",
+        "logo": "https://ecuapp.net/assets/ecuapp-logo.png",
+        "image": "https://ecuapp.net/assets/og-ecuapp.jpg",
+        "description": "EcuApp es una startup de Ecuador que desarrolla software con inteligencia artificial y para inteligencia artificial. Vende El Veci, un sistema para manejar negocios, y crea software a medida, agentes de IA y servidores MCP.",
+        "email": "ecuappmail@gmail.com",
+        "telephone": "+593981100645",
+        "address": {"@type": "PostalAddress", "addressCountry": "EC"},
+        "areaServed": {"@type": "Country", "name": "Ecuador"},
+        "sameAs": ["https://www.instagram.com/ecuapp.ec", "https://www.tiktok.com/@ecuappec"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+593981100645",
+          "email": "ecuappmail@gmail.com",
+          "availableLanguage": ["es"]
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Jhonny Miñan",
+          "jobTitle": "Fundador y desarrollador",
+          "url": "https://jhonnyminian92.github.io/",
+          "sameAs": ["https://www.linkedin.com/in/jhonnyminian/"]
+        },
+        "knowsAbout": [
+          "Desarrollo de software con inteligencia artificial",
+          "Software para agentes de inteligencia artificial",
+          "Agentes de IA",
+          "Model Context Protocol (MCP)",
+          "Memoria agéntica",
+          "Software a medida",
+          "Sistemas de ventas e inventario",
+          "Facturación electrónica del SRI"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ecuapp.net/#website",
+        "name": "EcuApp",
+        "url": "https://ecuapp.net/",
+        "inLanguage": "es-EC",
+        "publisher": {"@id": "https://ecuapp.net/#organization"}
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://ecuapp.net/#webpage",
+        "url": "https://ecuapp.net/",
+        "name": "EcuApp | Desarrollo de software con IA y para IA en Ecuador",
+        "isPartOf": {"@id": "https://ecuapp.net/#website"},
+        "about": {"@id": "https://ecuapp.net/#organization"},
+        "inLanguage": "es-EC"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://ecuapp.net/#software-a-medida",
+        "name": "Desarrollo de software a medida con IA y para IA",
+        "serviceType": "Desarrollo de software con inteligencia artificial",
+        "url": "https://ecuapp.net/#a-medida",
+        "provider": {"@id": "https://ecuapp.net/#organization"},
+        "areaServed": {"@type": "Country", "name": "Ecuador"},
+        "description": "Aplicaciones y sistemas internos, agentes de IA, servidores MCP, APIs entre empresas, integración con ERP y CRM, y modernización de sistemas. Cada proyecto se planifica y se diseña en Mnemosine antes de escribir el código.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Servicios de desarrollo",
+          "itemListElement": [
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Aplicaciones y sistemas internos"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Agentes de IA"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Servidores MCP"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "APIs entre empresas"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Integración de sistemas"}},
+            {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Modernización de sistemas"}}
+          ]
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ecuapp.net/veci/#software",
+        "name": "El Veci",
+        "url": "https://ecuapp.net/veci/",
+        "image": "https://ecuapp.net/assets/veci/panel.webp",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Sistema de ventas, inventario, caja y tienda en línea para negocios de Ecuador, con 15 días de prueba.",
+        "publisher": {"@id": "https://ecuapp.net/#organization"},
+        "inLanguage": "es-EC",
+        "offers": [
+          {"@type": "Offer", "name": "El Veci Emprendedor", "url": "https://ecuapp.net/veci/#planes", "price": "23.00", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "23.00", "priceCurrency": "USD", "unitText": "mes", "valueAddedTaxIncluded": true}},
+          {"@type": "Offer", "name": "El Veci Pro", "url": "https://ecuapp.net/veci/#planes", "price": "34.50", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "34.50", "priceCurrency": "USD", "unitText": "mes", "valueAddedTaxIncluded": true}},
+          {"@type": "Offer", "name": "El Vecinazo", "url": "https://ecuapp.net/veci/#planes", "price": "57.50", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "57.50", "priceCurrency": "USD", "unitText": "mes", "valueAddedTaxIncluded": true}}
+        ]
+      },
+      {
+        "@type": "WebAPI",
+        "@id": "https://ecuapp.net/app-mercurio-ec#api",
+        "name": "Mercurio",
+        "url": "https://ecuapp.net/app-mercurio-ec",
+        "description": "API que convierte los datos de una venta en comprobantes electrónicos del SRI de Ecuador.",
+        "provider": {"@id": "https://ecuapp.net/#organization"}
+      },
+      {
+        "@type": "WebAPI",
+        "@id": "https://ecuapp.net/app-tyr-ec#api",
+        "name": "Tyr",
+        "url": "https://ecuapp.net/app-tyr-ec",
+        "description": "API de firma electrónica que firma los comprobantes XML con el estándar del SRI de Ecuador.",
+        "provider": {"@id": "https://ecuapp.net/#organization"}
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://ecuapp.net/#fierro-slug",
+        "name": "Fierro Slug",
+        "description": "Juego de acción y supervivencia ambientado en Latinoamérica, en desarrollo por EcuApp. Empieza con seis misiones en Ecuador.",
+        "image": "https://ecuapp.net/assets/fierro-slug/portada.webp",
+        "author": {"@id": "https://ecuapp.net/#organization"},
+        "inLanguage": "es-EC"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ecuapp.net/#preguntas",
+        "inLanguage": "es-EC",
+        "mainEntity": [
+          {"@type": "Question", "name": "¿Qué hace EcuApp?", "acceptedAnswer": {"@type": "Answer", "text": "EcuApp desarrolla software con inteligencia artificial y para inteligencia artificial. Vende El Veci, un sistema listo para manejar negocios, y crea software a medida para otras empresas. Es una startup de Ecuador."}},
+          {"@type": "Question", "name": "¿Qué significa software con IA y software para IA?", "acceptedAnswer": {"@type": "Answer", "text": "Con IA significa que usamos agentes de inteligencia artificial para planificar, programar y probar el software, y que una persona aprueba cada entrega. Para IA significa que el software queda listo para que otros agentes lo usen, mediante APIs y servidores MCP con permisos definidos."}},
+          {"@type": "Question", "name": "¿Cuánto cuesta El Veci?", "acceptedAnswer": {"@type": "Answer", "text": "El plan Emprendedor cuesta $23 al mes, Pro $34,50 y El Vecinazo $57,50, con IVA incluido. Todos tienen 15 días de prueba con el RUC de tu negocio, sin tarjeta de crédito."}},
+          {"@type": "Question", "name": "¿El Veci emite facturas electrónicas del SRI?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Mercurio prepara cada comprobante, Tyr lo firma y el SRI lo autoriza. El plan Pro incluye hasta 2.000 comprobantes electrónicos al mes y El Vecinazo no tiene límite. El plan Emprendedor no incluye facturación electrónica."}},
+          {"@type": "Question", "name": "¿Cuánto cuesta un software a medida?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de lo que necesites. Nos cuentas tu idea, revisamos el alcance y te enviamos una cotización antes de empezar. La primera conversación no te compromete a nada."}},
+          {"@type": "Question", "name": "¿Qué es Mnemosine?", "acceptedAnswer": {"@type": "Answer", "text": "Mnemosine es la tecnología propia de EcuApp: un sistema operativo de memoria para agentes de IA. Guarda la idea, las reglas y las decisiones de cada proyecto, y con ellas planifica, predice, modela y diseña el software antes de que se escriba el código."}},
+          {"@type": "Question", "name": "¿Qué es un servidor MCP y para qué le sirve a mi empresa?", "acceptedAnswer": {"@type": "Answer", "text": "MCP (Model Context Protocol) es un estándar para que un agente de IA use un sistema de forma ordenada. Con un servidor MCP, asistentes como Claude pueden consultar tu inventario o crear un pedido en tu sistema, solo con los permisos que tú defines."}},
+          {"@type": "Question", "name": "¿Cómo contrato a EcuApp?", "acceptedAnswer": {"@type": "Answer", "text": "Para El Veci, crea tu prueba en ecuapp.net/veci con el RUC de tu negocio. Para un software a medida, Mercurio, Tyr, Peitho o Afrodita, escríbenos por WhatsApp al 098 110 0645 o a ecuappmail@gmail.com."}}
+        ]
+      }
+    ]
   }
   </script>
-  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
   <svg class="icon-library" aria-hidden="true" focusable="false">
-    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
-    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M17 6h3v3"/></symbol>
-    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2.7 12s3.3-6 9.3-6 9.3 6 9.3 6-3.3 6-9.3 6-9.3-6-9.3-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
-    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="icon-link" viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M7.6 16.4 5.5 18.5a4 4 0 0 1-5.7-5.7l4-4a4 4 0 0 1 5.7 0" transform="translate(3 -1)"/><path d="M16.4 7.6 18.5 5.5a4 4 0 0 1 5.7 5.7l-4 4a4 4 0 0 1-5.7 0" transform="translate(-3 1)"/></symbol>
-    <symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
-    <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/></symbol>
-    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 7.3L21 12l-7.3 1.7L12 21l-1.7-7.3L3 12l7.3-2.7L12 2Z"/><path d="m19 14 1.2 3.2L23 18l-2.8.8L19 22l-.9-3.2L15 18l3.1-.8L19 14Z"/></symbol>
-    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6V3Z"/><path d="M14 3v5h5M9 14h6M9 17h6"/></symbol>
-    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5-8.8 11-8.8 11s-8.8-6-8.8-11A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></symbol>
-    <symbol id="icon-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h4v4H7zM14 13h4M14 17h4"/></symbol>
-    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
-    <symbol id="icon-server" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01M12 6.5h4M12 17.5h4"/></symbol>
-    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></symbol>
-    <symbol id="icon-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
-    <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16.5 6.5l3 3M14 9l2 2"/></symbol>
-    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
-    <symbol id="icon-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4V9Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4M21 12h0"/></symbol>
-    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 9h8M8 12h8M8 15h5"/></symbol>
-    <symbol id="icon-graph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="18" r="2"/><path d="m6.6 7.3 3.6 3.1M17.4 7.3l-3.6 3.1M7.5 17.6l2.8-3.8M16.4 16.6l-2.6-2.9"/></symbol>
-    <symbol id="icon-route" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7.5a3.5 3.5 0 0 1 0 7h-7a3.5 3.5 0 0 0 0 7H16"/></symbol>
-    <symbol id="icon-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
-    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8 8 0 1 1 8.2 19L4 20Z"/><path d="M9 8.6c.3 3 2.6 5.5 5.9 6.2l1.1-1.5-2.1-1.1-.9.8c-1-.5-1.700-1.200-2.100-2.200l.8-.9L10.700 8 9 8.600Z"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M6 3h3l1.500 4.500L8 9.200a13 13 0 0 0 6.800 6.800l1.700-2.500L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-7h3l.700-3.500H14V8.300c0-1 .5-1.800 1.800-1.800H18V3.200A15 15 0 0 0 15.200 3C12.300 3 10.500 4.700 10.500 7.800v2.700H7.500V14h3v7H14Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M13.500 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13.500 3c.3 3 2.300 5 5.500 5.200"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 24 24"><path d="M21 4 3 11.500l5.500 2L18 7l-7 8 6.500 4.500L21 4Z"/><path d="M8.500 13.500 9 19l2.800-3.300"/></symbol>
   </svg>
 
-  <header class="site-header">
-    <div class="header-inner wrap">
+  <header class="site-header" id="inicio">
+    <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="EcuApp, inicio">
-        <img class="brand-mark" src="/assets/ecuapp-logo.png" width="44" height="44" alt="" fetchpriority="high">
+        <img src="/assets/ecuapp-logo-120.webp" width="40" height="40" alt="">
         <span>EcuApp</span>
       </a>
-
-      <nav class="desktop-nav" aria-label="Navegación principal">
-        <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="mega-products"><span data-i18n="nav.products">Productos</span><span class="nav-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button>
-          <div class="mega-menu" id="mega-products">
-            <div class="mega-intro">
-              <span class="eyebrow" data-i18n="mega.eyebrow">ECOSISTEMA ECUAPP</span>
-              <h3 data-i18n="mega.title">Una solución para cada reto.</h3>
-              <p data-i18n="mega.text">Productos propios construidos con Mnemosine, cada uno con su versión publicada.</p>
-              <a class="text-link" href="#ecosistema" data-i18n="mega.link">Ver todo el portafolio ↗</a>
-            </div>
-            <div class="mega-links" id="mega-product-links">
-              <a href="#ecosistema" data-open-product="mnemosine"><span class="mega-icon"><svg><use href="#icon-spark"></use></svg></span><span><b>Mnemosine</b><small>Plataforma central · IA</small></span></a>
-              <a href="#ecosistema" data-open-product="hefesto"><span class="mega-icon"><svg><use href="#icon-grid"></use></svg></span><span><b>Hefesto</b><small>Gestión empresarial · inventario</small></span></a>
-            </div>
-            <div class="mega-feature">
-              <span class="eyebrow" data-i18n="mega.featureEyebrow">PLATAFORMA CENTRAL</span>
-              <strong>Mnemosine</strong>
-              <p data-i18n="mega.featureText">Analiza, prevé y previsualiza cada proyecto antes de construirlo.</p>
-              <a class="text-link" href="#mnemosine" data-i18n="mega.featureLink">Ver cómo funciona ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item">
-          <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="mega-platforms"><span data-i18n="nav.platforms">Servicios</span><span class="nav-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></button>
-          <div class="mega-menu" id="mega-platforms">
-            <div class="mega-intro">
-              <span class="eyebrow" data-i18n="mega.platformEyebrow">CAPACIDADES</span>
-              <h3 data-i18n="mega.platformTitle">Ingeniería para conectar procesos.</h3>
-              <p data-i18n="mega.platformText">Servicios modulares para crear, integrar y evolucionar tecnología.</p>
-            </div>
-            <div class="mega-links">
-              <a href="#mnemosine" data-request-service="ai-build"><span class="mega-icon"><svg><use href="#icon-spark"></use></svg></span><span><b data-i18n="mega.ai">Desarrollo con agentes de IA</b><small data-i18n="mega.aiDesc">Proyectos a medida con Mnemosine</small></span></a>
-              <a href="#soluciones"><span class="mega-icon"><svg><use href="#icon-window"></use></svg></span><span><b data-i18n="mega.custom">Software a medida</b><small data-i18n="mega.customDesc">Aplicaciones y sistemas</small></span></a>
-              <a href="#desarrolladores"><span class="mega-icon"><svg><use href="#icon-code"></use></svg></span><span><b data-i18n="mega.apis">APIs B2B y MCP</b><small data-i18n="mega.apisDesc">Conexión sistema a sistema</small></span></a>
-              <a href="#soluciones"><span class="mega-icon"><svg><use href="#icon-link"></use></svg></span><span><b data-i18n="mega.modern">Integración con lo existente</b><small data-i18n="mega.modernDesc">ERP, CRM y plataformas externas</small></span></a>
-            </div>
-            <div class="mega-feature"><span class="eyebrow" data-i18n="mega.statusEyebrow">PORTAFOLIO</span><strong data-i18n="mega.status">Estado de cada producto</strong><p data-i18n="mega.statusDesc">Qué tiene V1 cerrada y qué está en desarrollo.</p><a class="text-link" href="#estado" data-i18n="mega.statusLink">Consultar estado ↗</a></div>
-          </div>
-        </div>
-        <a class="nav-link" href="#mnemosine">Mnemosine</a>
-        <a class="nav-link" href="#nosotros" data-i18n="nav.company">Empresa</a>
-        <a class="nav-link" href="#desarrolladores" data-i18n="nav.developers">Desarrolladores</a>
-        <a class="nav-link" href="#precios" data-i18n="nav.pricing">Precios</a>
+      <nav class="main-nav" id="menu" aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+        <a href="#el-veci">El Veci</a>
+        <a href="#a-medida" data-i18n="nav.medida">Software a medida</a>
+        <a href="#mnemosine">Mnemosine</a>
+        <a href="#skills">Skills</a>
+        <a href="#productos" data-i18n="nav.productos">Próximos productos</a>
+        <a href="#nosotros" data-i18n="nav.nosotros">Nosotros</a>
+        <a class="menu-contacto" href="#contacto" data-i18n="nav.contacto">Contacto</a>
       </nav>
-
       <div class="header-actions">
-        <label class="language-switch"><select id="language-select" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option></select></label>
-        <button class="icon-button theme-toggle" type="button" aria-label="Cambiar tema" data-i18n-aria="theme.change" title="Cambiar tema"><span class="theme-glyph">☼</span></button>
-        <a class="button button-primary header-contact" href="#contacto" data-i18n="nav.contact">Contacto</a>
-        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú" data-i18n-aria="menu.open"><span></span><span></span></button>
+        <label class="lang"><span class="sr-only" data-i18n="nav.idioma">Idioma</span>
+          <select id="language-select"><option value="es">ES</option><option value="en">EN</option></select>
+        </label>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Usar tema oscuro"><svg aria-hidden="true"><use href="#i-luna"></use></svg></button>
+        <a class="button button-solid header-contact" href="#contacto" data-i18n="nav.contacto">Contacto</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
       </div>
     </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil">
-      <a href="#mnemosine">Mnemosine</a>
-      <a href="#ecosistema" data-i18n="nav.products">Productos</a>
-      <a href="#soluciones" data-i18n="nav.platforms">Servicios</a>
-      <a href="#proceso" data-i18n="nav.process">Cómo construimos</a>
-      <a href="#nosotros" data-i18n="nav.company">Empresa</a>
-      <a href="#desarrolladores" data-i18n="nav.developers">Desarrolladores</a>
-      <a href="#estado" data-i18n="nav.status">Estado</a>
-      <a href="#casos" data-i18n="nav.cases">Casos</a>
-      <a href="#precios" data-i18n="nav.pricing">Precios</a>
-      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
-    </nav>
   </header>
 
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="hero-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.kicker">STARTUP ECUATORIANA · SOFTWARE A MEDIDA · AGENTES DE IA</span></div>
-        <h1 id="hero-title"><span data-i18n="hero.titlePrefix">Software a medida para tu operación.</span> <span class="gradient-text" data-i18n="hero.titleHighlight">Diseñado antes de escribirse.</span></h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">Somos una startup ecuatoriana que crea productos propios y desarrolla software para otras empresas. Con Mnemosine, nuestra plataforma de agentes de IA, analizamos y previsualizamos cada sistema —base de datos, backend y frontend— antes de construirlo.</p>
-        <div class="hero-actions">
-          <a class="button button-primary button-large" href="#contacto"><span data-i18n="hero.primary">Hablemos de tu proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="button button-outline button-large" href="#mnemosine" data-i18n="hero.secondary">Conoce Mnemosine</a>
-        </div>
-        <div class="hero-meta">
-          <span><i><svg><use href="#icon-window"></use></svg></i><span data-i18n="hero.meta1">Software a medida</span></span>
-          <span><i><svg><use href="#icon-spark"></use></svg></i><span data-i18n="hero.meta2">Agentes de IA · Mnemosine</span></span>
-          <span><i><svg><use href="#icon-code"></use></svg></i><span data-i18n="hero.meta3">APIs B2B · MCP</span></span>
-        </div>
+        <h1 id="hero-title" data-i18n="hero.title">Desarrollamos software con IA y para IA.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Sistemas con inteligencia artificial, listos también para agentes de IA. Elige uno para tu negocio o encárganos el tuyo.</p>
       </div>
-
-      <div class="hero-visual" aria-label="Diagrama interactivo del ecosistema EcuApp" data-i18n-aria="hero.visual">
-        <div class="network-grid-bg" aria-hidden="true"></div>
-        <svg class="network-lines" viewBox="0 0 900 480" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M450 235 L185 82 L65 82"/><path d="M450 235 L450 48 L450 20"/>
-          <path d="M450 235 L715 82 L835 82"/><path d="M450 235 L92 230 L20 230"/>
-          <path d="M450 235 L808 230 L880 230"/><path d="M450 235 L240 398 L125 420" class="line-gold"/>
-          <path d="M450 235 L680 398 L790 420"/><circle cx="450" cy="235" r="4"/>
-          <circle cx="185" cy="82" r="3"/><circle cx="450" cy="48" r="3"/><circle cx="715" cy="82" r="3"/>
-          <circle cx="92" cy="230" r="3"/><circle cx="808" cy="230" r="3"/><circle cx="240" cy="398" r="3"/><circle cx="680" cy="398" r="3"/>
-        </svg>
-        <div class="network-core" aria-label="Núcleo del ecosistema EcuApp">
-          <div class="network-core-content">
-            <img class="core-emblem" src="/assets/ecuapp-logo.png" width="52" height="52" alt="">
-            <strong>ECUAPP</strong>
-            <small data-i18n="hero.coreSub">Impulsado por Mnemosine</small>
+      <div class="doors">
+        <article class="door door-veci">
+          <div class="door-copy">
+            <h2>El Veci</h2>
+            <p data-i18n="door1.text">Ventas, inventario, caja y tienda en línea para tu negocio, en un solo lugar.</p>
+            <p class="door-price"><strong><span data-i18n="door1.price">Desde</span> <span data-precio="EMPRENDEDOR">$23</span> <span data-i18n="plan.mes">al mes</span></strong> <span data-i18n="door1.note">con IVA. 15 días de prueba, sin tarjeta.</span></p>
+            <a class="button button-solid" href="/veci/"><span data-i18n="door1.cta">Probar El Veci gratis</span><svg aria-hidden="true"><use href="#i-flecha"></use></svg></a>
           </div>
-        </div>
-        <div id="network-nodes">
-          <button class="network-node node-slot-1" type="button" data-open-product="hefesto"><span class="node-icon"><svg class="icon-svg"><use href="#icon-grid"></use></svg></span><span><b>Hefesto</b><small>Gestión empresarial</small></span></button>
-          <button class="network-node node-slot-2" type="button" data-open-product="mercurio"><span class="node-icon"><svg class="icon-svg"><use href="#icon-receipt"></use></svg></span><span><b>Mercurio</b><small>Facturación electrónica</small></span></button>
-          <button class="network-node node-slot-3" type="button" data-open-product="panacea"><span class="node-icon"><svg class="icon-svg"><use href="#icon-heart"></use></svg></span><span><b>Panacea</b><small>Gestión médica</small></span></button>
-          <button class="network-node node-slot-4" type="button" data-open-product="tyr"><span class="node-icon"><svg class="icon-svg"><use href="#icon-shield"></use></svg></span><span><b>TYR</b><small>Firma electrónica</small></span></button>
-          <button class="network-node node-slot-5" type="button" data-open-product="heimdall"><span class="node-icon"><svg class="icon-svg"><use href="#icon-key"></use></svg></span><span><b>Heimdall</b><small>Autenticación · acceso</small></span></button>
-          <button class="network-node node-slot-6" type="button" data-open-product="atenea"><span class="node-icon"><svg class="icon-svg"><use href="#icon-cap"></use></svg></span><span><b>Atenea</b><small>Gestión educativa</small></span></button>
-          <button class="network-node node-slot-7" type="button" data-open-product="helios"><span class="node-icon"><svg class="icon-svg"><use href="#icon-eye"></use></svg></span><span><b>Helios</b><small>Biometría · visión</small></span></button>
-        </div>
-        <div class="hero-code-panel">
-          <div class="code-panel-top"><span class="code-lights"><i></i><i></i><i></i></span><span>PLAN · JSON</span><span>sample</span></div>
-          <pre><code>{
-  <span class="code-key">"plan"</span>: <span class="code-string">"mnemosine"</span>,
-  <span class="code-key">"previsualizar"</span>: [<span class="code-string">"bd"</span>, <span class="code-string">"api"</span>, <span class="code-string">"ui"</span>],
-  <span class="code-key">"canales"</span>: [<span class="code-string">"interfaz"</span>, <span class="code-string">"api_b2b"</span>, <span class="code-string">"mcp"</span>]
-}</code></pre>
-          <button class="code-copy" type="button" data-copy-hero data-i18n="hero.copy">Copiar ejemplo</button>
-        </div>
-      </div>
-      <p class="hero-caption" data-i18n="hero.caption">Productos propios y soluciones a medida, construidos sobre Mnemosine.</p>
-    </section>
-
-    <div class="trust-strip wrap">
-      <strong data-i18n="trust.title">PRINCIPIOS</strong>
-      <span><i>◇</i><span data-i18n="trust.1">Arquitectura con criterio</span></span>
-      <span><i>⌑</i><span data-i18n="trust.2">Seguridad desde el diseño</span></span>
-      <span><i>↗</i><span data-i18n="trust.3">Evolución medible</span></span>
-      <span><i>◎</i><span data-i18n="trust.4">Transparencia de alcance</span></span>
-    </div>
-
-    <section class="section mnemosine-section" id="mnemosine" aria-labelledby="mnemosine-title">
-      <div class="wrap">
-        <div class="mnemosine-head">
-          <div class="mnemosine-intro reveal">
-            <span class="eyebrow" data-i18n="mnemo.eyebrow">MNEMOSINE · LA TECNOLOGÍA CENTRAL DE ECUAPP</span>
-            <h2 id="mnemosine-title" data-i18n="mnemo.title">Vemos tu software completo antes de escribir una línea de código.</h2>
-            <p data-i18n="mnemo.text">Mnemosine es la plataforma con la que EcuApp crea cada proyecto a medida. Sus agentes de IA trabajan sobre una memoria compartida del proyecto: analizan requisitos, prevén dependencias y riesgos, y previsualizan la base de datos, el backend y el frontend antes del desarrollo.</p>
-            <p class="mnemosine-claim" data-i18n="mnemo.claim">Los errores se detectan en el diseño, no en producción.</p>
-            <div class="mnemosine-actions">
-              <a class="button button-primary button-large" href="#contacto" data-request-service="ai-build"><span data-i18n="mnemo.cta">Construir mi proyecto con Mnemosine</span><span aria-hidden="true">↗</span></a>
-            </div>
+          <div class="door-media"><img src="/assets/veci/tienda.webp" width="1068" height="570" alt="Ilustración de la tienda de El Veci: un negocio de barrio que atiende a su cliente" data-i18n-attr="alt:door1.alt" fetchpriority="high"></div>
+        </article>
+        <article class="door door-medida on-navy">
+          <div class="door-copy">
+            <h2 data-i18n="door2.title">Software a medida</h2>
+            <p data-i18n="door2.text">Sistemas, agentes de IA, APIs y servidores MCP para tu empresa.</p>
+            <p class="door-price"><strong data-i18n="door2.price">Cotización por proyecto</strong> <span data-i18n="door2.note">Lo diseñamos en Mnemosine, nuestra tecnología, antes de escribir el código.</span></p>
+            <a class="button button-solid" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20cotizar%20un%20software%20a%20medida." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="door2.cta">Cotizar por WhatsApp</span></a>
           </div>
-          <ul class="mnemosine-pillars">
-            <li class="mnemosine-pillar reveal"><span class="pillar-icon"><svg class="icon-svg"><use href="#icon-graph"></use></svg></span><div><b data-i18n="mnemo.p1">Analiza</b><p data-i18n="mnemo.p1d">Requisitos, reglas, arquitectura y decisiones conectados en una sola memoria.</p></div></li>
-            <li class="mnemosine-pillar reveal reveal-delay-1"><span class="pillar-icon"><svg class="icon-svg"><use href="#icon-route"></use></svg></span><div><b data-i18n="mnemo.p2">Prevé</b><p data-i18n="mnemo.p2d">Dependencias, bloqueos y riesgos visibles antes de asignar la primera tarea.</p></div></li>
-            <li class="mnemosine-pillar reveal reveal-delay-2"><span class="pillar-icon"><svg class="icon-svg"><use href="#icon-eye"></use></svg></span><div><b data-i18n="mnemo.p3">Previsualiza</b><p data-i18n="mnemo.p3d">Base de datos, backend y frontend revisados antes de construirlos.</p></div></li>
-          </ul>
-        </div>
-
-        <div class="interface-story-grid mnemosine-story" data-interface-story="mnemosine">
-          <div class="interface-story-copy">
-            <div class="interface-steps" role="tablist" aria-label="Vistas de Mnemosine" data-i18n-aria="mnemo.tabs">
-              <button class="interface-step is-active" type="button" role="tab" id="mnemosine-tab-graph" aria-selected="true" aria-controls="mnemosine-screen" data-story-step="graph" data-screen="/assets/screens/mnemosine-graph.webp" data-caption="mnemo.screen1" data-title-key="mnemo.step1" data-text-key="mnemo.step1d" data-alt-es="Grafo de conocimiento de un proyecto en Mnemosine" data-alt-en="Project knowledge graph in Mnemosine"><span class="interface-step-index">01</span><svg aria-hidden="true"><use href="#icon-graph"></use></svg><span data-i18n="mnemo.tab1">Memoria</span></button>
-              <button class="interface-step" type="button" role="tab" id="mnemosine-tab-route" aria-selected="false" aria-controls="mnemosine-screen" data-story-step="route" data-screen="/assets/screens/mnemosine-route.webp" data-caption="mnemo.screen2" data-title-key="mnemo.step2" data-text-key="mnemo.step2d" data-alt-es="Ruta de trabajo ordenada por dependencias en Mnemosine" data-alt-en="Dependency-ordered work route in Mnemosine"><span class="interface-step-index">02</span><svg aria-hidden="true"><use href="#icon-route"></use></svg><span data-i18n="mnemo.tab2">Ruta de trabajo</span></button>
-              <button class="interface-step" type="button" role="tab" id="mnemosine-tab-database" aria-selected="false" aria-controls="mnemosine-screen" data-story-step="database" data-screen="/assets/screens/mnemosine-database.webp" data-caption="mnemo.screen3" data-title-key="mnemo.step3" data-text-key="mnemo.step3d" data-alt-es="Diagrama de base de datos con tablas y relaciones en Mnemosine" data-alt-en="Database diagram with tables and relations in Mnemosine"><span class="interface-step-index">03</span><svg aria-hidden="true"><use href="#icon-database"></use></svg><span data-i18n="mnemo.tab3">Base de datos</span></button>
-              <button class="interface-step" type="button" role="tab" id="mnemosine-tab-contracts" aria-selected="false" aria-controls="mnemosine-screen" data-story-step="contracts" data-screen="/assets/screens/mnemosine-contracts.webp" data-caption="mnemo.screen4" data-title-key="mnemo.step4" data-text-key="mnemo.step4d" data-alt-es="Archivos de análisis, arquitectura y contratos de un proyecto en Mnemosine" data-alt-en="Analysis, architecture and contract files of a project in Mnemosine"><span class="interface-step-index">04</span><svg aria-hidden="true"><use href="#icon-file"></use></svg><span data-i18n="mnemo.tab4">Contratos</span></button>
-              <button class="interface-step" type="button" role="tab" id="mnemosine-tab-agents" aria-selected="false" aria-controls="mnemosine-screen" data-story-step="agents" data-screen="/assets/screens/mnemosine-agents.webp" data-caption="mnemo.screen5" data-title-key="mnemo.step5" data-text-key="mnemo.step5d" data-alt-es="Conexión de agentes de IA por MCP, API directa o modo autónomo en Mnemosine" data-alt-en="AI agent connection through MCP, direct API or autonomous mode in Mnemosine"><span class="interface-step-index">05</span><svg aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="mnemo.tab5">Agentes de IA</span></button>
-              <button class="interface-step" type="button" role="tab" id="mnemosine-tab-production" aria-selected="false" aria-controls="mnemosine-screen" data-story-step="production" data-screen="/assets/screens/mnemosine-production.webp" data-caption="mnemo.screen6" data-title-key="mnemo.step6" data-text-key="mnemo.step6d" data-alt-es="Camino a producción de un proyecto con etapas y criterios en Mnemosine" data-alt-en="A project's path to production with stages and criteria in Mnemosine"><span class="interface-step-index">06</span><svg aria-hidden="true"><use href="#icon-chart"></use></svg><span data-i18n="mnemo.tab6">Producción</span></button>
-            </div>
-            <div class="interface-step-detail" aria-live="polite">
-              <span class="interface-detail-kicker">MNEMOSINE / PROJECT MEMORY OS</span>
-              <h3 data-story-title data-i18n="mnemo.step1">Todo el proyecto, conectado.</h3>
-              <p data-story-text data-i18n="mnemo.step1d">Requisitos, arquitectura, tablas, reglas, pruebas y tareas forman un grafo que los agentes consultan antes de actuar.</p>
-            </div>
-          </div>
-          <figure class="screen-frame" id="mnemosine-screen" role="tabpanel" aria-labelledby="mnemosine-tab-graph">
-            <div class="screen-image-wrap"><img data-story-image src="/assets/screens/mnemosine-graph.webp" width="1440" height="668" alt="Grafo de conocimiento de un proyecto en Mnemosine" loading="lazy" decoding="async"></div>
-            <figcaption><span>MNEMOSINE / <b data-story-number>01</b></span><strong data-story-caption data-i18n="mnemo.screen1">Grafo de conocimiento</strong></figcaption>
-          </figure>
-        </div>
-
-        <div class="mnemosine-connect reveal">
-          <span data-i18n="mnemo.connectLabel">SE CONECTA CON</span>
-          <ul>
-            <li>MCP</li>
-            <li data-i18n="mnemo.connect2">API directa</li>
-            <li data-i18n="mnemo.connect3">Agentes autónomos</li>
-            <li>Pull requests + CI</li>
-            <li>Claude Code · Cursor · VS Code · Gemini</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="ecosistema">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><span class="eyebrow" data-i18n="catalog.eyebrow">PORTAFOLIO DE PRODUCTOS</span><h2 data-i18n="catalog.title">Productos propios, construidos con Mnemosine.</h2></div>
-          <p data-i18n="catalog.text">Cada producto avanza por versiones. Los que ya cerraron su V1 lo indican; el resto está en desarrollo.</p>
-        </div>
-        <div class="catalog-tools">
-          <div class="filter-list" role="group" aria-label="Filtrar productos" data-i18n-aria="filter.label">
-            <button class="filter-chip" type="button" data-filter="all" aria-pressed="true" data-i18n="filter.all">Todos</button>
-            <button class="filter-chip" type="button" data-filter="business" aria-pressed="false" data-i18n="filter.business">Gestión</button>
-            <button class="filter-chip" type="button" data-filter="platform" aria-pressed="false" data-i18n="filter.platform">Plataformas</button>
-            <button class="filter-chip" type="button" data-filter="innovation" aria-pressed="false" data-i18n="filter.innovation">IA e innovación</button>
-          </div>
-          <span class="catalog-count" id="catalog-count">17 productos</span>
-        </div>
-        <div class="product-grid" id="product-grid">
-          <article class="product-card"><div class="product-card-top"><span class="product-logo"><svg class="icon-svg"><use href="#icon-spark"></use></svg></span><span class="stage-pill stage-release">V1 cerrada</span></div><span class="product-category">Plataforma central · IA</span><h3>Mnemosine</h3><p>Plataforma de ingeniería con agentes de IA: analiza, prevé y previsualiza cada proyecto antes de construirlo.</p></article>
-          <article class="product-card"><div class="product-card-top"><span class="product-logo"><svg class="icon-svg"><use href="#icon-grid"></use></svg></span><span class="stage-pill stage-release">V1 cerrada</span></div><span class="product-category">Gestión empresarial · inventario</span><h3>Hefesto</h3><p>Inventario, compras, ventas, sucursales y distribución para todo tipo de producto.</p></article>
-          <article class="product-card"><div class="product-card-top"><span class="product-logo"><svg class="icon-svg"><use href="#icon-receipt"></use></svg></span><span class="stage-pill stage-dev">En desarrollo</span></div><span class="product-category">Facturación electrónica</span><h3>Mercurio</h3><p>Facturación electrónica con firma de comprobantes para el SRI.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section wrap" id="soluciones">
-      <div class="section-heading reveal">
-        <div><span class="eyebrow" data-i18n="solutions.eyebrow">SERVICIOS</span><h2 data-i18n="solutions.title">Construimos la pieza que tu operación necesita.</h2></div>
-        <p data-i18n="solutions.text">Partimos de tus flujos, sistemas y restricciones. Con Mnemosine previsualizamos cada pieza —interfaz, API, MCP o automatización— antes de construirla.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card reveal"><span class="service-index">01 / 06</span><span class="service-icon"><svg><use href="#icon-window"></use></svg></span><h3 data-i18n="service.1">Software a medida</h3><p data-i18n="service.1d">Aplicaciones y sistemas internos creados para tus procesos y reglas de negocio.</p><a class="service-link" href="#contacto" data-request-service="custom-software" data-i18n="service.action">Consultar este servicio ↗</a></article>
-        <article class="service-card reveal reveal-delay-1"><span class="service-index">02 / 06</span><span class="service-icon"><svg><use href="#icon-spark"></use></svg></span><h3 data-i18n="service.2">Desarrollo con agentes de IA</h3><p data-i18n="service.2d">Proyectos planificados, previsualizados y construidos con Mnemosine y agentes de IA supervisados.</p><a class="service-link" href="#contacto" data-request-service="ai-build" data-i18n="service.action">Consultar este servicio ↗</a></article>
-        <article class="service-card reveal reveal-delay-2"><span class="service-index">03 / 06</span><span class="service-icon"><svg><use href="#icon-code"></use></svg></span><h3 data-i18n="service.3">APIs B2B</h3><p data-i18n="service.3d">Contratos y servicios para intercambiar datos entre tus sistemas y los de tus socios.</p><a class="service-link" href="#contacto" data-request-service="b2b-api" data-i18n="service.action">Consultar este servicio ↗</a></article>
-        <article class="service-card reveal"><span class="service-index">04 / 06</span><span class="service-icon"><svg><use href="#icon-graph"></use></svg></span><h3 data-i18n="service.4">MCP e IA aplicada</h3><p data-i18n="service.4d">Capacidades para herramientas y agentes autorizados, con permisos y alcance definidos.</p><a class="service-link" href="#contacto" data-request-service="mcp-ai" data-i18n="service.action">Consultar este servicio ↗</a></article>
-        <article class="service-card reveal reveal-delay-1"><span class="service-index">05 / 06</span><span class="service-icon"><svg><use href="#icon-link"></use></svg></span><h3 data-i18n="service.5">Integración de sistemas</h3><p data-i18n="service.5d">Adaptadores para ERP, CRM, servicios internos y plataformas de terceros.</p><a class="service-link" href="#contacto" data-request-service="system-integration" data-i18n="service.action">Consultar este servicio ↗</a></article>
-        <article class="service-card reveal reveal-delay-2"><span class="service-index">06 / 06</span><span class="service-icon"><svg><use href="#icon-refresh"></use></svg></span><h3 data-i18n="service.6">Modernización y evolución</h3><p data-i18n="service.6d">Mejoras graduales para mantener, ampliar y conectar la tecnología que ya utilizas.</p><a class="service-link" href="#contacto" data-request-service="modernization" data-i18n="service.action">Consultar este servicio ↗</a></article>
-      </div>
-    </section>
-
-    <section class="section section-soft process-section" id="proceso" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><span class="eyebrow" data-i18n="process.eyebrow">CÓMO CONSTRUIMOS</span><h2 id="process-title" data-i18n="process.title">Cinco etapas, una sola memoria.</h2></div>
-          <p data-i18n="process.text">Cada proyecto recorre el mismo camino. Mnemosine conserva el contexto de una etapa a la siguiente, para que nada se pierda entre el diseño y el código.</p>
-        </div>
-        <ol class="process-steps">
-          <li class="process-step reveal"><span class="process-index">01</span><h3 data-i18n="process.1">Descubrir</h3><p data-i18n="process.1d">Entendemos el negocio, los usuarios, los procesos y el problema real.</p><span class="process-mnemo"><svg class="icon-svg" aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="process.1m">Requisitos y reglas entran a la memoria del proyecto.</span></span></li>
-          <li class="process-step reveal reveal-delay-1"><span class="process-index">02</span><h3 data-i18n="process.2">Diseñar</h3><p data-i18n="process.2d">Definimos producto, experiencia, arquitectura, datos y seguridad.</p><span class="process-mnemo"><svg class="icon-svg" aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="process.2m">Base de datos, backend y frontend se previsualizan.</span></span></li>
-          <li class="process-step reveal reveal-delay-2"><span class="process-index">03</span><h3 data-i18n="process.3">Construir</h3><p data-i18n="process.3d">Desarrollamos frontend, backend, APIs e integraciones por módulos.</p><span class="process-mnemo"><svg class="icon-svg" aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="process.3m">Agentes de IA siguen la ruta de trabajo por dependencias.</span></span></li>
-          <li class="process-step reveal"><span class="process-index">04</span><h3 data-i18n="process.4">Validar</h3><p data-i18n="process.4d">Probamos funcionalidad, rendimiento, accesibilidad y seguridad.</p><span class="process-mnemo"><svg class="icon-svg" aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="process.4m">Cada entrega pasa por pruebas automáticas y criterios verificables.</span></span></li>
-          <li class="process-step reveal reveal-delay-1"><span class="process-index">05</span><h3 data-i18n="process.5">Evolucionar</h3><p data-i18n="process.5d">Medimos, aprendemos, mantenemos y añadimos nuevas capacidades.</p><span class="process-mnemo"><svg class="icon-svg" aria-hidden="true"><use href="#icon-spark"></use></svg><span data-i18n="process.5m">La memoria conserva el contexto para cada nueva versión.</span></span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section interface-story" id="hefesto" aria-labelledby="story-title">
-      <div class="wrap">
-        <div class="section-heading reveal">
-          <div><span class="eyebrow" data-i18n="story.eyebrow">HEFESTO · V1 CERRADA</span><h2 id="story-title" data-i18n="story.title">Así toma forma un sistema hecho para operar.</h2></div>
-          <p data-i18n="story.text">Hefesto es nuestro ERP de gestión empresarial e inventario, construido con Mnemosine. Explora tres de sus vistas: operaciones, inventario e integraciones.</p>
-        </div>
-        <div class="interface-story-grid" data-interface-story="hefesto">
-          <div class="interface-story-copy">
-            <div class="interface-steps" role="tablist" aria-label="Vistas de Hefesto" data-i18n-aria="story.tabs">
-              <button class="interface-step is-active" type="button" role="tab" id="hefesto-tab-overview" aria-selected="true" aria-controls="hefesto-screen" data-story-step="overview" data-screen="/assets/screens/hefesto-overview.webp" data-caption="story.screen1" data-title-key="story.step1" data-text-key="story.step1d" data-alt-es="Vista de Hefesto con mapa de operaciones y sucursales" data-alt-en="Hefesto view with operations and branches map"><span class="interface-step-index">01</span><svg aria-hidden="true"><use href="#icon-window"></use></svg><span data-i18n="story.tab1">Vista general</span></button>
-              <button class="interface-step" type="button" role="tab" id="hefesto-tab-inventory" aria-selected="false" aria-controls="hefesto-screen" data-story-step="inventory" data-screen="/assets/screens/hefesto-inventory.webp" data-caption="story.screen2" data-title-key="story.step2" data-text-key="story.step2d" data-alt-es="Vista de Hefesto con resumen de inventario" data-alt-en="Hefesto view with inventory summary"><span class="interface-step-index">02</span><svg aria-hidden="true"><use href="#icon-grid"></use></svg><span data-i18n="story.tab2">Inventario</span></button>
-              <button class="interface-step" type="button" role="tab" id="hefesto-tab-integrations" aria-selected="false" aria-controls="hefesto-screen" data-story-step="integrations" data-screen="/assets/screens/hefesto-integrations.webp" data-caption="story.screen3" data-title-key="story.step3" data-text-key="story.step3d" data-alt-es="Vista de Hefesto con gestión de integraciones y webhooks" data-alt-en="Hefesto view with integrations and webhook management"><span class="interface-step-index">03</span><svg aria-hidden="true"><use href="#icon-link"></use></svg><span data-i18n="story.tab3">Integraciones</span></button>
-            </div>
-            <div class="interface-step-detail" aria-live="polite">
-              <span class="interface-detail-kicker" data-i18n="story.detailKicker">HEFESTO / OPERACIÓN COMERCIAL</span>
-              <h3 data-story-title data-i18n="story.step1">Una vista clara para cada tarea.</h3>
-              <p data-story-text data-i18n="story.step1d">Paneles y flujos que traducen el trabajo diario en una experiencia propia.</p>
-            </div>
-          </div>
-          <figure class="screen-frame" id="hefesto-screen" role="tabpanel" aria-labelledby="hefesto-tab-overview">
-            <div class="screen-image-wrap"><img data-story-image src="/assets/screens/hefesto-overview.webp" width="1440" height="788" alt="Vista de Hefesto con mapa de operaciones y sucursales" loading="lazy" decoding="async"></div>
-            <figcaption><span>HEFESTO / <b data-story-number>01</b></span><strong data-story-caption data-i18n="story.screen1">Mapa de operaciones</strong></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section brand-story" id="nosotros" aria-labelledby="brand-title">
-      <div class="wrap brand-story-grid">
-        <div class="brand-story-intro reveal">
-          <span class="eyebrow" data-i18n="brand.eyebrow">QUIÉNES SOMOS · STARTUP ECUATORIANA</span>
-          <h2 id="brand-title" data-i18n="brand.title">Pensamos como startup. Construimos con disciplina de ingeniería.</h2>
-          <p data-i18n="brand.text">EcuApp es una startup tecnológica de Ecuador. Creamos productos propios y desarrollamos software a medida para otras organizaciones, con Mnemosine como base de cada proyecto: velocidad para convertir ideas en producto y criterio para que ese producto pueda crecer.</p>
-          <ul class="brand-facts">
-            <li><b data-stat="products">15</b><span data-i18n="brand.factProducts">productos propios</span></li>
-            <li><b data-stat="released">2</b><span data-i18n="brand.factReleased">con V1 cerrada</span></li>
-            <li><b>EC</b><span data-i18n="brand.factCountry">startup de Ecuador</span></li>
-            <li><b data-i18n="brand.factAiValue">IA</b><span data-i18n="brand.factAi">en cada proyecto</span></li>
-          </ul>
-        </div>
-        <div class="brand-story-values">
-          <article class="brand-value mission-value reveal"><span class="brand-value-index" data-i18n="brand.missionLabel">01 / MISIÓN</span><span class="brand-value-mark"><svg><use href="#icon-spark"></use></svg></span><h3 data-i18n="brand.mission">Hacer que la tecnología responda a la operación real.</h3><p data-i18n="brand.missionText">Diseñamos soluciones digitales útiles, seguras e interoperables para resolver procesos, conectar sistemas y evolucionar con claridad.</p></article>
-          <article class="brand-value vision-value reveal reveal-delay-1"><span class="brand-value-index" data-i18n="brand.visionLabel">02 / VISIÓN</span><span class="brand-value-mark"><svg><use href="#icon-eye"></use></svg></span><h3 data-i18n="brand.vision">Ser el socio de ingeniería que crece junto a cada empresa.</h3><p data-i18n="brand.visionText">Queremos que las organizaciones de Ecuador y la región nos elijan para adaptar, conectar y hacer evolucionar su ecosistema digital.</p></article>
-        </div>
-        <div class="brand-principles reveal"><span data-i18n="brand.principlesLabel">MENTALIDAD STARTUP</span><b data-i18n="brand.principles">Curiosidad · Velocidad · Criterio · Responsabilidad · Constancia</b></div>
-        <article class="founder-card reveal" id="fundador" aria-labelledby="founder-name">
-          <div class="founder-avatar" aria-hidden="true">JM</div>
-          <div class="founder-copy">
-            <span class="eyebrow" data-i18n="founder.eyebrow">FUNDADOR Y DESARROLLADOR</span>
-            <h3 id="founder-name">Jhonny Miñan</h3>
-            <p data-i18n="founder.text">Ingeniero de sistemas y máster en Inteligencia Artificial, con más de 8 años desarrollando software. Diseña y desarrolla cada producto de EcuApp, desde la arquitectura hasta la operación.</p>
-            <div class="founder-links">
-              <a class="button button-primary" href="https://jhonnyminian92.github.io/" target="_blank" rel="noopener"><span data-i18n="founder.profile">Ver perfil profesional</span><span aria-hidden="true">↗</span></a>
-              <a class="button button-outline" href="https://www.linkedin.com/in/jhonnyminian/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
+          <div class="door-media"><img src="/assets/mnemosine-vistas/modelo.webp" width="1070" height="602" alt="Vista real de Mnemosine: el modelo de datos de un sistema, dibujado antes de programarlo" data-i18n-attr="alt:door2.alt" fetchpriority="low"></div>
         </article>
       </div>
     </section>
 
-    <section class="section section-dark" id="desarrolladores">
-      <div class="wrap developer-panel">
-        <div class="developer-copy reveal">
-          <span class="eyebrow" data-i18n="dev.eyebrow">INGENIERÍA PARA SISTEMAS Y EQUIPOS</span>
-          <h2 data-i18n="dev.title">Conecta personas, sistemas y agentes.</h2>
-          <p data-i18n="dev.text">Diseñamos APIs B2B, MCP e integraciones alrededor de tu arquitectura, tus permisos y tu operación.</p>
-          <ul class="developer-list">
-            <li><i>✓</i><span data-i18n="dev.b1">Contratos y versiones explícitas</span></li>
-            <li><i>✓</i><span data-i18n="dev.b2">Permisos definidos por caso de uso</span></li>
-            <li><i>✓</i><span data-i18n="dev.b3">Interfaces que conviven con tus sistemas</span></li>
+    <section class="section" id="el-veci" aria-labelledby="veci-title">
+      <div class="wrap">
+        <div class="veci-top">
+          <div class="veci-intro">
+            <h2 id="veci-title" data-i18n="veci.title">El Veci maneja tu negocio antes, durante y después de cada venta.</h2>
+            <p class="lead" data-i18n="veci.lead">Sirve para negocios pequeños, medianos y grandes. Lo abres desde el celular, la tablet o la computadora, y cada venta actualiza tu inventario y tu caja.</p>
+            <dl class="momentos">
+              <div><dt data-i18n="veci.m1">Antes de vender</dt><dd data-i18n="veci.m1d">Productos, precios, compras y proveedores. Te avisa lo que se acaba en cada local y bodega.</dd></div>
+              <div><dt data-i18n="veci.m2">Cuando vendes</dt><dd data-i18n="veci.m2d">Punto de venta y caja que siguen funcionando sin internet. Tu tienda en línea recibe pedidos y no paga comisión por venta.</dd></div>
+              <div><dt data-i18n="veci.m3">Después de vender</dt><dd data-i18n="veci.m3d">Devoluciones, créditos y abonos. Reportes que te dicen cuánto vendiste y cuánto ganaste.</dd></div>
+            </dl>
+          </div>
+          <figure class="veci-panel reveal">
+            <img src="/assets/veci/panel.webp" width="998" height="830" loading="lazy" alt="Resumen diario de El Veci: ventas de hoy, ganancia estimada, ventas de la semana y productos por pedir" data-i18n-attr="alt:veci.panelAlt">
+            <figcaption data-i18n="veci.caption">Así se ve el resumen del día, con datos de ejemplo.</figcaption>
+          </figure>
+        </div>
+
+        <div class="planes" id="precios">
+          <div class="planes-head">
+            <h3 data-i18n="plan.title">Planes y precios de El Veci</h3>
+            <p data-i18n="plan.lead">Precios al mes, en dólares y con IVA incluido. Empiezas con 15 días de prueba y el RUC de tu negocio.</p>
+          </div>
+          <ul class="plan-list">
+            <li class="plan">
+              <h4>Emprendedor</h4>
+              <p class="plan-price"><strong data-precio="EMPRENDEDOR">$23</strong> <span data-i18n="plan.mes">al mes</span></p>
+              <p data-i18n="plan.1d">Un local y una caja. Inventario, compras y tienda en línea.</p>
+              <p class="plan-sri" data-i18n="plan.1s">Sin facturación electrónica.</p>
+              <a class="button button-line" href="/veci/#planes" aria-label="Probar 15 días el plan Emprendedor" data-i18n-attr="aria-label:plan.1aria" data-i18n="plan.cta">Probar 15 días</a>
+            </li>
+            <li class="plan plan-destacado">
+              <p class="plan-tag" data-i18n="plan.tag">Recomendado</p>
+              <h4>Pro</h4>
+              <p class="plan-price"><strong data-precio="PRO">$34,50</strong> <span data-i18n="plan.mes">al mes</span></p>
+              <p data-i18n="plan.2d">Un local y hasta tres cajas. Reportes de ganancia y soporte directo.</p>
+              <p class="plan-sri" data-i18n="plan.2s">Hasta 2.000 comprobantes electrónicos al mes.</p>
+              <a class="button button-solid" href="/veci/#planes" aria-label="Probar 15 días el plan Pro" data-i18n-attr="aria-label:plan.2aria" data-i18n="plan.cta">Probar 15 días</a>
+            </li>
+            <li class="plan">
+              <h4>El Vecinazo</h4>
+              <p class="plan-price"><strong data-precio="VECINAZO">$57,50</strong> <span data-i18n="plan.mes">al mes</span></p>
+              <p data-i18n="plan.3d">Locales, bodegas, cajas y usuarios sin límite.</p>
+              <p class="plan-sri" data-i18n="plan.3s">Comprobantes electrónicos sin límite.</p>
+              <a class="button button-line" href="/veci/#planes" aria-label="Probar 15 días el plan El Vecinazo" data-i18n-attr="aria-label:plan.3aria" data-i18n="plan.cta">Probar 15 días</a>
+            </li>
           </ul>
-          <p class="developer-cta"><a class="button button-primary" href="#contacto" data-i18n="dev.docs">Diseñar una integración</a></p>
+          <p class="nota" data-i18n="plan.nota">En preparación: ventas por WhatsApp y Telegram con agentes de IA, citas para servicios profesionales y campañas automáticas a partir de tus ventas.</p>
         </div>
-        <div class="code-window reveal reveal-delay-1">
-          <div class="code-window-top"><span>ECUAPP / INTEGRATION PATTERNS</span><span>API · MCP · WEB</span></div>
-          <div class="code-tabs" role="tablist" aria-label="Ejemplos conceptuales de integración" data-i18n-aria="dev.tabs">
-            <button class="code-tab" type="button" role="tab" data-example="request" aria-selected="true" data-i18n="dev.tabApi">API B2B</button>
-            <button class="code-tab" type="button" role="tab" data-example="response" aria-selected="false" data-i18n="dev.tabMcp">MCP</button>
-            <button class="code-tab" type="button" role="tab" data-example="policy" aria-selected="false" data-i18n="dev.tabInterface">Interfaz</button>
-          </div>
-          <pre><code id="code-sample">POST https://api.example.invalid/v1/operations
-Authorization: Bearer &lt;access-token&gt;
-Content-Type: application/json
 
-{
-  "operation": "inventory.sync",
-  "version": "v1"
-}</code></pre>
-          <div class="code-window-footer"><span data-i18n="dev.sample">Ejemplo conceptual</span><button type="button" id="copy-code" data-i18n="dev.copy">Copiar ejemplo</button></div>
-        </div>
-      </div>
-      <div class="wrap tech-stack reveal" id="stack" aria-labelledby="stack-title">
-        <div class="tech-stack-head">
-          <span class="eyebrow" data-i18n="stack.eyebrow">STACK TECNOLÓGICO</span>
-          <h3 id="stack-title" data-i18n="stack.title">Elegimos la herramienta según el problema.</h3>
-        </div>
-        <div class="tech-groups">
-          <div class="tech-group"><strong data-i18n="stack.languages">Lenguajes</strong><ul><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>PHP</li><li>SQL</li></ul></div>
-          <div class="tech-group"><strong>Frontend</strong><ul><li>React</li><li>Angular</li><li>SolidJS</li><li>Vite</li><li>HTML · CSS</li></ul></div>
-          <div class="tech-group"><strong data-i18n="stack.backend">Backend y datos</strong><ul><li>Spring Boot</li><li>FastAPI</li><li>Django</li><li>Laravel</li><li>PostgreSQL</li><li>MySQL · MariaDB</li><li>Docker</li></ul></div>
-          <div class="tech-group"><strong data-i18n="stack.ai">IA y agentes</strong><ul><li data-i18n="stack.agents">Agentes de IA</li><li>MCP</li><li>Whisper</li><li>OpenCV</li><li>MediaPipe</li><li>ONNX Runtime</li></ul></div>
+        <div class="sistema">
+          <div class="sistema-head">
+            <h3 data-i18n="sis.title">El Veci reúne seis productos conectados</h3>
+            <p data-i18n="sis.lead">Cada uno se crea con pantallas para personas, API para empresas y MCP para agentes de IA. Mercurio, Tyr, Peitho y Afrodita también se pueden solicitar por separado, para tu propio sistema. La API de El Veci está en preparación.</p>
+          </div>
+          <div class="rail" data-rail>
+            <h4 data-i18n="sis.r1">Para vender y facturar</h4>
+            <ol>
+              <li><b id="nombre-hefesto">Hefesto</b><p data-i18n="sis.hefesto1">Registra la venta y descuenta el inventario.</p><span class="estado e-listo" data-i18n="st.listo">Disponible</span><a href="/veci/" data-i18n="sis.ver" id="ver-hefesto" aria-labelledby="ver-hefesto nombre-hefesto">Ver sitio</a></li>
+              <li><b id="nombre-mercurio">Mercurio</b><p data-i18n="sis.mercurio">Prepara facturas y guías de remisión, y hace el trámite con el SRI.</p><span class="estado e-pedido" data-i18n="st.pedido">Acceso por solicitud</span><a href="/app-mercurio-ec" data-i18n="sis.ver" id="ver-mercurio" aria-labelledby="ver-mercurio nombre-mercurio">Ver sitio</a></li>
+              <li><b id="nombre-tyr">Tyr</b><p data-i18n="sis.tyr">Custodia tu firma electrónica y firma cada comprobante.</p><span class="estado e-pedido" data-i18n="st.pedido">Acceso por solicitud</span><a href="/app-tyr-ec" data-i18n="sis.ver" id="ver-tyr" aria-labelledby="ver-tyr nombre-tyr">Ver sitio</a></li>
+              <li class="rail-fin"><b>SRI</b><p data-i18n="sis.sri">El ente regulador de Ecuador recibe cada factura y la autoriza.</p><span class="estado e-externo" data-i18n="st.externo">Entidad pública, no es de EcuApp</span></li>
+            </ol>
+          </div>
+          <div class="rail" data-rail>
+            <h4 data-i18n="sis.r2">Para vender más</h4>
+            <ol>
+              <li><b>Hefesto</b><p data-i18n="sis.hefesto2">Guarda cada venta y cada cliente en tiempo real.</p><span class="estado e-listo" data-i18n="st.listo">Disponible</span></li>
+              <li><b id="nombre-peitho">Peitho</b><p data-i18n="sis.peitho">Analiza esos datos y proyecta el futuro del negocio.</p><span class="estado e-pedido" data-i18n="st.pedido">Acceso por solicitud</span><a href="/app-peitho-ec" data-i18n="sis.ver" id="ver-peitho" aria-labelledby="ver-peitho nombre-peitho">Ver sitio</a></li>
+              <li><b id="nombre-afrodita">Afrodita</b><p data-i18n="sis.afrodita">Lanza campañas y reúne los chats de tus redes, con agentes de IA y operadores.</p><span class="estado e-pedido" data-i18n="st.pedido">Acceso por solicitud</span><a href="/app-afrodita-ec" data-i18n="sis.ver" id="ver-afrodita" aria-labelledby="ver-afrodita nombre-afrodita">Ver sitio</a></li>
+              <li><b>Hermes</b><p data-i18n="sis.hermes">Envía y recibe los correos de esas campañas.</p><span class="estado e-interno" data-i18n="st.interno">Uso interno</span></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft" id="estado">
+    <section class="section section-surface" id="a-medida" aria-labelledby="medida-title">
       <div class="wrap">
-        <div class="section-heading reveal">
-          <div><span class="eyebrow" data-i18n="status.eyebrow">ESTADO DEL PORTAFOLIO</span><h2 data-i18n="status.title">Cada producto, en su versión real.</h2></div>
-          <p data-i18n="status.text">Un producto se marca con V1 cerrada cuando termina su primera versión. Hasta entonces, está en desarrollo.</p>
-        </div>
-        <div class="status-layout">
-          <div class="status-table-wrap reveal">
-            <table class="status-table">
-              <thead><tr><th data-i18n="status.product">Producto</th><th data-i18n="status.stage">Versión</th><th data-i18n="status.note">Enfoque actual</th></tr></thead>
-              <tbody id="status-rows">
-                <tr><td>Mnemosine</td><td><span class="stage-pill stage-release">V1 cerrada</span></td><td>Memoria de proyecto, ruta de trabajo, diagramas de datos y agentes por MCP o API.</td></tr>
-                <tr><td>Hefesto</td><td><span class="stage-pill stage-release">V1 cerrada</span></td><td>Inventario, compras, ventas, roles y auditoría.</td></tr>
-              </tbody>
-            </table>
+        <h2 id="medida-title" class="measure" data-i18n="med.title">Si tu empresa necesita algo propio, lo desarrollamos.</h2>
+        <div class="con-para">
+          <div>
+            <h3 data-i18n="med.con">Con IA</h3>
+            <p data-i18n="med.conD">Nuestros agentes de IA planifican, programan y prueban tu sistema. Una persona revisa y aprueba cada entrega.</p>
           </div>
-          <div class="status-side">
-            <article class="status-card reveal">
-              <span class="eyebrow" data-i18n="status.summaryEyebrow">RESUMEN</span>
-              <div class="big-status"><span data-stat="released">2</span> / <span data-stat="products">15</span></div>
-              <h3 data-i18n="status.summaryTitle">Productos con V1 cerrada</h3>
-              <p data-i18n="status.summaryText">El resto del portafolio está en desarrollo y avanza con Mnemosine.</p>
-            </article>
-            <article class="status-card reveal reveal-delay-1">
-              <span class="eyebrow" data-i18n="status.reviewEyebrow">ACTUALIZACIÓN</span>
-              <h3 data-i18n="status.review">Revisión: 23 dic 2026</h3>
-              <p data-i18n="status.reviewText">La versión de cada producto se actualiza a medida que avanza su desarrollo.</p>
-              <a class="text-link" href="#contacto" data-i18n="status.link">Solicitar ficha técnica ↗</a>
-            </article>
+          <div>
+            <h3 data-i18n="med.para">Para IA</h3>
+            <p data-i18n="med.paraD">Dejamos tus sistemas listos para que un agente de IA los consulte y los opere, solo con los permisos que tú defines.</p>
           </div>
         </div>
-        <p class="status-footnote" data-i18n="status.footnote">Las versiones describen el avance de ingeniería de cada producto, no su disponibilidad comercial. Los ejemplos de código son conceptuales, y no publicamos datos de clientes, uptime ni SLA sin un acuerdo y evidencia verificable.</p>
+        <div class="medida-grid">
+          <div>
+            <h3 data-i18n="med.que">Qué puedes encargarnos</h3>
+            <dl class="servicios">
+              <div><dt data-i18n="srv.1">Aplicaciones y sistemas internos</dt><dd data-i18n="srv.1d">Hechos con los procesos y las reglas de tu empresa.</dd></div>
+              <div><dt data-i18n="srv.2">Agentes de IA</dt><dd data-i18n="srv.2d">Que atienden, clasifican o completan tareas repetidas.</dd></div>
+              <div><dt data-i18n="srv.3">Servidores MCP</dt><dd data-i18n="srv.3d">Para que asistentes como Claude usen tus sistemas.</dd></div>
+              <div><dt data-i18n="srv.4">APIs entre empresas</dt><dd data-i18n="srv.4d">Para intercambiar datos con clientes y proveedores.</dd></div>
+              <div><dt data-i18n="srv.5">Integraciones</dt><dd data-i18n="srv.5d">Con tu ERP, tu CRM o la plataforma que ya pagas.</dd></div>
+              <div><dt data-i18n="srv.6">Modernización</dt><dd data-i18n="srv.6d">Mejoras por partes a un sistema que ya tienes.</dd></div>
+            </dl>
+          </div>
+          <div class="pasos">
+            <h3 data-i18n="paso.title">Cómo se contrata</h3>
+            <ol>
+              <li><b data-i18n="paso.1">Nos cuentas tu idea</b><span data-i18n="paso.1d">Por WhatsApp, llamada o correo.</span></li>
+              <li><b data-i18n="paso.2">Recibes la cotización</b><span data-i18n="paso.2d">Con el alcance, el precio y las entregas.</span></li>
+              <li><b data-i18n="paso.3">Ves el diseño completo</b><span data-i18n="paso.3d">Lo apruebas antes de que se escriba el código.</span></li>
+              <li><b data-i18n="paso.4">Lo recibes por entregas</b><span data-i18n="paso.4d">Las pruebas, pides cambios y seguimos contigo.</span></li>
+            </ol>
+            <a class="button button-solid" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20cotizar%20un%20software%20a%20medida." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="paso.cta">Contar mi idea</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="casos">
-      <div class="section-heading reveal">
-        <div><span class="eyebrow" data-i18n="cases.eyebrow">DISEÑO · INGENIERÍA · APRENDIZAJE</span><h2 data-i18n="cases.title">Decisiones de ingeniería detrás de cada producto.</h2></div>
-        <p data-i18n="cases.text">Retos reales y las decisiones técnicas con las que los resolvimos.</p>
-      </div>
-      <div class="case-grid">
-        <article class="case-card case-featured reveal"><div class="case-card-top"><span>00 · AI ENGINEERING</span><span>MNEMOSINE</span></div><h3 data-i18n="case.0">Mnemosine · Ingeniería con agentes de IA</h3><p data-i18n="case.0d">Dar a los agentes de IA memoria, contexto y una ruta de trabajo verificable para construir software sin perder el hilo del proyecto.</p><ul><li data-i18n="case.0a">Grafo de memoria con requisitos, arquitectura, tablas, reglas y pruebas.</li><li data-i18n="case.0b">Tareas ordenadas por dependencias y entregadas como pull requests con CI.</li><li data-i18n="case.0c">Agentes conectados por MCP, API directa o modo autónomo; V1 cerrada.</li></ul></article>
-        <article class="case-card reveal"><div class="case-card-top"><span>01 · ERP / OPERATIONS</span><span>HEFESTO</span></div><h3 data-i18n="case.1">Hefesto · Operación comercial</h3><p data-i18n="case.1d">Unificar inventario, compras, ventas y controles operativos sin perder trazabilidad ni permisos por contexto de negocio.</p><ul><li data-i18n="case.1a">Frontend React/Vite y API Spring Boot sobre PostgreSQL.</li><li data-i18n="case.1b">Permisos por operación, negocio y sucursal.</li><li data-i18n="case.1c">V1 cerrada: catálogo, inventario, compras, ventas, roles y auditoría.</li></ul></article>
-        <article class="case-card reveal reveal-delay-1"><div class="case-card-top"><span>02 · COMPUTER VISION</span><span>HELIOS</span></div><h3 data-i18n="case.2">Helios · Visión por computador</h3><p data-i18n="case.2d">Organizar servicios biométricos versionados con límites de uso, protección de datos y validaciones especializadas.</p><ul><li data-i18n="case.2a">FastAPI, worker de análisis y consola Angular.</li><li data-i18n="case.2b">Pruebas con material sintético y voluntarios internos con consentimiento.</li><li data-i18n="case.2c">En desarrollo, validado en entornos controlados.</li></ul></article>
-        <article class="case-card reveal"><div class="case-card-top"><span>03 · PLATFORM INTEGRATION</span><span>AFRODITA</span></div><h3 data-i18n="case.3">Afrodita · Canales empresariales</h3><p data-i18n="case.3d">Reunir WhatsApp, Messenger, Instagram y Telegram detrás de una sola API, con las reglas de cada canal en un solo lugar.</p><ul><li data-i18n="case.3a">Contratos y adaptadores intercambiables.</li><li data-i18n="case.3b">Aislamiento multi-tenant y resiliencia como criterios de diseño.</li><li data-i18n="case.3c">En desarrollo; Hefesto será su primer cliente.</li></ul></article>
-        <article class="case-card reveal reveal-delay-1"><div class="case-card-top"><span>04 · WELLNESS / PRIVACY</span><span>FITNESS</span></div><h3 data-i18n="case.4">Fitness · Experiencia y privacidad</h3><p data-i18n="case.4d">Separar mediciones, cálculos y proyecciones, con privacidad por defecto y procesamiento local como principios de diseño.</p><ul><li data-i18n="case.4a">Frontend React/TypeScript y API FastAPI separados.</li><li data-i18n="case.4b">Contratos versionados y consentimiento.</li><li data-i18n="case.4c">En desarrollo: cuentas, avatar 3D y proyecciones.</li></ul></article>
-      </div>
-    </section>
-
-    <section class="section section-soft" id="precios">
+    <section class="section section-navy on-navy" id="mnemosine" aria-labelledby="mnemo-title">
       <div class="wrap">
-        <div class="section-heading reveal">
-          <div><span class="eyebrow" data-i18n="pricing.eyebrow">MODALIDADES DE TRABAJO</span><h2 data-i18n="pricing.title">La inversión correcta empieza por entender el reto.</h2></div>
-          <p data-i18n="pricing.text">Cada proyecto tiene requisitos distintos. Definimos una modalidad y una propuesta después de comprender alcance, entorno, riesgos y responsabilidades operativas.</p>
+        <div class="mnemo-head">
+          <h2 id="mnemo-title" data-i18n="mne.title">Primero ves tu software. Después se escribe el código.</h2>
+          <div>
+            <p class="lead" data-i18n="mne.lead">Mnemosine es nuestra tecnología: un sistema operativo de memoria para agentes de IA. Recuerda cada idea, regla y decisión de tu proyecto, y anticipa el resultado antes de programarlo.</p>
+            <p data-i18n="mne.dentro">Por dentro combina embeddings, un orquestador de agentes, clasificación y predicción. Además analiza el software de forma constante para mejorarlo.</p>
+          </div>
         </div>
-        <div class="pricing-grid">
-          <article class="pricing-card reveal"><span class="eyebrow" data-i18n="pricing.1tag">PRIMER PASO</span><h3 data-i18n="pricing.1">Exploración</h3><div class="price" data-i18n="pricing.1price">A conversar</div><p data-i18n="pricing.1d">Para evaluar una idea, un producto o una integración antes de comprometer una implementación.</p><ul><li data-i18n="pricing.1a">Entendimiento del caso de uso</li><li data-i18n="pricing.1b">Revisión inicial de viabilidad</li><li data-i18n="pricing.1c">Recomendación de siguientes pasos</li></ul><a class="button button-outline" href="#contacto" data-i18n="pricing.1cta">Consultar modalidad ↗</a></article>
-          <article class="pricing-card featured reveal reveal-delay-1"><span class="eyebrow" data-i18n="pricing.2tag">PRODUCTO E INTEGRACIÓN</span><h3 data-i18n="pricing.2">Implementación</h3><div class="price" data-i18n="pricing.2price">A cotizar</div><p data-i18n="pricing.2d">Para organizaciones que requieren software a medida, APIs, automatización o integración entre sistemas.</p><ul><li data-i18n="pricing.2a">Plan y previsualización con Mnemosine</li><li data-i18n="pricing.2b">Hitos, validación y documentación</li><li data-i18n="pricing.2c">Plan de soporte según contrato</li></ul><a class="button button-primary" href="#contacto" data-i18n="pricing.2cta">Solicitar propuesta ↗</a></article>
-          <article class="pricing-card reveal reveal-delay-2"><span class="eyebrow" data-i18n="pricing.3tag">EVOLUCIÓN CONTINUA</span><h3 data-i18n="pricing.3">Acompañamiento</h3><div class="price" data-i18n="pricing.3price">Por acuerdo</div><p data-i18n="pricing.3d">Para productos que requieren mantenimiento, mejoras, observabilidad o evolución técnica.</p><ul><li data-i18n="pricing.3a">Backlog y prioridades compartidas</li><li data-i18n="pricing.3b">Mantenimiento y mejoras iterativas</li><li data-i18n="pricing.3c">Métricas acordadas según alcance</li></ul><a class="button button-outline" href="#contacto" data-i18n="pricing.3cta">Hablar con el equipo ↗</a></article>
+        <div class="ruta" id="ruta">
+          <div class="ruta-tabs" role="tablist" aria-label="De la idea al código" data-i18n-attr="aria-label:mne.tabs">
+            <button type="button" role="tab" id="t-idea" aria-controls="p-idea" aria-selected="true"><i>1</i><span data-i18n="mne.t1">Idea</span></button>
+            <button type="button" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><i>2</i><span data-i18n="mne.t2">Plan</span></button>
+            <button type="button" role="tab" id="t-prediccion" aria-controls="p-prediccion" aria-selected="false" tabindex="-1"><i>3</i><span data-i18n="mne.t3">Predicción</span></button>
+            <button type="button" role="tab" id="t-modelo" aria-controls="p-modelo" aria-selected="false" tabindex="-1"><i>4</i><span data-i18n="mne.t4">Modelo</span></button>
+            <button type="button" role="tab" id="t-diseno" aria-controls="p-diseno" aria-selected="false" tabindex="-1"><i>5</i><span data-i18n="mne.t5">Diseño</span></button>
+            <button type="button" role="tab" id="t-codigo" aria-controls="p-codigo" aria-selected="false" tabindex="-1"><i>6</i><span data-i18n="mne.t6">Código</span></button>
+          </div>
+          <div class="ruta-paneles">
+            <div class="ruta-panel is-active" role="tabpanel" id="p-idea" aria-labelledby="t-idea">
+              <div><h3 data-i18n="mne.1">Tu idea entra a una memoria compartida</h3><p data-i18n="mne.1d">Lo que nos cuentas se convierte en requisitos, reglas y decisiones conectadas entre sí. Todos los agentes trabajan con esa misma memoria.</p></div>
+              <img src="/assets/mnemosine-vistas/idea.webp" width="1070" height="602" loading="lazy" alt="Grafo de Mnemosine que conecta las ideas, reglas y tareas de un proyecto" data-i18n-attr="alt:mne.1alt">
+            </div>
+            <div class="ruta-panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan">
+              <div><h3 data-i18n="mne.2">El trabajo se ordena solo</h3><p data-i18n="mne.2d">Mnemosine divide el proyecto en tareas y pone primero las que destraban a las demás.</p></div>
+              <img src="/assets/mnemosine-vistas/plan.webp" width="1070" height="602" loading="lazy" alt="Lista de tareas de Mnemosine ordenada por dependencias" data-i18n-attr="alt:mne.2alt">
+            </div>
+            <div class="ruta-panel" role="tabpanel" id="p-prediccion" aria-labelledby="t-prediccion">
+              <div><h3 data-i18n="mne.3">Los problemas se ven antes de que ocurran</h3><p data-i18n="mne.3d">Calcula el avance, los bloqueos y lo que falta para publicar. Así se corrige en el plan y no en producción.</p></div>
+              <img src="/assets/mnemosine-vistas/prediccion.webp" width="988" height="556" loading="lazy" alt="Avance, bloqueos y camino a producción de un proyecto en Mnemosine" data-i18n-attr="alt:mne.3alt">
+            </div>
+            <div class="ruta-panel" role="tabpanel" id="p-modelo" aria-labelledby="t-modelo">
+              <div><h3 data-i18n="mne.4">Los datos se dibujan</h3><p data-i18n="mne.4d">Revisas en un diagrama qué información guardará tu sistema y cómo se relaciona.</p></div>
+              <img src="/assets/mnemosine-vistas/modelo.webp" width="1070" height="602" loading="lazy" alt="Diagrama de base de datos de un proyecto en Mnemosine" data-i18n-attr="alt:mne.4alt">
+            </div>
+            <div class="ruta-panel" role="tabpanel" id="p-diseno" aria-labelledby="t-diseno">
+              <div><h3 data-i18n="mne.5">Eliges cada pantalla antes de programarla</h3><p data-i18n="mne.5d">Ves varias versiones de cada pantalla en una vista interactiva. Apruebas la que prefieres y dejas tus comentarios.</p></div>
+              <img src="/assets/mnemosine-vistas/diseno.webp" width="1070" height="602" loading="lazy" alt="Tres versiones, A, B y C, de una pantalla de la app Fitness, con la pregunta ¿cuál prefieres? y un espacio para comentar" data-i18n-attr="alt:mne.5alt">
+            </div>
+            <div class="ruta-panel" role="tabpanel" id="p-codigo" aria-labelledby="t-codigo">
+              <div><h3 data-i18n="mne.6">Recién entonces se programa</h3><p data-i18n="mne.6d">Los agentes de IA reciben cada tarea con su contexto, la programan y la entregan con pruebas para que una persona la apruebe.</p></div>
+              <img src="/assets/mnemosine-vistas/codigo.webp" width="560" height="315" loading="lazy" alt="Conexión de un agente de IA con Mnemosine por MCP" data-i18n-attr="alt:mne.6alt">
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="credenciales">
-      <div class="contact-band reveal" id="contacto">
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap skills-layout">
+        <div class="skills-intro">
+          <h2 id="skills-title" data-i18n="ski.title">Skills para que tu agente de IA trabaje con nuestro estándar.</h2>
+          <p class="lead" data-i18n="ski.lead">Una skill es una guía que el agente lee antes de trabajar. Las nuestras le enseñan buenas prácticas, gastan menos tokens y reducen los errores.</p>
+          <p data-i18n="ski.hosts">Funcionan con Claude Code, Codex, Gemini CLI, GitHub Copilot y otros agentes.</p>
+        </div>
+        <!-- Para agregar una skill, copia un <li class="skill"> completo. La lista crece sin tocar el CSS. -->
+        <ul class="skill-list">
+          <li class="skill">
+            <h3><a href="/skill-planner" data-i18n="ski.1">Planificación</a></h3>
+            <p data-i18n="ski.1d">Lleva al agente de la idea a la publicación: requisitos, viabilidad, tareas, seguridad y pruebas.</p>
+            <div class="comando"><code>npx skills add https://ecuapp.net/skill-planner</code><button type="button" data-copy="npx skills add https://ecuapp.net/skill-planner" aria-label="Copiar el comando de la skill de planificación" data-i18n-attr="aria-label:ski.1copy"><svg aria-hidden="true"><use href="#i-copiar"></use></svg></button></div>
+          </li>
+          <li class="skill">
+            <h3><a href="/skill-design" data-i18n="ski.2">Diseño</a></h3>
+            <p data-i18n="ski.2d">Hace que cada pantalla se decida con evidencia de psicología, ventas y mercado, y que se revise antes de darla por buena.</p>
+            <div class="comando"><code>npx skills add https://ecuapp.net/skill-design</code><button type="button" data-copy="npx skills add https://ecuapp.net/skill-design" aria-label="Copiar el comando de la skill de diseño" data-i18n-attr="aria-label:ski.2copy"><svg aria-hidden="true"><use href="#i-copiar"></use></svg></button></div>
+          </li>
+          <li class="skill skill-proxima"><p data-i18n="ski.next">Estamos desarrollando al menos cinco skills más.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="productos" aria-labelledby="estado">
+      <div class="wrap">
+        <div class="productos-head">
+          <h2 id="estado" data-i18n="pro.title">Lo próximo que vas a poder usar.</h2>
+          <p class="lead" data-i18n="pro.lead">Estos productos están en desarrollo y todavía no se venden. Si uno te interesa, escríbenos y te avisamos cuando salga.</p>
+        </div>
+        <div class="proximos">
+          <article class="proximo p-helios">
+            <svg class="arte arte-helios" viewBox="0 0 240 160" aria-hidden="true"><path d="M20 44V20h24M196 20h24v24M220 116v24h-24M44 140H20v-24"/><path d="M48 80s26-38 72-38 72 38 72 38-26 38-72 38-72-38-72-38Z"/><circle cx="120" cy="80" r="26"/><circle class="arte-acento" cx="120" cy="80" r="10"/><path d="M120 54v8M120 98v8M94 80h8M138 80h8M101.600 61.600l5.700 5.700M132.700 92.700l5.700 5.700M101.600 98.400l5.700-5.700M132.700 67.300l5.700-5.700"/><path class="arte-escaner" d="M30 80h180"/></svg>
+            <div>
+              <h3>Helios</h3>
+              <p class="proximo-que" data-i18n="pro.helios">Reconoce personas y objetos en imágenes y video</p>
+              <p data-i18n="pro.heliosD">Validación biométrica y de iris, prueba de vida, búsqueda por persona y conteo de objetos, en video grabado o en tiempo real. También compara un documento de identidad con el rostro de la persona. Es el más avanzado y el próximo en salir.</p>
+              <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Helios." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
+            </div>
+          </article>
+          <article class="proximo p-sonido">
+            <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <h3>Soundtrack</h3>
+            <p class="proximo-que" data-i18n="pro.sonido">Tres productos para trabajar con voz</p>
+            <ul>
+              <li><b>Forcis</b> <span data-i18n="pro.forcis">pasa audios y videos a texto.</span></li>
+              <li><b>Poseido</b> <span data-i18n="pro.poseido">convierte texto en audio.</span></li>
+              <li><b>Loki</b> <span data-i18n="pro.loki">clona una voz, con permiso de su dueño.</span></li>
+            </ul>
+          </article>
+          <article class="proximo p-fitness">
+            <svg class="arte arte-fitness" viewBox="0 0 120 200" aria-hidden="true"><g><ellipse cx="60" cy="14" rx="7" ry="2.500"/><ellipse cx="60" cy="20" rx="10" ry="3"/><ellipse cx="60" cy="26" rx="10" ry="3"/><ellipse cx="60" cy="32" rx="7" ry="2.500"/><ellipse cx="60" cy="40" rx="6" ry="2"/><ellipse cx="60" cy="48" rx="27" ry="5"/><ellipse cx="60" cy="56" rx="30" ry="6"/><ellipse cx="60" cy="64" rx="27" ry="6"/><ellipse cx="60" cy="72" rx="24" ry="5.500"/><ellipse cx="60" cy="80" rx="21" ry="5"/><ellipse class="arte-acento" cx="60" cy="88" rx="19" ry="5"/><ellipse cx="60" cy="96" rx="22" ry="5.500"/><ellipse cx="60" cy="104" rx="25" ry="6"/><ellipse cx="48" cy="114" rx="12" ry="4"/><ellipse cx="72" cy="114" rx="12" ry="4"/><ellipse cx="48" cy="124" rx="11" ry="3.500"/><ellipse cx="72" cy="124" rx="11" ry="3.500"/><ellipse cx="48" cy="134" rx="9" ry="3"/><ellipse cx="72" cy="134" rx="9" ry="3"/><ellipse cx="48" cy="144" rx="7.500" ry="2.500"/><ellipse cx="72" cy="144" rx="7.500" ry="2.500"/><ellipse cx="48" cy="154" rx="8" ry="2.500"/><ellipse cx="72" cy="154" rx="8" ry="2.500"/><ellipse cx="48" cy="164" rx="7" ry="2.500"/><ellipse cx="72" cy="164" rx="7" ry="2.500"/><ellipse cx="48" cy="174" rx="5" ry="2"/><ellipse cx="72" cy="174" rx="5" ry="2"/><ellipse cx="46" cy="184" rx="8" ry="2.500"/><ellipse cx="74" cy="184" rx="8" ry="2.500"/></g></svg>
+            <div>
+              <h3>Fitness <span class="gratis" data-i18n="pro.gratis">Será gratis</span></h3>
+              <p class="proximo-que" data-i18n="pro.fitness">Te muestra cómo podría cambiar tu cuerpo con tu rutina actual</p>
+              <p data-i18n="pro.fitnessD">Crea tu figura en 3D con cuatro fotos y calcula cómo podrías verte con el tiempo. Es una proyección: no es una dieta ni un consejo médico.</p>
+            </div>
+          </article>
+          <article class="proximo p-juego" id="fierro-slug">
+            <div class="juego-fotos">
+              <img src="/assets/fierro-slug/portada.webp" width="920" height="472" loading="lazy" alt="Portada de Fierro Slug: los cuatro héroes sentados frente al mar al atardecer" data-i18n-attr="alt:pro.juegoAlt1">
+              <img src="/assets/fierro-slug/partida.webp" width="1120" height="516" loading="lazy" alt="Una partida de Fierro Slug en un teléfono: un héroe se enfrenta a un enemigo en una calle del centro" data-i18n-attr="alt:pro.juegoAlt2">
+            </div>
+            <div>
+              <h3>Fierro Slug <span class="gratis" data-i18n="pro.gratis">Será gratis</span></h3>
+              <p class="proximo-que" data-i18n="pro.juego">Un juego de acción y supervivencia en Latinoamérica</p>
+              <p data-i18n="pro.juegoD">Eliges a tu héroe y cumples misiones en lugares como Guayaquil y Salinas. Empieza con seis misiones en Ecuador; después llegarán Perú, Colombia y Venezuela.</p>
+              <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Fierro%20Slug." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros" aria-labelledby="nos-title">
+      <div class="wrap nosotros">
+        <div class="nos-intro">
+          <h2 id="nos-title" data-i18n="nos.title">Somos una startup de Ecuador que hace su propio software y el de otras empresas.</h2>
+          <p class="lead" data-i18n="nos.lead">Empezamos en Ecuador y planeamos llegar a Perú, Colombia, Venezuela y más países.</p>
+        </div>
+        <div class="nos-textos">
+          <div>
+            <h3 data-i18n="nos.mision">Nuestra misión</h3>
+            <p data-i18n="nos.misionD">Crear software útil y seguro con inteligencia artificial, que ahorre tiempo a las empresas y se conecte con lo que ya usan.</p>
+          </div>
+          <div>
+            <h3 data-i18n="nos.vision">Nuestra visión</h3>
+            <p data-i18n="nos.visionD">Ser la empresa de tecnología de confianza en Ecuador y la región para trabajar con inteligencia artificial: personas, empresas y agentes en un mismo sistema.</p>
+          </div>
+          <div class="fundador">
+            <h3 data-i18n="nos.fundador">Quién responde por tu proyecto</h3>
+            <p><b>Jhonny Miñan</b>, <span data-i18n="nos.fundadorD">fundador y desarrollador. Es ingeniero de sistemas y máster en Inteligencia Artificial, con más de 8 años desarrollando software.</span></p>
+            <p class="enlaces"><a class="text-link" href="https://jhonnyminian92.github.io/" target="_blank" rel="noopener"><span data-i18n="nos.perfil">Ver su perfil</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a> <a class="text-link" href="https://www.linkedin.com/in/jhonnyminian/" target="_blank" rel="noopener"><span>LinkedIn</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title" data-i18n="faq.title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details name="faq" open><summary><span data-i18n="faq.1">¿Qué hace EcuApp?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.1d">EcuApp desarrolla software con inteligencia artificial y para inteligencia artificial. Vende El Veci, un sistema listo para manejar negocios, y crea software a medida para otras empresas. Es una startup de Ecuador.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.2">¿Qué significa software con IA y software para IA?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.2d">Con IA significa que usamos agentes de inteligencia artificial para planificar, programar y probar el software, y que una persona aprueba cada entrega. Para IA significa que el software queda listo para que otros agentes lo usen, mediante APIs y servidores MCP con permisos definidos.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.3">¿Cuánto cuesta El Veci?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p><span data-i18n="faq.3a">El plan Emprendedor cuesta</span> <span data-precio="EMPRENDEDOR">$23</span> <span data-i18n="faq.3b">al mes, Pro</span> <span data-precio="PRO">$34,50</span> <span data-i18n="faq.3c">y El Vecinazo</span> <span data-precio="VECINAZO">$57,50</span><span data-i18n="faq.3d">, con IVA incluido. Todos tienen 15 días de prueba con el RUC de tu negocio, sin tarjeta de crédito.</span></p></details>
+          <details name="faq"><summary><span data-i18n="faq.4">¿El Veci emite facturas electrónicas del SRI?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.4d">Sí. Mercurio prepara cada comprobante, Tyr lo firma y el SRI lo autoriza. El plan Pro incluye hasta 2.000 comprobantes electrónicos al mes y El Vecinazo no tiene límite. El plan Emprendedor no incluye facturación electrónica.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.5">¿Cuánto cuesta un software a medida?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.5d">Depende de lo que necesites. Nos cuentas tu idea, revisamos el alcance y te enviamos una cotización antes de empezar. La primera conversación no te compromete a nada.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.6">¿Qué es Mnemosine?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.6d">Mnemosine es la tecnología propia de EcuApp: un sistema operativo de memoria para agentes de IA. Guarda la idea, las reglas y las decisiones de cada proyecto, y con ellas planifica, predice, modela y diseña el software antes de que se escriba el código.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.7">¿Qué es un servidor MCP y para qué le sirve a mi empresa?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.7d">MCP (Model Context Protocol) es un estándar para que un agente de IA use un sistema de forma ordenada. Con un servidor MCP, asistentes como Claude pueden consultar tu inventario o crear un pedido en tu sistema, solo con los permisos que tú defines.</p></details>
+          <details name="faq"><summary><span data-i18n="faq.8">¿Cómo contrato a EcuApp?</span><svg aria-hidden="true"><use href="#i-mas"></use></svg></summary><p data-i18n="faq.8d">Para El Veci, crea tu prueba en ecuapp.net/veci con el RUC de tu negocio. Para un software a medida, Mercurio, Tyr, Peitho o Afrodita, escríbenos por WhatsApp al 098 110 0645 o a ecuappmail@gmail.com.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-navy on-navy contacto" id="contacto" aria-labelledby="con-title">
+      <div class="wrap contacto-grid">
         <div>
-          <span class="eyebrow" data-i18n="contact.eyebrow">HABLEMOS DE TU PROYECTO</span>
-          <h2 data-i18n="contact.title">Convirtamos un reto real en una solución útil.</h2>
-          <p data-i18n="contact.text">Cuéntanos qué quieres resolver. Revisaremos el contexto, el producto adecuado y los siguientes pasos posibles.</p>
-          <div class="contact-details">
-            <span><span data-i18n="contact.email">Correo directo</span>: <a href="mailto:ecuappmail@gmail.com">ecuappmail@gmail.com</a></span>
-            <span><span data-i18n="contact.founder">Fundador</span>: <a href="https://jhonnyminian92.github.io/" target="_blank" rel="noopener">Jhonny Miñan ↗</a></span>
-            <span>LinkedIn: <a href="https://www.linkedin.com/in/jhonnyminian/" target="_blank" rel="noopener">/in/jhonnyminian ↗</a></span>
-            <span data-i18n="contact.location">Ecuador · Startup tecnológica</span>
-          </div>
+          <h2 id="con-title" data-i18n="con.title">Cuéntanos qué necesitas.</h2>
+          <p class="lead" data-i18n="con.lead">Te responde una persona de EcuApp y te dice si te conviene un producto listo o uno a tu medida.</p>
+          <ul class="canales">
+            <li><a href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span><b>WhatsApp</b>098 110 0645</span></a></li>
+            <li><a href="tel:+593981100645"><svg aria-hidden="true"><use href="#i-telefono"></use></svg><span><b data-i18n="con.tel">Teléfono</b>098 110 0645</span></a></li>
+            <li><a href="mailto:ecuappmail@gmail.com"><svg aria-hidden="true"><use href="#i-correo"></use></svg><span><b data-i18n="con.mail">Correo</b>ecuappmail@gmail.com</span></a></li>
+            <li><a href="https://t.me/+593981100645" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-telegram"></use></svg><span><b>Telegram</b>098 110 0645</span></a></li>
+          </ul>
+          <ul class="redes" aria-label="Redes sociales de EcuApp" data-i18n-attr="aria-label:redes.label">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+            <li><a href="https://www.instagram.com/ecuapp.ec" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+            <li><a href="https://www.tiktok.com/@ecuappec" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+          </ul>
         </div>
-        <form class="request-form" id="request-form">
-          <h3 data-i18n="form.title">Iniciar una conversación</h3>
-          <div class="form-row">
-            <label><span data-i18n="form.name">Nombre</span><input type="text" name="name" autocomplete="name" required maxlength="100" data-i18n-placeholder="form.namePlaceholder" placeholder="Nombre y apellido"></label>
-            <label><span data-i18n="form.email">Correo corporativo</span><input type="email" name="email" autocomplete="email" required maxlength="160" data-i18n-placeholder="form.emailPlaceholder" placeholder="nombre@empresa.com"></label>
+        <form class="form" id="contact-form">
+          <label for="f-nombre"><span data-i18n="form.nombre">Tu nombre</span><input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="100"></label>
+          <label for="f-interes"><span data-i18n="form.interes">Qué te interesa</span>
+            <select id="f-interes" name="interes" required>
+              <option value="" data-i18n="form.o0" selected>Elige una opción</option>
+              <option value="El Veci" data-i18n="form.o1">El Veci para mi negocio</option>
+              <option value="Software a medida" data-i18n="form.o2">Software a medida</option>
+              <option value="Agentes de IA o MCP" data-i18n="form.o3">Agentes de IA o servidores MCP</option>
+              <option value="API" data-i18n="form.o4">Mercurio, Tyr, Peitho o Afrodita</option>
+              <option value="Producto en desarrollo" data-i18n="form.o5">Un producto en desarrollo</option>
+              <option value="Otra consulta" data-i18n="form.o6">Otra consulta</option>
+            </select>
+          </label>
+          <label for="f-mensaje"><span data-i18n="form.mensaje">Qué quieres resolver</span><textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="1200" aria-describedby="f-nota"></textarea></label>
+          <p class="form-nota" id="f-nota" data-i18n="form.nota">Al enviar se abre tu WhatsApp o tu correo con el mensaje escrito. No incluyas contraseñas ni claves.</p>
+          <div class="form-actions">
+            <button class="button button-solid" type="submit" name="canal" value="whatsapp"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="form.wa">Enviar por WhatsApp</span></button>
+            <button class="button button-line" type="submit" name="canal" value="correo"><svg aria-hidden="true"><use href="#i-correo"></use></svg><span data-i18n="form.correo">Enviar por correo</span></button>
           </div>
-          <div class="form-row">
-            <label><span data-i18n="form.company">Organización</span><input type="text" name="company" autocomplete="organization" maxlength="140" data-i18n-placeholder="form.companyPlaceholder" placeholder="Empresa (opcional)"></label>
-            <label><span data-i18n="form.product">Producto o servicio</span><select name="product" id="request-product" required><option value="General">Consulta general</option><option value="ai-build">Desarrollo con Mnemosine y agentes de IA</option><option value="custom-software">Software a medida</option></select></label>
-          </div>
-          <label><span data-i18n="form.environment">Entorno de interés</span><select name="environment"><option value="Discovery" data-i18n="form.envDiscovery">Exploración / asesoría</option><option value="Sandbox" data-i18n="form.envSandbox">Evaluación / sandbox</option><option value="Implementation" data-i18n="form.envImplementation">Implementación</option><option value="Support" data-i18n="form.envSupport">Soporte / evolución</option></select></label>
-          <label><span data-i18n="form.usecase">Cuéntanos el caso de uso</span><textarea name="usecase" required minlength="15" maxlength="1500" data-i18n-placeholder="form.usecasePlaceholder" placeholder="¿Qué proceso quieres resolver? ¿Qué sistemas participan?"></textarea></label>
-          <label class="consent"><input type="checkbox" name="consent" required><span data-i18n="form.consent">Acepto que EcuApp utilice estos datos para responder a mi solicitud. No incluyas contraseñas, tokens ni claves privadas.</span></label>
-          <button class="button button-primary" type="submit" data-i18n="form.submit">Preparar solicitud ↗</button>
-          <p class="form-note" data-i18n="form.note">Se abrirá tu aplicación de correo con un borrador listo para enviar.</p>
-          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+          <p class="form-estado" id="form-estado" role="status"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-main">
+  <footer class="site-footer on-navy">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="EcuApp, inicio"><img class="brand-mark" src="/assets/ecuapp-logo.png" width="44" height="44" alt="" loading="lazy"><span>EcuApp</span></a>
-        <p data-i18n="footer.tagline">Startup ecuatoriana de software a medida, impulsada por Mnemosine.</p>
-        <p class="footer-founder"><span data-i18n="footer.founder">Fundada y desarrollada por</span> <a href="https://jhonnyminian92.github.io/" target="_blank" rel="noopener">Jhonny Miñan ↗</a></p>
-        <small data-i18n="footer.country">Diseñado y desarrollado en Ecuador.</small>
+        <a class="brand" href="#inicio" aria-label="EcuApp, volver al inicio" data-i18n-attr="aria-label:pie.inicio"><img src="/assets/ecuapp-logo-120.webp" width="40" height="40" alt="" loading="lazy"><span>EcuApp</span></a>
+        <p data-i18n="pie.frase">Software con IA y para IA, hecho en Ecuador.</p>
+        <ul class="redes" aria-label="Redes sociales de EcuApp" data-i18n-attr="aria-label:redes.label">
+        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+        <li><a href="https://www.instagram.com/ecuapp.ec" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+        <li><a href="https://www.tiktok.com/@ecuappec" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"></use></svg></a></li>
+      </ul>
       </div>
-      <div class="footer-col"><strong data-i18n="footer.company">Empresa</strong><a href="#mnemosine">Mnemosine</a><a href="#soluciones" data-i18n="nav.platforms">Servicios</a><a href="#proceso" data-i18n="nav.process">Cómo construimos</a><a href="#nosotros" data-i18n="footer.about">Quiénes somos</a><a href="#casos" data-i18n="nav.cases">Casos</a><a href="#precios" data-i18n="nav.pricing">Precios</a></div>
-      <div class="footer-col" id="footer-products"><strong data-i18n="footer.products">Productos</strong><a href="#ecosistema" data-open-product="mnemosine">Mnemosine</a><a href="#ecosistema" data-open-product="hefesto">Hefesto</a><a class="footer-all" href="#ecosistema" data-i18n="footer.allProducts">Ver todos ↗</a></div>
-      <div class="footer-col"><strong data-i18n="footer.resources">Recursos</strong><a href="#desarrolladores" data-i18n="nav.developers">Desarrolladores</a><a href="#estado" data-i18n="nav.status">Estado</a><a href="#fundador" data-i18n="footer.founderLink">Fundador</a><a href="#contacto" data-i18n="nav.contact">Contacto</a><a href="mailto:ecuappmail@gmail.com">Email ↗</a></div>
+      <nav aria-label="Productos" data-i18n-attr="aria-label:pie.productos">
+        <strong data-i18n="pie.productos">Productos</strong>
+        <a href="/veci/">El Veci</a>
+        <a href="/app-mercurio-ec">Mercurio</a>
+        <a href="/app-tyr-ec">Tyr</a>
+        <a href="/app-peitho-ec">Peitho</a>
+        <a href="/app-afrodita-ec">Afrodita</a>
+      </nav>
+      <nav aria-label="Desarrollo" data-i18n-attr="aria-label:pie.desarrollo">
+        <strong data-i18n="pie.desarrollo">Desarrollo</strong>
+        <a href="#a-medida" data-i18n="nav.medida">Software a medida</a>
+        <a href="#mnemosine">Mnemosine</a>
+        <a href="/skill-planner" data-i18n="pie.skill1">Skill de planificación</a>
+        <a href="/skill-design" data-i18n="pie.skill2">Skill de diseño</a>
+      </nav>
+      <nav aria-label="Empresa" data-i18n-attr="aria-label:pie.empresa">
+        <strong data-i18n="pie.empresa">Empresa</strong>
+        <a href="#nosotros" data-i18n="nav.nosotros">Nosotros</a>
+        <a href="#preguntas" data-i18n="faq.title">Preguntas frecuentes</a>
+        <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+      </nav>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year">2026</span> EcuApp · <span data-i18n="footer.startup">Startup tecnológica ecuatoriana.</span> <span data-i18n="footer.rights">Todos los derechos reservados.</span></span><span>Software · IA · Mnemosine</span></div>
+    <p class="wrap footer-legal">© <span id="year">2027</span> EcuApp. <span data-i18n="pie.derechos">Todos los derechos reservados.</span></p>
   </footer>
 
-  <dialog class="dialog" id="product-dialog" aria-labelledby="product-dialog-title">
-    <button class="icon-button dialog-close" type="button" aria-label="Cerrar" data-i18n-aria="close">×</button>
-    <div class="dialog-inner" id="product-dialog-content"></div>
-  </dialog>
-
-  <dialog class="dialog credentials-dialog" id="credentials-dialog" aria-labelledby="credentials-title">
-    <button class="icon-button credentials-close" type="button" aria-label="Cerrar" data-i18n-aria="close">×</button>
-    <div class="dialog-inner">
-      <span class="eyebrow" data-i18n="credentials.eyebrow">ACCESO CONTROLADO</span>
-      <h2 id="credentials-title" data-i18n="credentials.title">Solicita acceso a un producto EcuApp.</h2>
-      <p data-i18n="credentials.description">La solicitud se revisa según el producto, la organización y el caso de uso. EcuApp confirmará las opciones disponibles. Nunca compartas contraseñas ni tokens por correo.</p>
-      <form class="access-form" id="credentials-form">
-        <label><span data-i18n="credentials.email">Correo corporativo</span><input type="email" name="email" required maxlength="160" autocomplete="email" data-i18n-placeholder="form.emailPlaceholder" placeholder="nombre@empresa.com"></label>
-        <div class="form-row">
-          <label><span data-i18n="credentials.organization">Organización</span><input type="text" name="organization" required maxlength="140" autocomplete="organization" data-i18n-placeholder="form.companyPlaceholder" placeholder="Empresa (opcional)"></label>
-          <label><span data-i18n="credentials.product">Producto</span><select name="product" id="credentials-product" required></select></label>
-        </div>
-        <label><span data-i18n="credentials.role">Perfil de acceso solicitado</span><select name="role" required><option value="Evaluation" data-i18n="credentials.roleEvaluation">Evaluación técnica</option><option value="Developer" data-i18n="credentials.roleDeveloper">Desarrollador / integración</option><option value="Business" data-i18n="credentials.roleBusiness">Usuario empresarial</option><option value="Partner" data-i18n="credentials.rolePartner">Socio / proveedor</option></select></label>
-        <label><span data-i18n="credentials.purpose">Propósito y alcance</span><textarea name="purpose" required minlength="20" maxlength="1200" data-i18n-placeholder="credentials.purposePlaceholder" placeholder="Describe qué necesitas evaluar o integrar. No incluyas secretos."></textarea></label>
-        <label class="access-consent"><input type="checkbox" name="consent" required><span data-i18n="credentials.consent">Autorizo que EcuApp use estos datos para revisar y responder mi solicitud.</span></label>
-        <button class="button button-primary" type="submit" data-i18n="credentials.submit">Preparar solicitud de acceso</button>
-        <p class="access-form-note" data-i18n="credentials.note">Se abrirá un borrador de correo que podrás revisar antes de enviarlo.</p>
-        <p class="access-feedback" id="credentials-feedback" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <button class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba" data-i18n-aria="backTop">↑</button>
+  <div class="barra-compra on-navy" id="barra-compra">
+    <a class="button button-solid" href="/veci/" data-i18n="barra.1">Probar El Veci</a>
+    <a class="button button-line" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>WhatsApp</span></a>
+  </div>
 </body>
 </html>

@@ -1,0 +1,74 @@
+{
+  "decision": "Estructura del sitio de EcuApp: que se entienda qué se vende, cuánto cuesta, quién lo hace y cómo comprarlo",
+  "goal": "conversion",
+  "kpi": "Porcentaje de visitas que tocan una acción de compra (probar El Veci, WhatsApp, correo o teléfono), medido por semana",
+  "attended": true,
+  "surface": "persuade",
+  "support": "widely",
+  "options": [
+    { "id": "sin-cambio", "name": "Dejar las 14 secciones actuales", "no_change": true },
+    {
+      "id": "dos-puertas",
+      "name": "Dos puertas con precio en la primera vista y una página ordenada por lo que se compra",
+      "kpi_effect": "Sube los toques en acciones de compra: cada oferta muestra su precio o su forma de contratar y su botón sin desplazarse, y la página baja de 14 secciones a 8",
+      "layout": "asymmetric two-column hero",
+      "composition": "Titular con la oferta; dos puertas distintas (producto listo con precio, desarrollo a medida con cotización); después El Veci con planes, a medida con Mnemosine, skills, otros productos, nosotros, preguntas y contacto",
+      "style": "Papel marfil, tinta, azul marino y amarillo de la marca; capturas reales; sin antetítulos",
+      "components": ["offer selector", "plan table", "connected system rails", "tabs with real screenshots", "disclosure for questions", "contact form"],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "has", "baseline": "widely"},
+        {"feature": "text-wrap-balance", "baseline": "widely"},
+        {"feature": "color-mix", "baseline": "widely"},
+        {"feature": "scroll-driven-animations", "baseline": "newly", "fallback": "Dentro de @supports: sin soporte, el contenido aparece quieto y visible"}
+      ],
+      "psychology": [
+        {"id": "attention_above_the_fold", "mechanism": "A 360 y 1280 px la primera vista dice qué hace EcuApp y muestra las dos formas de comprar con su botón"},
+        {"id": "signaling_principle", "mechanism": "Cada puerta tiene su color, su captura y una sola acción, así el visitante reconoce cuál es la suya"}
+      ],
+      "sales": [
+        {"id": "price_partitioning", "mechanism": "El precio se muestra con IVA desde la primera vista; nada se suma después"},
+        {"id": "authority_and_trust_signals", "mechanism": "Fundador con nombre, teléfono, correo y estado real de cada producto aparecen donde surge la duda"}
+      ],
+      "reach": 1.0, "impact": 2, "effort": 3,
+      "project_data_supports": true,
+      "truth_and_access": true,
+      "truth_notes": "Precios y prueba de 15 días copiados de https://ecuapp.net/veci/ el 2027-01-01; la facturación electrónica se anuncia en preparación, igual que allí; capturas reales; WCAG 2.2 AA"
+    },
+    {
+      "id": "catalogo",
+      "name": "Buscador de productos como portada",
+      "kpi_effect": "Lleva al visitante que ya sabe qué producto quiere hasta su ficha en un toque",
+      "layout": "filterable catalog",
+      "composition": "Frase corta, filtros por necesidad y todos los productos con estado; servicios y empresa al final",
+      "style": "La misma marca, más densa",
+      "components": ["filter chips", "product list", "product dialog"],
+      "technologies": [{"feature": "grid", "baseline": "widely"}],
+      "psychology": [{"id": "processing_fluency", "mechanism": "Cada producto se describe en una frase simple con el mismo orden de datos"}],
+      "sales": [{"id": "framing_effect", "mechanism": "Cada ficha empieza por el problema real que resuelve"}],
+      "reach": 1.0, "impact": 1, "effort": 3,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Más de la mitad del catálogo no se puede comprar hoy, así que la portada mostraría sobre todo productos en desarrollo"
+    },
+    {
+      "id": "relato",
+      "name": "Relato largo de una idea que se vuelve software, guiado por el desplazamiento",
+      "kpi_effect": "Hace memorable a Mnemosine y eleva las consultas de desarrollo a medida",
+      "layout": "scroll-led story",
+      "composition": "Seis escenas de la idea al código; las ofertas y el contacto después",
+      "style": "Azul marino con capturas grandes de Mnemosine",
+      "components": ["pinned scene", "progress line", "real screenshots"],
+      "technologies": [
+        {"feature": "sticky-positioning", "baseline": "widely"},
+        {"feature": "scroll-driven-animations", "baseline": "newly", "fallback": "Escenas apiladas y quietas"}
+      ],
+      "psychology": [{"id": "first_impression_50ms", "mechanism": "Una sola imagen fuerte de Mnemosine fija la primera impresión"}],
+      "sales": [{"id": "framing_effect", "mechanism": "Presenta el desarrollo a medida como ver el resultado antes de pagar el código"}],
+      "reach": 1.0, "impact": 1, "effort": 5,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Deja los planes de El Veci lejos de la primera vista"
+    }
+  ]
+}

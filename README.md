@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="assets/og-ecuapp.jpg" alt="EcuApp — Software a medida, diseñado antes de escribirse. Impulsado por Mnemosine." width="100%" />
+  <img src="assets/og-ecuapp.jpg" alt="EcuApp: desarrollamos software con IA y para IA" width="100%" />
 </p>
 
 <h1 align="center">EcuApp · Sitio institucional</h1>
 
 <p align="center">
-  Sitio web público de EcuApp, startup ecuatoriana de software a medida impulsada por <strong>Mnemosine</strong>.<br/>
+  Sitio web público de EcuApp, que desarrolla software con IA y para IA.<br/>
   HTML, CSS y JavaScript estáticos, publicados con <strong>GitHub Pages</strong>.
 </p>
 
 <p align="center">
-  <a href="https://ecuapp.github.io/"><img src="https://img.shields.io/badge/Sitio-ecuapp.github.io-001749?style=flat-square&logo=googlechrome&logoColor=white" alt="Sitio" /></a>
+  <a href="https://ecuapp.net/"><img src="https://img.shields.io/badge/Sitio-ecuapp.net-001749?style=flat-square&logo=googlechrome&logoColor=white" alt="Sitio" /></a>
   <a href="https://github.com/EcuApp/ecuapp.github.io/actions/workflows/pages.yml"><img src="https://github.com/EcuApp/ecuapp.github.io/actions/workflows/pages.yml/badge.svg" alt="Deploy EcuApp website" /></a>
   <a href="https://github.com/EcuApp/ecuapp.github.io/actions/workflows/audit-public-site.yml"><img src="https://github.com/EcuApp/ecuapp.github.io/actions/workflows/audit-public-site.yml/badge.svg" alt="Audit live EcuApp website" /></a>
   <img src="https://img.shields.io/badge/Idiomas-ES_·_EN-4D7285?style=flat-square" alt="Idiomas: español e inglés" />
 </p>
 
 <p align="center">
-  <a href="https://ecuapp.github.io/">Sitio</a> ·
+  <a href="https://ecuapp.net/">Sitio</a> ·
   <a href="https://github.com/EcuApp">Organización</a> ·
   <a href="IDENTIDAD_ECUAPP.md">Identidad de marca</a> ·
   <a href="mailto:ecuappmail@gmail.com">ecuappmail@gmail.com</a> ·
@@ -28,77 +28,43 @@
 
 ## Qué comunica el sitio
 
-EcuApp es una **startup tecnológica ecuatoriana** de software a medida. Construye cada proyecto con **Mnemosine**, su plataforma central de ingeniería con agentes de IA, que **analiza, prevé y previsualiza** la base de datos, el backend y el frontend antes del desarrollo. Además del portafolio propio, ofrece software a medida, APIs B2B, MCP e integración con sistemas existentes.
+EcuApp desarrolla software **con IA y para IA**. La página ofrece dos formas de comprar: **El Veci**, con planes y prueba de 15 días, y **software a medida**, con cotización. Después explica Mnemosine, las skills, los próximos productos, la misión, la visión y el contacto.
 
-La plataforma de marca —propósito, voz, mensajes aprobados, paleta y reglas de comunicación— está en [IDENTIDAD_ECUAPP.md](IDENTIDAD_ECUAPP.md).
-
-## Funcionalidad
-
-| Área | Qué incluye |
-|---|---|
-| **Mnemosine** | Capturas reales en pestañas: memoria del proyecto, ruta de trabajo, base de datos, contratos, agentes de IA y camino a producción. |
-| **Portafolio** | 17 productos con filtros, fichas de detalle y versión de cada producto. |
-| **Cómo construimos** | Cinco etapas, con el aporte de Mnemosine en cada una. |
-| **Quiénes somos** | Posicionamiento de startup, cifras del portafolio y tarjeta del fundador. |
-| **Ingeniería** | Stack tecnológico, ejemplos conceptuales de API B2B, MCP e interfaces, y casos de ingeniería. |
-| **Estado** | Tabla de versiones generada desde los mismos datos del catálogo. |
-| **Contacto** | Formulario que prepara un correo; no crea cuentas ni emite credenciales. |
-| **Experiencia** | Diseño adaptable a escritorio, tablet y móvil; tema claro/oscuro; español e inglés; animaciones que respetan `prefers-reduced-motion`. |
+La voz y los mensajes están en [IDENTIDAD_ECUAPP.md](IDENTIDAD_ECUAPP.md). Los colores, la letra y los componentes, en [DESIGN.md](DESIGN.md).
 
 ## Estructura
 
 ```text
-.
-├── index.html
-├── IDENTIDAD_ECUAPP.md          # Plataforma de marca
-├── assets/
-│   ├── ecuapp-logo.png          # Emblema oficial
-│   ├── favicon.svg
-│   ├── og-ecuapp.jpg            # Imagen para compartir en redes (1200×630)
-│   ├── mnemosine/               # Capturas originales de Mnemosine (fuente; la página no las carga)
-│   ├── screens/
-│   │   ├── hefesto-*.webp       # Vistas de Hefesto
-│   │   └── mnemosine-*.webp     # Vistas de Mnemosine (1440×668)
-│   ├── site.css
-│   └── site.js                  # Incluye PRODUCTS, la lista única del portafolio
-├── scripts/
-│   ├── validate-site.mjs        # Validación estática (ids, anclas, traducciones, assets)
-│   ├── test-responsive.mjs      # Pruebas de navegador en 29 anchos de pantalla
-│   └── audit-public-site.mjs    # Auditoría visual del sitio publicado
-├── .github/workflows/
-│   ├── pages.yml                # Valida y publica en GitHub Pages
-│   └── audit-public-site.yml    # Captura y audita el sitio en vivo
-├── robots.txt
-├── sitemap.xml
-└── .nojekyll
+index.html                 Contenido en español, datos estructurados y preguntas
+assets/site.css            Tokens y estilos
+assets/site.js             Textos en inglés e interacciones
+assets/fonts/              Manrope y DM Sans (OFL)
+assets/veci/               Imágenes de El Veci
+assets/mnemosine-vistas/   Recortes de Mnemosine que usa la página
+assets/fierro-slug/        Imágenes del juego
+assets/mnemosine/          Capturas originales; no se publican
+assets/screens/            Capturas de la versión anterior; no se publican
+llms.txt                   Resumen para asistentes de IA
+scripts/public-files.mjs   Lista única de lo que se publica
+scripts/sync-plans.mjs     Copia los precios desde Hefesto
+docs/design/               Decisiones de diseño
 ```
 
 ## Actualizar el portafolio
 
-> [!IMPORTANT]
-> Todos los productos están en el arreglo `PRODUCTS` de [assets/site.js](assets/site.js). El catálogo, el diagrama principal, el menú, el footer, la tabla de estado, los formularios y los contadores se generan desde ahí. Es también la **fuente de verdad** para los perfiles de la organización en GitHub.
-
-**Regla de versión:** un producto usa `stage:'release'` (se muestra como *V1 cerrada*) solo cuando su V1 está cerrada. Todo lo demás usa `stage:'dev'` (*En desarrollo*).
-
-| Campo | Uso |
-|---|---|
-| `slot` | Posición 1–7 en el diagrama principal (`0` lo deja fuera). |
-| `menu` / `footer` | Si aparece en el menú de productos o en el footer. |
-| `code` | Enlace al código fuente, **solo** si el repositorio es público. Agrégalo también a `PUBLIC_SOURCE_LINKS` en `scripts/test-responsive.mjs`. |
-
-Al agregar o quitar productos, o al cambiar una versión:
-
-1. Actualiza `EXPECTED_PRODUCTS`, `EXPECTED_BUSINESS` y `EXPECTED_RELEASED` en `scripts/test-responsive.mjs`.
-2. Actualiza la fecha de revisión (`status.review`, en español e inglés) y `sitemap.xml`.
-3. Replica el cambio en los perfiles de la organización: [`EcuApp/.github`](https://github.com/EcuApp/.github) (público) y [`EcuApp/.github-private`](https://github.com/EcuApp/.github-private) (miembros).
+- **Un texto:** cámbialo en `index.html` y su traducción en `EN`, dentro de `assets/site.js`.
+- **Un precio de El Veci:** no se toca aquí. Se cambia en Hefesto; la página lo lee en cada visita y `scripts/sync-plans.mjs` lo copia al HTML y a `llms.txt` en cada publicación y una vez al día. Si cambia un límite del plan (locales, cajas o comprobantes), la publicación muestra un aviso para corregir el texto. GitHub pausa la tarea diaria si el repositorio pasa 60 días sin actividad.
+- **Una skill:** copia un `<li class="skill">` completo en `#skills`, y agrega su dirección a `sitemap.xml`.
+- **El estado de un producto:** cambia su etiqueta en `#el-veci`, y `llms.txt`.
+- **Un archivo nuevo:** agrégalo a `scripts/public-files.mjs`; lo que no está ahí no se publica.
 
 ## Calidad
 
 | Comprobación | Qué verifica | Cuándo corre |
 |---|---|---|
-| `validate-site.mjs` | ids, anclas, traducciones y recursos estáticos. | Antes de cada publicación. |
-| `test-responsive.mjs` | Maquetación e interacciones en 29 anchos de pantalla, catálogo y tabla de estado. | Antes de cada publicación. |
-| `audit-public-site.mjs` | Capturas, errores de consola, peticiones fallidas y animaciones del sitio publicado en cinco viewports. | Workflow independiente tras cada push. |
+| `validate-site.mjs` | Enlaces, traducciones, precios, preguntas, datos estructurados, sitemap, peso y nombres que no se publican. | Antes de cada publicación. |
+| `test-responsive.mjs` | 17 anchos de pantalla, contraste, inglés, tema, menú, pestañas, formulario, teclado y página sin JavaScript. | Antes de cada publicación. |
+| `audit-public-site.mjs` | Capturas y errores del sitio publicado. | Después de cada push. |
 
 ## Desarrollo local
 
@@ -118,14 +84,25 @@ node scripts/test-responsive.mjs
 
 ## Publicación
 
-El workflow `.github/workflows/pages.yml` valida y publica el contenido estático al hacer push a `main`.
+El workflow `.github/workflows/pages.yml` valida el sitio y publica solo los archivos de `scripts/public-files.mjs` al hacer push a `main`.
+
+`ecuapp.net` es un servidor nginx que muestra esta página. Para que los buscadores los encuentren, debe entregar también `/robots.txt`, `/sitemap.xml` y `/llms.txt` de este sitio.
+
+```nginx
+location ~ ^/(robots\.txt|sitemap\.xml|llms\.txt)$ {
+    proxy_pass https://ecuapp.github.io;
+    proxy_set_header Host ecuapp.github.io;
+    proxy_ssl_server_name on;
+}
+```
 
 En GitHub, configura **Settings → Pages → Build and deployment → Source: GitHub Actions** y revisa **Actions → Deploy EcuApp website** para verificar cada publicación.
 
 ## Criterios de contenido
 
-Las versiones describen el avance de ingeniería de cada producto. No deben interpretarse como disponibilidad comercial, certificación, uptime, SLA o resultados de producción. Solo se enlaza código fuente que ya es público.
+El estado de cada producto debe coincidir con lo que dice su propia página. No se publican métricas, clientes ni certificaciones sin evidencia.
 
 ---
 
-<p align="center"><sub>© EcuApp. Todos los derechos reservados. · Diseñado y desarrollado en Ecuador</sub></p>
+<p align="center"><sub>© EcuApp. Todos los derechos reservados.</sub></p>
+

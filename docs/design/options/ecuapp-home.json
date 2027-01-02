@@ -1,0 +1,161 @@
+{
+  "decision": "Homepage first view: explain EcuApp's offer, path to acquire software and Mnemosine",
+  "goal": "comprehension",
+  "kpi": "Share of first-time viewers who identify the offer, acquisition path and Mnemosine after five seconds",
+  "attended": true,
+  "surface": "persuade",
+  "support": "widely",
+  "store": "no",
+  "options": [
+    {
+      "id": "no-change",
+      "name": "Keep the current centered hero and large network diagram",
+      "no_change": true
+    },
+    {
+      "id": "two-routes",
+      "name": "Two clear ways to work with EcuApp",
+      "no_change": false,
+      "kpi_effect": "Makes the ready-to-use business software and custom AI development paths visible with their next actions in the first view.",
+      "layout": "asymmetric two-column hero",
+      "composition": "Left-aligned proposition and two acquisition routes; real product screenshot on the right; Mnemosine planning path as supporting proof.",
+      "style": "Existing warm paper, dark ink and terracotta palette; restrained yellow action; real product screenshot.",
+      "components": [
+        "offer selector",
+        "El Veci link",
+        "WhatsApp contact link",
+        "real product screenshot",
+        "Mnemosine planning sequence"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "color-mix", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "min-max-clamp", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"},
+        {"feature": "sticky-positioning", "baseline": "widely"},
+        {"feature": "backdrop-filter", "baseline": "newly", "fallback": "The opaque surface and border keep the header readable and usable; blur is decorative."}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "attention_above_the_fold",
+          "mechanism": "The opening names the offer and places both acquisition routes before the visitor needs to scroll."
+        },
+        {
+          "id": "processing_fluency",
+          "mechanism": "Short Spanish copy labels the product, custom service and next action in familiar business language."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "Two true routes frame the decision as ready business software or a custom project, without implying a price or result."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 2,
+      "effort": 2.0,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Uses only owner-provided capabilities and real screenshots; no price, customer count, rating or outcome claim. Keep the headline and actions in the first viewport at 360 and 1280 px."
+    },
+    {
+      "id": "need-first",
+      "name": "Choose by the problem to solve",
+      "no_change": false,
+      "kpi_effect": "Helps a first-time visitor find the relevant route by starting from the business need instead of the technology.",
+      "layout": "question-led route selector",
+      "composition": "A short question leads two equally weighted routes; each route includes a real product or service description; Mnemosine follows as shared backing.",
+      "style": "Existing warm paper and ink; two distinct, quiet panels; product imagery used as evidence.",
+      "components": [
+        "need-based route selector",
+        "El Veci product link",
+        "custom software inquiry link",
+        "Mnemosine explanation"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "color-mix", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "min-max-clamp", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"},
+        {"feature": "sticky-positioning", "baseline": "widely"},
+        {"feature": "backdrop-filter", "baseline": "newly", "fallback": "The opaque surface and border keep the header readable and usable; blur is decorative."}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "attention_above_the_fold",
+          "mechanism": "The question and both choices appear in the first view, with a visible next step on each route."
+        },
+        {
+          "id": "signaling_principle",
+          "mechanism": "One label distinguishes business management from custom development, so each highlighted control signals a different task."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "The two routes explain the genuine difference between using El Veci and commissioning a custom solution."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 2,
+      "effort": 3.0,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "No fabricated buyer data or urgency; the routes use owner-provided products and capabilities; each route must remain keyboard-accessible."
+    },
+    {
+      "id": "product-showroom",
+      "name": "El Veci showroom first",
+      "no_change": false,
+      "kpi_effect": "Makes the ready-to-use product tangible immediately and directs business buyers to the El Veci site.",
+      "layout": "product-led split hero",
+      "composition": "Large real El Veci/Hefesto screenshot dominates the opening; El Veci purchase path is primary, with custom AI development and Mnemosine as secondary context.",
+      "style": "Existing brand palette; real software image at its actual proportions; no synthetic interface or device mockup.",
+      "components": [
+        "real product screenshot",
+        "El Veci product link",
+        "custom development link",
+        "Mnemosine support line"
+      ],
+      "technologies": [
+        {"feature": "grid", "baseline": "widely"},
+        {"feature": "flexbox", "baseline": "widely"},
+        {"feature": "color-mix", "baseline": "widely"},
+        {"feature": "aspect-ratio", "baseline": "widely"},
+        {"feature": "min-max-clamp", "baseline": "widely"},
+        {"feature": "prefers-reduced-motion", "baseline": "widely"},
+        {"feature": "sticky-positioning", "baseline": "widely"},
+        {"feature": "backdrop-filter", "baseline": "newly", "fallback": "The opaque surface and border keep the header readable and usable; blur is decorative."}
+      ],
+      "patterns": [],
+      "psychology": [
+        {
+          "id": "attention_above_the_fold",
+          "mechanism": "The product name and action appear beside its real interface in the first view."
+        },
+        {
+          "id": "visual_complexity_and_prototypicality",
+          "mechanism": "A software interface and a clear product action identify the page as a software offer rather than a technology essay."
+        }
+      ],
+      "sales": [
+        {
+          "id": "framing_effect",
+          "mechanism": "The true El Veci product is presented as the business-software offer; custom development remains a distinct secondary path."
+        }
+      ],
+      "reach": 1.0,
+      "impact": 1,
+      "effort": 2.0,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "The screenshot is a real existing product capture. No prices, fake testimonials, metrics or promises are shown."
+    }
+  ]
+}

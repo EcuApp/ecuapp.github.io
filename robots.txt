@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://ecuapp.github.io/sitemap.xml
+Disallow: /v1/
+Sitemap: https://ecuapp.net/sitemap.xml

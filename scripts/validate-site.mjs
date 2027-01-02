@@ -1,96 +1,84 @@
+/* Comprueba sin navegador que la página, sus datos estructurados y sus archivos dicen lo mismo. */
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { Script } from "node:vm";
-import { resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { Script, runInNewContext } from "node:vm";
+import { PUBLIC_FILES } from "./public-files.mjs";
 
-const root = process.cwd();
-const read = (path) => readFileSync(resolve(root, path), "utf8");
-const requiredFiles = [
-  "index.html",
-  "assets/site.css",
-  "assets/site.js",
-  "assets/favicon.svg",
-  "scripts/test-responsive.mjs",
-  ".nojekyll",
-  "robots.txt",
-  "sitemap.xml"
-];
+const read = path => readFileSync(path, "utf8");
+const expand = path => statSync(path).isDirectory() ? readdirSync(path, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).map(e => `${e.parentPath.replaceAll("\\", "/")}/${e.name}`) : [path];
+const decode = text => text.replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+const all = (text, pattern) => [...text.matchAll(pattern)];
 
-for (const file of requiredFiles) {
-  assert.ok(existsSync(resolve(root, file)), "Missing required file: " + file);
-}
-
-const html = read("index.html");
-const css = read("assets/site.css");
-const js = read("assets/site.js");
-
-// JavaScript must parse before it is shipped to GitHub Pages.
+for (const file of PUBLIC_FILES) assert.ok(existsSync(file), `Falta un archivo público: ${file}`);
+const published = new Set(PUBLIC_FILES.flatMap(expand));
+const html = read("index.html"), css = read("assets/site.css"), js = read("assets/site.js");
+const robots = read("robots.txt"), sitemap = read("sitemap.xml"), llms = read("llms.txt");
 new Script(js, { filename: "assets/site.js" });
 
-// HTML ids must be unique and every local anchor must resolve.
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
-const idSet = new Set(ids);
-const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-assert.deepEqual([...new Set(duplicates)], [], "Duplicate HTML ids found");
-
-const anchors = [...html.matchAll(/\bhref=["']#([^"']+)["']/g)].map((match) => match[1]);
-const brokenAnchors = [...new Set(anchors.filter((id) => !idSet.has(id)))];
-assert.deepEqual(brokenAnchors, [], "Broken in-page anchors found");
-
-// Linked local assets must exist.
-const localSources = [
-  ...[...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.css)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/<link[^>]+href=["']([^"']+\.svg)["']/g)].map((match) => match[1]),
-  // Images, tab screenshots and absolute asset URLs (social image, logo) must exist too.
-  ...[...html.matchAll(/<img[^>]+src=["']([^"']+)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/data-screen=["']([^"']+)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/https:\/\/ecuapp\.github\.io\/(assets\/[^"'\s]+)/g)].map((match) => match[1])
-];
-for (const source of localSources) {
-  if (/^https?:\/\//i.test(source)) continue;
-  const localPath = source.replace(/^\/+/, "");
-  assert.ok(existsSync(resolve(root, localPath)), "Missing linked asset: " + source);
+// Productos internos: no pueden aparecer en ningún archivo de texto del repositorio. Se guardan como hash para no nombrarlos aquí.
+const INTERNAL = new Set(["77f1d1c04d32a84a569b4aed05ef453ec4f464fcac98de97bb2f5033df2c4a04", "6f76bc3af2b410561c9536f78414210e4263c100b84db5fe3cdcbc7babe05679", "b55da833de7bf61afc99d260fc99529294ca23abd474be6d512be4f22e3a952f"]);
+const textFiles = ["README.md", "DESIGN.md", "IDENTIDAD_ECUAPP.md", ...["docs", "scripts", ".github"].filter(existsSync).flatMap(expand), ...published].filter(f => /\.(html|css|js|mjs|md|txt|xml|json|yml|svg)$/.test(f));
+for (const file of textFiles) {
+  for (const word of new Set(read(file).toLowerCase().match(/\p{L}+/gu) ?? [])) {
+    assert.ok(!INTERNAL.has(createHash("sha256").update(word).digest("hex")), `${file} nombra un producto interno`);
+  }
 }
 
-// Every translated HTML label needs a key in the JS dictionaries.
-const translatedKeys = [
-  ...[...html.matchAll(/data-i18n=["']([^"']+)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/data-i18n-placeholder=["']([^"']+)["']/g)].map((match) => match[1]),
-  ...[...html.matchAll(/data-i18n-aria=["']([^"']+)["']/g)].map((match) => match[1])
-];
-const jsDictionaryKeys = new Set([...js.matchAll(/'([^']+)'\s*:/g)].map((match) => match[1]));
-const missingTranslations = [...new Set(translatedKeys.filter((key) => !jsDictionaryKeys.has(key)))];
-assert.deepEqual(missingTranslations, [], "Missing translation keys");
+// Estructura y anclas
+const ids = all(html, /\sid="([^"]+)"/g).map(m => m[1]);
+assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], "Hay ids repetidos");
+for (const [, id] of all(html, /(?:href|aria-controls|aria-labelledby|aria-describedby|for)="#?([a-z][\w-]*)"/g)) assert.ok(ids.includes(id), `No existe el ancla o id: ${id}`);
+assert.equal(all(html, /<h1[\s>]/g).length, 1, "Debe haber un solo h1");
+for (const id of ["el-veci", "precios", "a-medida", "mnemosine", "skills", "productos", "nosotros", "preguntas", "contacto"]) assert.ok(ids.includes(id), `Falta la sección ${id}`);
+for (const [image] of all(html, /<img[^>]*>/g)) assert.ok(/\salt="/.test(image) && /\swidth="/.test(image) && /\sheight="/.test(image), `Imagen sin alt o sin medidas: ${image}`);
+for (const [link] of all(html, /<a[^>]*target="_blank"[^>]*>/g)) assert.match(link, /rel="noopener"/, `Enlace externo sin noopener: ${link}`);
 
-// Guard against the selector mistake that previously interrupted app initialization.
-assert.doesNotMatch(js, /^\s*\$\('[^']+'\)\.forEach/m, "querySelector() cannot be used with forEach()");
-assert.match(js, /\$\$\('\.mega-menu a'\)\.forEach/, "Mega-menu links should be queried as a collection");
-assert.match(js, /setupCredentialRequests\(\)/, "Credential request flow was not initialized");
-assert.doesNotMatch(html, /search-dialog|search-open|global-search/, "The nonessential modal search must not ship in the primary navigation");
-assert.doesNotMatch(js, /function setupSearch\(\)|SEARCH_PAGES/, "The removed modal search must not leave dead behavior behind");
-assert.match(js, /data-credential-product/, "Credential requests must start from a product context");
-assert.match(js, /function setupServiceRequests\(\)/, "Service inquiry links must select their service in the contact form");
-assert.match(js, /function setupInterfaceStory\(\)/, "The Hefesto interface selector was not initialized");
-assert.match(js, /function setupScrollEffects\(\)/, "Scroll effects initializer missing");
-assert.match(js, /const elements = \$\$\('\.reveal:not\(\[data-reveal-ready\]\)'\)/, "Reveal observer must collect every reveal target");
-assert.doesNotMatch(js, /const elements = \$\('\.reveal:not/, "Reveal observer must not use single-element querySelector");
-assert.match(css, /\.reveal\[data-reveal-ready=/, "Reveal animation must use progressive enhancement without hiding uninitialized content");
+// Cada archivo que usa la página existe y se publica
+const used = [...all(html, /(?:src|href)="\/(assets\/[^"#?]+)"/g), ...all(html, /https:\/\/ecuapp\.net\/(assets\/[^"]+)"/g), ...all(css, /url\("\/(assets\/[^"]+)"\)/g)].map(m => m[1]);
+for (const file of used) assert.ok(published.has(file), `La página usa un archivo que no se publica: ${file}`);
+for (const file of published) if (file.startsWith("assets/") && !/LICENSE/.test(file) && !["assets/site.css", "assets/site.js"].includes(file)) assert.ok(used.includes(file), `Se publica un archivo que nadie usa: ${file}`);
+for (const [, name] of all(html, /<use href="#([^"]+)"/g)) assert.ok(ids.includes(name), `No existe el icono ${name}`);
+for (const [, name] of all(css, /var\((--[\w-]+)/g)) assert.ok(new RegExp(`${name}\\s*:`).test(css + html + js) || js.includes(`'${name}'`), `Variable CSS sin definir: ${name}`);
 
-// Responsive and accessibility guardrails.
-assert.match(css, /#network-nodes\s*\{[^}]*display:\s*grid/s, "Responsive product diagram grid missing");
-assert.match(css, /@media\s*\(max-width:\s*420px\)/, "Small-phone breakpoint missing");
-assert.match(css, /@media\s*\(max-width:\s*350px\)/, "Narrow-phone breakpoint missing");
-assert.match(css, /prefers-reduced-motion/, "Reduced-motion support missing");
-assert.match(css, /@keyframes\s+dash-flow/, "Network animation missing");
-assert.doesNotMatch(css, /@import\s+url\s*\(/, "Blocking external CSS import should not be used");
+// Traducción: cada clave tiene su texto en inglés y no sobra ninguna
+const EN = runInNewContext(`(${js.match(/const EN = (\{[\s\S]*?\n {2}\});/)[1]})`);
+const keys = new Set(["meta.title", ...all(html, /data-i18n="([^"]+)"/g).map(m => m[1]), ...all(html, /data-i18n-attr="([^"]+)"/g).flatMap(m => m[1].split(";").map(pair => pair.split(":")[1]))]);
+assert.deepEqual([...keys].filter(key => !EN[key]), [], "Faltan textos en inglés");
+assert.deepEqual(Object.keys(EN).filter(key => !keys.has(key)), [], "Sobran textos en inglés");
 
-// Keep the static payload within a predictable range.
-for (const file of ["index.html", "assets/site.css", "assets/site.js"]) {
-  const bytes = statSync(resolve(root, file)).size;
-  assert.ok(bytes < 180_000, file + " is unexpectedly large: " + bytes + " bytes");
+// Datos estructurados iguales a lo que se ve
+const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])["@graph"];
+const node = type => graph.find(item => item["@type"] === type);
+const visible = all(html, /<details[^>]*><summary><span[^>]*>([^<]+)<\/span>[\s\S]*?<p[^>]*>([\s\S]*?)<\/p><\/details>/g).map(m => [decode(m[1]), decode(m[2].replace(/<[^>]+>/g, ""))]);
+assert.deepEqual(node("FAQPage").mainEntity.map(q => [q.name, q.acceptedAnswer.text]), visible, "Las preguntas visibles y las de FAQPage no son iguales");
+const shown = all(html, /class="plan-price"><strong[^>]*>\$([\d,]+)</g).map(m => Number(m[1].replace(",", ".")));
+assert.deepEqual(node("SoftwareApplication").offers.map(o => Number(o.price)), shown, "Los precios visibles y los de los datos estructurados no son iguales");
+for (const price of shown) assert.ok(llms.includes(`$${price.toFixed(2)}`), `llms.txt no tiene el precio ${price}`);
+assert.match(html, /door-price"><strong><span[^>]*>Desde<\/span> <span data-precio="EMPRENDEDOR">/, "La primera vista no muestra el precio más bajo");
+for (const [, code, price] of all(html, /data-precio="(\w+)">\$([\d,]+)/g)) assert.equal(price, html.match(new RegExp(`<strong data-precio="${code}">\\$([\\d,]+)`))[1], `El precio de ${code} no es igual en toda la página`);
+for (const ids of [graph.map(item => item["@id"])]) assert.equal(new Set(ids).size, ids.length, "Hay @id repetidos en los datos estructurados");
+
+// Contacto: un solo correo y un solo teléfono en todas partes
+for (const [file, text] of [["index.html", html], ["assets/site.js", js], ["llms.txt", llms]]) {
+  assert.deepEqual([...new Set(text.match(/[\w.]+@[\w-]+\.[\w.]*\w/g))], ["ecuappmail@gmail.com"], `${file}: correo distinto`);
 }
+assert.deepEqual([...new Set(all(html, /(?:wa\.me\/|tel:\+|t\.me\/\+)(\d+)/g).map(m => m[1]))], ["593981100645"], "Hay un teléfono distinto");
 
-console.log("EcuApp website validation passed.");
-console.log("HTML ids:", ids.length, "| translated labels:", new Set(translatedKeys).size);
-console.log("Responsive breakpoints, reduced-motion support and JavaScript syntax: OK.");
+// Buscadores
+const title = html.match(/<title>([^<]+)</)[1], description = html.match(/name="description" content="([^"]+)"/)[1];
+assert.ok(title.length <= 65 && /con IA y para IA/.test(title), "El título debe decir qué hace EcuApp y caber en los resultados");
+assert.ok(description.length >= 110 && description.length <= 165, `La descripción mide ${description.length} caracteres`);
+assert.match(html, /<link rel="canonical" href="https:\/\/ecuapp\.net\/">/);
+assert.match(robots, /^Sitemap: https:\/\/ecuapp\.net\/sitemap\.xml$/m);
+const urls = all(sitemap, /<loc>([^<]+)<\/loc>/g).map(m => m[1]);
+assert.ok(urls.includes("https://ecuapp.net/") && urls.every(url => url.startsWith("https://ecuapp.net/")), "El sitemap tiene una dirección ajena");
+assert.equal(new Set(urls).size, urls.length, "El sitemap repite direcciones");
+for (const [, path] of all(html, /href="(\/(?:veci|app-|skill-)[^"#]*)"/g)) assert.ok(urls.includes(`https://ecuapp.net${path}`), `Falta ${path} en el sitemap`);
+
+// Peso de lo que se carga
+const kb = file => statSync(file).size / 1024;
+assert.ok(kb("index.html") < 70 && kb("assets/site.css") < 45 && kb("assets/site.js") < 30, "HTML, CSS o JS pasan su presupuesto");
+for (const file of published) if (/\.(webp|woff2)$/.test(file)) assert.ok(kb(file) < 120, `${file} pesa más de 120 KB`);
+
+console.log(`Sitio válido: ${published.size} archivos públicos, ${keys.size} textos traducidos, ${visible.length} preguntas, ${shown.length} planes.`);
