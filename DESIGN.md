@@ -39,7 +39,7 @@ Marca: marfil `#f7f4ea`, tinta `#142033`, azul marino `#07172e`, petróleo `#3f6
 
 ## Tipografía <!-- typography -->
 
-Manrope para títulos y precios, DM Sans para texto. Las dos se sirven desde `assets/fonts/` con licencia OFL; no se pide ninguna fuente a terceros. Los comandos usan la letra monoespaciada del sistema. El texto de lectura mide 16 px o más y las notas 15 px o más.
+Manrope para títulos y precios, DM Sans para texto. Las dos se sirven desde `assets/fonts/` con licencia OFL; no se pide ninguna fuente a terceros. Los comandos usan la letra monoespaciada del sistema. El texto de lectura mide 16 px, el secundario 15 px y las notas 14 px. El título principal llega a 44 px y los de sección a 32 px: son los tamaños que pidió el propietario.
 
 ## Maquetación y densidad <!-- layout and density -->
 
@@ -87,7 +87,7 @@ Objetivo WCAG 2.2 AA. Usar HTML semántico, etiquetas visibles, teclado, foco vi
 
 ## Imágenes e iconografía <!-- imagery and iconography -->
 
-`assets/fierro-slug/` tiene el arte y una partida real del juego. `assets/mnemosine-vistas/diseno.webp` es la revisión de variantes de Fitness. El resto de `assets/mnemosine-vistas/` tiene recortes legibles de capturas reales de Mnemosine, sin datos de cuentas ni direcciones de repositorios. `assets/veci/` viene de la página pública de El Veci; su panel muestra datos de ejemplo y así se dice. Helios, Soundtrack y Fitness usan dibujos en SVG, no capturas, porque todavía no se pueden usar. Iconos de línea propios, de 24 px.
+`assets/proximos/` tiene pantallas reales de Helios y Fitness, sin rostros, correos ni identificadores. `assets/fierro-slug/` tiene el arte y una partida real del juego. `assets/mnemosine-vistas/diseno.webp` es la revisión de variantes de Fitness. El resto de `assets/mnemosine-vistas/` tiene recortes legibles de capturas reales de Mnemosine, sin datos de cuentas ni direcciones de repositorios. `assets/veci/` viene de la página pública de El Veci; su panel muestra datos de ejemplo y así se dice. Helios, Soundtrack y Fitness usan dibujos en SVG, no capturas, porque todavía no se pueden usar. Iconos de línea propios, de 24 px.
 
 ## Registro de aprobación <!-- approval record -->
 
