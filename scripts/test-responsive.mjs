@@ -30,6 +30,7 @@ const browser = await chromium.launch(launch);
 async function open(options, run) {
   const context = await browser.newContext({ reducedMotion: "reduce", ...options });
   const page = await context.newPage();
+  page.setDefaultTimeout(10000);
   const problems = [];
   page.on("pageerror", error => problems.push(error.message));
   page.on("console", message => message.type() === "error" && problems.push(message.text()));
@@ -57,6 +58,9 @@ const contrastFailures = () => {
   }
   return failures;
 };
+
+/* Verdadero cuando el lienzo tiene algo dibujado. */
+const dibujado = selector => { const c = document.querySelector(selector); return c.width > 0 && c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 0); };
 
 const tests = {};
 // Cada grupo carga la página una vez y recorre sus anchos.
@@ -104,7 +108,7 @@ tests["inglés"] = () => open({ viewport: { width: 1280, height: 720 } }, async 
   assert.equal(mixed, null, `Queda español en la versión inglesa: ${mixed}`);
   for (const width of [320, 360, 768, 1141, 1280]) {
     await page.setViewportSize({ width, height: 720 });
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `El inglés se desborda a ${width}`);
+    await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth, null, { timeout: 1500 }).catch(() => assert.fail(`El inglés se desborda a ${width}`));
   }
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.reload();
@@ -174,12 +178,66 @@ tests["pestañas de Mnemosine"] = () => open({ viewport: { width: 1280, height: 
     const panel = page.locator(`#${await tabs.nth(i).getAttribute("aria-controls")}`);
     await panel.waitFor({ state: "visible" });
     assert.equal(await page.locator(".ruta-panel.is-active").count(), 1);
-    await page.waitForFunction(id => document.querySelector(`#${id} img`).naturalWidth > 0, await panel.getAttribute("id"));
+    // El primer paso es el lienzo de la memoria; los demás muestran sus datos.
+    if (i) await panel.locator(".vista, .variantes").waitFor({ state: "visible" });
+    else await page.waitForFunction(dibujado, "#lienzo-memoria");
   }
   await page.keyboard.press("ArrowRight");
   assert.equal(await tabs.first().getAttribute("aria-selected"), "true");
   await page.keyboard.press("End");
   assert.equal(await tabs.last().getAttribute("aria-selected"), "true");
+});
+
+for (const reducedMotion of ["reduce", "no-preference"]) tests[`venta de prueba, ${reducedMotion}`] = () => open({ viewport: { width: 360, height: 640 }, reducedMotion }, async page => {
+  const text = id => page.locator(`#${id}`).innerText();
+  assert.equal(await text("ticket-total"), "$6,25");
+  await page.click("[data-producto=detergente]");
+  assert.equal(await text("ticket-total"), "$8,50");
+  await page.click("#cobrar");
+  await page.waitForFunction(() => { const top = document.querySelector(".site-header").getBoundingClientRect().bottom; return ["#cobrar", "#dia-vendido", "#tramite"].every(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.top >= top && r.bottom <= innerHeight; }) && !document.querySelector("#barra-compra").classList.contains("is-visible"); }, null, { timeout: 3000 }).catch(() => assert.fail("En el teléfono no se ve el resultado de cobrar"));
+  await page.getByText("Toca un producto para empezar.").waitFor();
+  assert.deepEqual([await text("dia-vendido"), await text("dia-ganancia"), await text("ticket-total")], ["$257,00", "$76,73", "$0,00"]);
+  assert.equal(await page.locator("#tramite").getAttribute("class"), "tramite paso-1 paso-2 paso-3 paso-4");
+  // Con 3 unidades y 1 vendida quedan 2: la tercera pulsación no puede vender de más.
+  for (let i = 0; i < 3; i++) await page.locator("[data-producto=aceite]").click({ force: true });
+  assert.equal(await text("ticket-total"), "$7,00", "Vende más de lo que hay");
+  await page.selectOption("#language-select", "en", { force: true });
+  assert.deepEqual([await text("ticket-total"), await text("dia-vendido")], ["$7.00", "$257.00"]);
+});
+
+for (const reducedMotion of ["reduce", "no-preference"]) tests[`escenas de productos, ${reducedMotion}`] = () => open({ viewport: { width: 1280, height: 800 }, reducedMotion }, async page => {
+  const copy = selector => page.evaluate(s => document.querySelector(s).toDataURL(), selector);
+  await page.locator("#lienzo-helios").scrollIntoViewIfNeeded();
+  await page.waitForFunction(dibujado, "#lienzo-helios");
+  await page.locator("#lienzo-fitness").scrollIntoViewIfNeeded();
+  await page.waitForFunction(dibujado, "#lienzo-fitness");
+  await page.waitForTimeout(reducedMotion === "reduce" ? 200 : 2500);
+  const today = await copy("#lienzo-fitness");
+  assert.equal(await copy("#lienzo-fitness"), today, "La figura sigue dibujando cuando ya está quieta");
+  await page.locator("#fit-tiempo").focus();
+  await page.keyboard.press("End");
+  await page.waitForTimeout(1300);
+  const later = await copy("#lienzo-fitness");
+  assert.notEqual(later, today, "El tiempo no cambia la figura");
+  assert.equal(await page.locator("#fit-tiempo").getAttribute("aria-valuetext"), "Con tu rutina");
+  await page.click("#fit-girar");
+  await page.waitForTimeout(1300);
+  assert.notEqual(await copy("#lienzo-fitness"), later, "El botón no gira la figura");
+  await page.click("[data-voz=poseido]");
+  assert.equal(await page.locator(".voz").getAttribute("data-voz"), "poseido");
+  for (const [hero, place] of [["valeria", "salinas"], ["lucho", "centro"], ["bryan", "rio"], ["meche", "malecon"]]) {
+    await page.click(`[data-heroe=${hero}]`);
+    await page.waitForFunction(([h, p]) => document.querySelector("#heroe").src.endsWith(`fierro-${h}.webp`) && document.querySelector("#lugar").src.endsWith(`fierro-${p}.webp`), [hero, place]);
+    assert.equal(await page.locator("[data-heroe][aria-pressed=true]").count(), 1);
+  }
+});
+
+tests["elegir una versión"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
+  await page.getByRole("tab", { name: "Diseño" }).click();
+  await page.locator(".variantes label").nth(1).click();
+  await page.getByText("Elegiste la versión B.").waitFor();
+  await page.keyboard.press("ArrowRight");
+  await page.getByText("Elegiste la versión C.").waitFor();
 });
 
 tests["copiar comando"] = () => open({ viewport: { width: 1280, height: 720 }, permissions: ["clipboard-read", "clipboard-write"] }, async page => {
@@ -200,6 +258,7 @@ tests["formulario"] = () => open({ viewport: { width: 360, height: 640 } }, asyn
   assert.deepEqual(await page.evaluate(() => window.opened), [], "Envía un interés que la persona no eligió");
   await page.getByLabel("Qué te interesa").selectOption("El Veci");
   await page.getByLabel("Qué quieres resolver").fill("Necesito controlar 2 locales.");
+  assert.match(await page.locator(".vista-mensaje").innerText(), /Ana & Luis[\s\S]*El Veci[\s\S]*2 locales/, "La vista previa no muestra el mensaje");
   await send.click();
   const [address] = await page.evaluate(() => window.opened);
   assert.ok(address.startsWith("https://wa.me/593981100645?text="));
@@ -214,8 +273,7 @@ tests["imágenes"] = () => open({ viewport: { width: 1280, height: 720 } }, asyn
 
 tests["teclado"] = () => open({ viewport: { width: 1280, height: 720 } }, async page => {
   await page.keyboard.press("Tab");
-  const skip = page.locator(".skip-link");
-  assert.ok(await skip.evaluate(e => e === document.activeElement && e.getBoundingClientRect().top >= 0), "El primer Tab no muestra «Saltar al contenido»");
+  await page.waitForFunction(() => { const e = document.querySelector(".skip-link"); return e === document.activeElement && e.getBoundingClientRect().top >= 0; }, null, { timeout: 2000 }).catch(() => assert.fail("El primer Tab no muestra «Saltar al contenido»"));
   const hidden = [];
   for (let i = 0; i < 70; i++) {
     await page.keyboard.press("Tab");
@@ -239,7 +297,7 @@ tests["con movimiento"] = () => open({ viewport: { width: 1280, height: 720 }, r
 });
 
 // Un grupo de páginas a la vez: rápido sin cargar la computadora.
-const queue = Object.entries(tests), failed = [];
+const queue = Object.entries(tests).filter(([name]) => name.includes(process.env.ONLY ?? "")), total = queue.length, failed = [];
 await Promise.all(Array.from({ length: 6 }, async () => {
   for (let next; (next = queue.shift());) {
     const start = Date.now();
@@ -249,5 +307,5 @@ await Promise.all(Array.from({ length: 6 }, async () => {
 }));
 await browser.close();
 server.close();
-console.log(`${Object.keys(tests).length - failed.length} de ${Object.keys(tests).length} pruebas pasan`);
+console.log(`${total - failed.length} de ${total} pruebas pasan`);
 process.exitCode = failed.length ? 1 : 0;

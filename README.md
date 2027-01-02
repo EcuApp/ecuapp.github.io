@@ -39,14 +39,17 @@ index.html                 Contenido en español, datos estructurados y pregunta
 assets/site.css            Tokens y estilos
 assets/site.js             Textos en inglés e interacciones
 assets/fonts/              Manrope y DM Sans (OFL)
-assets/veci/               Imágenes de El Veci
 assets/mnemosine-vistas/   Recortes de Mnemosine que usa la página
-assets/fierro-slug/        Imágenes del juego
+assets/vivo.js             Demostraciones: venta de prueba, versiones, voz y héroes
+assets/figuras.js          Figuras de puntos en Canvas 2D; se cargan al acercarse
+assets/figuras.bin         Puntos del rostro y del cuerpo
+assets/productos/          Arte de Fierro Slug
 assets/mnemosine/          Capturas originales; no se publican
 assets/screens/            Capturas de la versión anterior; no se publican
 llms.txt                   Resumen para asistentes de IA
 scripts/public-files.mjs   Lista única de lo que se publica
 scripts/sync-plans.mjs     Copia los precios desde Hefesto
+scripts/build-figuras.mjs  Crea assets/figuras.bin; solo se usa si cambian las figuras
 docs/design/               Decisiones de diseño
 ```
 
@@ -63,7 +66,7 @@ docs/design/               Decisiones de diseño
 | Comprobación | Qué verifica | Cuándo corre |
 |---|---|---|
 | `validate-site.mjs` | Enlaces, traducciones, precios, preguntas, datos estructurados, sitemap, peso y nombres que no se publican. | Antes de cada publicación. |
-| `test-responsive.mjs` | 17 anchos de pantalla, contraste, inglés, tema, menú, pestañas, formulario, teclado y página sin JavaScript. | Antes de cada publicación. |
+| `test-responsive.mjs` | 17 anchos de pantalla, contraste, inglés, tema, menú, pestañas, venta de prueba, escenas de productos, formulario, teclado y página sin JavaScript. | Antes de cada publicación. |
 | `audit-public-site.mjs` | Capturas y errores del sitio publicado. | Después de cada push. |
 
 ## Desarrollo local

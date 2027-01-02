@@ -29,6 +29,7 @@
   </script>
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
+  <script type="module" src="/assets/vivo.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -115,7 +116,7 @@
         "@id": "https://ecuapp.net/veci/#software",
         "name": "El Veci",
         "url": "https://ecuapp.net/veci/",
-        "image": "https://ecuapp.net/assets/veci/panel.webp",
+        "image": "https://ecuapp.net/assets/og-ecuapp.jpg",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "description": "Sistema de ventas, inventario, caja y tienda en línea para negocios de Ecuador, con 15 días de prueba.",
@@ -148,7 +149,7 @@
         "@id": "https://ecuapp.net/#fierro-slug",
         "name": "Fierro Slug",
         "description": "Juego de acción y supervivencia ambientado en Latinoamérica, en desarrollo por EcuApp. Empieza con seis misiones en Ecuador.",
-        "image": "https://ecuapp.net/assets/fierro-slug/portada.webp",
+        "image": "https://ecuapp.net/assets/productos/fierro-salinas.webp",
         "author": {"@id": "https://ecuapp.net/#organization"},
         "inLanguage": "es-EC"
       },
@@ -231,7 +232,22 @@
             <p class="door-price"><strong><span data-i18n="door1.price">Desde</span> <span data-precio="EMPRENDEDOR">$23</span> <span data-i18n="plan.mes">al mes</span></strong> <span data-i18n="door1.note">con IVA. 15 días de prueba, sin tarjeta.</span></p>
             <a class="button button-solid" href="/veci/"><span data-i18n="door1.cta">Probar El Veci gratis</span><svg aria-hidden="true"><use href="#i-flecha"></use></svg></a>
           </div>
-          <div class="door-media"><img src="/assets/veci/tienda.webp" width="1068" height="570" alt="Ilustración de la tienda de El Veci: un negocio de barrio que atiende a su cliente" data-i18n-attr="alt:door1.alt" fetchpriority="high"></div>
+          <div class="door-media" data-i18n-attr="aria-label:door1.alt" role="img" aria-label="Ilustración de la tienda de El Veci: un negocio de barrio que atiende a su cliente">
+            <svg class="tienda" viewBox="0 0 400 380" aria-hidden="true">
+              <path class="t-fondo" d="M-70 350V190l70-52 70 52v160zM300 350V206l62-46 62 46v144z"/>
+              <circle class="t-sol" cx="340" cy="62" r="34"/>
+              <path class="t-pared t-linea" d="M50 150h256v200H50z"/>
+              <path class="t-crema t-linea" d="M66 92h224l28 56H38z"/>
+              <text class="t-letrero" x="178" y="130" text-anchor="middle">EL VECI</text>
+              <rect class="t-vidrio t-linea" x="70" y="208" width="116" height="84" rx="6"/>
+              <g class="t-veci"><path class="t-verde" d="M98 292c0-26 14-36 30-36s30 10 30 36z"/><circle class="t-piel" cx="128" cy="240" r="16"/><path class="t-pelo" d="M112 238a16 16 0 0 1 32 0c-6-7-24-8-32 0z"/><path class="t-rasgo" d="M122 241v2M134 241v2M123 248q5 4 10 0"/></g>
+              <rect class="t-crema t-linea" x="62" y="288" width="132" height="12" rx="3"/>
+              <rect class="t-estante t-linea" x="204" y="204" width="100" height="146" rx="6"/><rect class="t-terra" x="212" y="214" width="18" height="26" rx="3"/><rect class="t-mostaza" x="234" y="220" width="16" height="20" rx="3"/><rect class="t-verde" x="254" y="210" width="16" height="30" rx="3"/><rect class="t-petroleo" x="276" y="222" width="20" height="18" rx="3"/><rect class="t-mostaza" x="214" y="262" width="20" height="22" rx="3"/><rect class="t-petroleo" x="238" y="256" width="14" height="28" rx="3"/><rect class="t-terra" x="256" y="264" width="22" height="20" rx="3"/><rect class="t-verde" x="282" y="258" width="14" height="26" rx="3"/><path class="t-tabla" d="M208 241h92M208 285h92"/>
+              <g class="t-toldo"><path class="t-verde" d="M38 148h40v28a20 20 0 0 1-40 0z"/><path class="t-crema" d="M78 148h40v28a20 20 0 0 1-40 0z"/><path class="t-verde" d="M118 148h40v28a20 20 0 0 1-40 0z"/><path class="t-crema" d="M158 148h40v28a20 20 0 0 1-40 0z"/><path class="t-verde" d="M198 148h40v28a20 20 0 0 1-40 0z"/><path class="t-crema" d="M238 148h40v28a20 20 0 0 1-40 0z"/><path class="t-verde" d="M278 148h40v28a20 20 0 0 1-40 0z"/></g><path class="t-linea t-sinfondo" d="M38 148h280"/>
+              <g class="t-cliente"><path class="t-petroleo t-linea" d="M300 350v-52c0-18 10-28 25-28s25 10 25 28v52z"/><circle class="t-piel t-linea" cx="325" cy="250" r="18"/><path class="t-pelo" d="M307 248a18 18 0 0 1 36 0c-7-8-27-9-36 0z"/><path class="t-rasgo" d="M318 252v2M330 252v2M318 259q6 5 12 0"/><path class="t-mostaza t-linea" d="M282 306h34v26h-34z"/><path class="t-linea t-sinfondo" d="M290 306c0-12 18-12 18 0"/></g>
+              <g class="t-vendido"><rect class="t-tinta" x="92" y="176" width="72" height="28" rx="14"/><path class="t-check" d="m106 190 5 5 9-10"/><text class="t-vendido-texto" x="128" y="196">+1</text></g>
+            </svg>
+          </div>
         </article>
         <article class="door door-medida on-navy">
           <div class="door-copy">
@@ -240,7 +256,20 @@
             <p class="door-price"><strong data-i18n="door2.price">Cotización por proyecto</strong> <span data-i18n="door2.note">Lo diseñamos en Mnemosine, nuestra tecnología, antes de escribir el código.</span></p>
             <a class="button button-solid" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20cotizar%20un%20software%20a%20medida." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="door2.cta">Cotizar por WhatsApp</span></a>
           </div>
-          <div class="door-media"><img src="/assets/mnemosine-vistas/modelo.webp" width="1070" height="602" alt="Vista real de Mnemosine: el modelo de datos de un sistema, dibujado antes de programarlo" data-i18n-attr="alt:door2.alt" fetchpriority="low"></div>
+          <div class="door-media" role="img" aria-label="Un plano dibujado con líneas se convierte en un sistema con panel, gráfico y agente de IA" data-i18n-attr="aria-label:door2.alt">
+            <svg class="plano" viewBox="0 0 400 380" aria-hidden="true">
+              <g class="pl-lleno">
+                <rect class="pl-panel" x="40" y="60" width="330" height="250" rx="14"/><rect class="pl-lado" x="40" y="96" width="66" height="214"/><path class="pl-cabeza" d="M40 74a14 14 0 0 1 14-14h302a14 14 0 0 1 14 14v22H40z"/>
+                <rect class="pl-amarillo" x="54" y="112" width="38" height="8" rx="4"/><path class="pl-tenue" d="M54 134h34M54 152h38M54 170h28"/>
+                <rect class="pl-ficha" x="122" y="112" width="72" height="46" rx="8"/><rect class="pl-ficha" x="204" y="112" width="72" height="46" rx="8"/><rect class="pl-ficha" x="286" y="112" width="68" height="46" rx="8"/>
+                <path class="pl-claro" d="M132 138h40M214 138h30M296 138h44"/>
+                <g class="pl-barras"><rect x="134" y="246" width="18" height="44" rx="3"/><rect x="160" y="226" width="18" height="64" rx="3"/><rect x="186" y="236" width="18" height="54" rx="3"/><rect x="212" y="206" width="18" height="84" rx="3"/><rect class="pl-amarillo" x="238" y="186" width="18" height="104" rx="3"/></g>
+                <g class="pl-agente"><path d="M282 196h104a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-82l-18 16v-16a12 12 0 0 1-12-12v-40a12 12 0 0 1 8-12z"/><path class="pl-tinta" d="M292 216h84M292 232h56"/></g>
+              </g>
+              <g class="pl-trazo"><rect pathLength="1" x="40" y="60" width="330" height="250" rx="14"/><path pathLength="1" d="M40 96h330"/><path pathLength="1" d="M106 96v214"/><rect pathLength="1" x="122" y="112" width="72" height="46" rx="8"/><rect pathLength="1" x="204" y="112" width="72" height="46" rx="8"/><rect pathLength="1" x="286" y="112" width="68" height="46" rx="8"/><path pathLength="1" d="M122 290h142M143 290v-44M169 290v-64M195 290v-54M221 290v-84M247 290V186"/><path pathLength="1" d="M282 196h104a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12h-82l-18 16v-16a12 12 0 0 1-12-12v-40a12 12 0 0 1 8-12z"/></g>
+              <g class="pl-cota"><path d="M40 40h330M40 34v12M370 34v12M18 60v250M12 60h12M12 310h12"/></g>
+            </svg>
+          </div>
         </article>
       </div>
     </section>
@@ -251,16 +280,41 @@
           <div class="veci-intro">
             <h2 id="veci-title" data-i18n="veci.title">El Veci maneja tu negocio antes, durante y después de cada venta.</h2>
             <p class="lead" data-i18n="veci.lead">Sirve para negocios pequeños, medianos y grandes. Lo abres desde el celular, la tablet o la computadora, y cada venta actualiza tu inventario y tu caja.</p>
+          </div>
+          <div>
             <dl class="momentos">
               <div><dt data-i18n="veci.m1">Antes de vender</dt><dd data-i18n="veci.m1d">Productos, precios, compras y proveedores. Te avisa lo que se acaba en cada local y bodega.</dd></div>
               <div><dt data-i18n="veci.m2">Cuando vendes</dt><dd data-i18n="veci.m2d">Punto de venta y caja que siguen funcionando sin internet. Tu tienda en línea recibe pedidos y no paga comisión por venta.</dd></div>
               <div><dt data-i18n="veci.m3">Después de vender</dt><dd data-i18n="veci.m3d">Devoluciones, créditos y abonos. Reportes que te dicen cuánto vendiste y cuánto ganaste.</dd></div>
             </dl>
           </div>
-          <figure class="veci-panel reveal">
-            <img src="/assets/veci/panel.webp" width="998" height="830" loading="lazy" alt="Resumen diario de El Veci: ventas de hoy, ganancia estimada, ventas de la semana y productos por pedir" data-i18n-attr="alt:veci.panelAlt">
-            <figcaption data-i18n="veci.caption">Así se ve el resumen del día, con datos de ejemplo.</figcaption>
-          </figure>
+        </div>
+
+        <div class="venta reveal" id="venta" role="group" aria-labelledby="venta-title">
+          <div class="venta-caja">
+            <h3 id="venta-title" data-i18n="ven.title">Haz una venta de prueba</h3>
+            <p data-i18n="ven.lead">Toca los productos y cobra. Verás cómo cambian tu inventario y tu día.</p>
+            <ul class="venta-productos">
+              <li><button type="button" data-producto="aceite" data-valor="3.5" data-quedan="3"><svg class="prod" viewBox="0 0 48 48" aria-hidden="true"><path class="prod-a" d="M20 5h8v7l5 6v21a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V18l5-6z"/><path class="prod-b" d="M15 23h18v12H15z"/></svg><b data-i18n="ven.p1">Aceite Girasol 1L</b><span class="venta-valor">$3,50</span><span class="venta-quedan"><span data-i18n="ven.quedan">Quedan</span> <i>3</i></span></button></li>
+              <li><button type="button" data-producto="arroz" data-valor="2.75" data-quedan="4"><svg class="prod" viewBox="0 0 48 48" aria-hidden="true"><path class="prod-a" d="M11 9c4 3 22 3 26 0 1 4-1 6-1 8l3 22c0 3-3 4-5 4H14c-2 0-5-1-5-4l3-22c0-2-2-4-1-8z"/><path class="prod-b" d="M17 24h14v11H17z"/></svg><b data-i18n="ven.p2">Arroz Blanco 2kg</b><span class="venta-valor">$2,75</span><span class="venta-quedan"><span data-i18n="ven.quedan">Quedan</span> <i>4</i></span></button></li>
+              <li><button type="button" data-producto="detergente" data-valor="2.25" data-quedan="12"><svg class="prod" viewBox="0 0 48 48" aria-hidden="true"><path class="prod-a" d="M12 13h17l7 8v18a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z"/><path class="prod-b" d="M17 5h10v8H17zM17 26h14v9H17z"/></svg><b data-i18n="ven.p3">Detergente 1kg</b><span class="venta-valor">$2,25</span><span class="venta-quedan"><span data-i18n="ven.quedan">Quedan</span> <i>12</i></span></button></li>
+            </ul>
+          </div>
+          <div class="venta-ticket">
+            <ul class="ticket" id="ticket" aria-label="Productos de la venta" data-i18n-attr="aria-label:ven.ticket"></ul>
+            <p class="ticket-total"><span>Total</span><strong id="ticket-total">$6,25</strong></p>
+            <button class="button button-solid" type="button" id="cobrar" data-i18n="ven.cobrar">Cobrar</button>
+            <ol class="tramite" id="tramite">
+              <li data-i18n="ven.t1">Venta registrada · Hefesto</li><li data-i18n="ven.t2">Factura preparada · Mercurio</li><li data-i18n="ven.t3">Factura firmada · Tyr</li><li data-i18n="ven.t4">Factura autorizada · SRI</li>
+            </ol>
+          </div>
+          <div class="venta-dia">
+            <dl><div><dt data-i18n="ven.hoy">Vendido hoy</dt><dd id="dia-vendido">$248,50</dd></div><div><dt data-i18n="ven.gana">Ganancia estimada</dt><dd id="dia-ganancia">$74,20</dd></div></dl>
+            <ul class="semana" aria-label="Ventas de la semana" data-i18n-attr="aria-label:ven.semana">
+              <li style="--v:95"><i></i><span data-i18n="ven.lun">Lun</span></li><li style="--v:142"><i></i><span data-i18n="ven.mar">Mar</span></li><li style="--v:120"><i></i><span data-i18n="ven.mie">Mié</span></li><li style="--v:185"><i></i><span data-i18n="ven.jue">Jue</span></li><li class="es-hoy" id="dia-barra" style="--v:248.5"><i></i><span data-i18n="ven.hoyc">Hoy</span></li>
+            </ul>
+          </div>
+          <p class="nota" data-i18n="ven.nota">Demostración con datos de ejemplo. No se emite ninguna factura. La facturación electrónica viene en los planes Pro y El Vecinazo.</p>
         </div>
 
         <div class="planes" id="precios">
@@ -370,7 +424,7 @@
             <p data-i18n="mne.dentro">Por dentro combina embeddings, un orquestador de agentes, clasificación y predicción. Además analiza el software de forma constante para mejorarlo.</p>
           </div>
         </div>
-        <div class="ruta" id="ruta">
+        <div class="ruta" id="ruta" data-paso="0">
           <div class="ruta-tabs" role="tablist" aria-label="De la idea al código" data-i18n-attr="aria-label:mne.tabs">
             <button type="button" role="tab" id="t-idea" aria-controls="p-idea" aria-selected="true"><i>1</i><span data-i18n="mne.t1">Idea</span></button>
             <button type="button" role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1"><i>2</i><span data-i18n="mne.t2">Plan</span></button>
@@ -380,29 +434,34 @@
             <button type="button" role="tab" id="t-codigo" aria-controls="p-codigo" aria-selected="false" tabindex="-1"><i>6</i><span data-i18n="mne.t6">Código</span></button>
           </div>
           <div class="ruta-paneles">
+            <div class="ruta-fondo" aria-hidden="true"><canvas id="lienzo-memoria" aria-hidden="true"></canvas></div>
             <div class="ruta-panel is-active" role="tabpanel" id="p-idea" aria-labelledby="t-idea">
               <div><h3 data-i18n="mne.1">Tu idea entra a una memoria compartida</h3><p data-i18n="mne.1d">Lo que nos cuentas se convierte en requisitos, reglas y decisiones conectadas entre sí. Todos los agentes trabajan con esa misma memoria.</p></div>
-              <img src="/assets/mnemosine-vistas/idea.webp" width="1070" height="602" loading="lazy" alt="Grafo de Mnemosine que conecta las ideas, reglas y tareas de un proyecto" data-i18n-attr="alt:mne.1alt">
+              <noscript><img src="/assets/mnemosine-vistas/idea.webp" width="1070" height="602" loading="lazy" alt="Grafo de Mnemosine que conecta las ideas, reglas y tareas de un proyecto"></noscript><p class="sr-only" data-i18n="mne.1alt">Grafo de Mnemosine que conecta las ideas, reglas y tareas de un proyecto</p>
             </div>
             <div class="ruta-panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan">
               <div><h3 data-i18n="mne.2">El trabajo se ordena solo</h3><p data-i18n="mne.2d">Mnemosine divide el proyecto en tareas y pone primero las que destraban a las demás.</p></div>
-              <img src="/assets/mnemosine-vistas/plan.webp" width="1070" height="602" loading="lazy" alt="Lista de tareas de Mnemosine ordenada por dependencias" data-i18n-attr="alt:mne.2alt">
+              <figure class="vista"><p class="vista-cabeza" aria-hidden="true"><span data-i18n="mne.orden">Orden de trabajo</span><span data-i18n="mne.dest">Tareas que destraba</span></p><ol class="v-plan"><li style="--v:38"><code>T11</code><b data-i18n="mne.p1">Salud del sistema y entornos</b><span>38</span></li><li style="--v:36"><code>T13</code><b data-i18n="mne.p2">Base de datos y datos de prueba</b><span>36</span></li><li style="--v:35"><code>T14</code><b data-i18n="mne.p3">Información separada por empresa</b><span>35</span></li><li style="--v:34"><code>T15</code><b data-i18n="mne.p4">Roles y contraseñas protegidas</b><span>34</span></li><li style="--v:33"><code>T16</code><b data-i18n="mne.p5">Perfiles y usuarios</b><span>33</span></li></ol><figcaption data-i18n="mne.cadena">Tareas de la cadena más larga de un proyecto real.</figcaption></figure>
             </div>
             <div class="ruta-panel" role="tabpanel" id="p-prediccion" aria-labelledby="t-prediccion">
               <div><h3 data-i18n="mne.3">Los problemas se ven antes de que ocurran</h3><p data-i18n="mne.3d">Calcula el avance, los bloqueos y lo que falta para publicar. Así se corrige en el plan y no en producción.</p></div>
-              <img src="/assets/mnemosine-vistas/prediccion.webp" width="988" height="556" loading="lazy" alt="Avance, bloqueos y camino a producción de un proyecto en Mnemosine" data-i18n-attr="alt:mne.3alt">
+              <figure class="vista"><dl class="v-datos"><div><dt data-i18n="mne.ent">Tareas entregadas</dt><dd>4 / 44</dd></div><div><dt data-i18n="mne.blo">Bloqueadas</dt><dd class="es-alerta">1</dd></div><div><dt data-i18n="mne.sal">Salud del proyecto</dt><dd>87</dd></div></dl><div class="v-tareas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><ol class="v-etapas"><li data-i18n="mne.e1">Preparación</li><li data-i18n="mne.e2">Plan</li><li data-i18n="mne.e3">Desarrollo</li><li data-i18n="mne.e4">Verificación</li><li data-i18n="mne.e5">Ambientes</li><li data-i18n="mne.e6">Publicación</li></ol><figcaption data-i18n="mne.real">Datos de un proyecto real en Mnemosine.</figcaption></figure>
             </div>
             <div class="ruta-panel" role="tabpanel" id="p-modelo" aria-labelledby="t-modelo">
               <div><h3 data-i18n="mne.4">Los datos se dibujan</h3><p data-i18n="mne.4d">Revisas en un diagrama qué información guardará tu sistema y cómo se relaciona.</p></div>
-              <img src="/assets/mnemosine-vistas/modelo.webp" width="1070" height="602" loading="lazy" alt="Diagrama de base de datos de un proyecto en Mnemosine" data-i18n-attr="alt:mne.4alt">
+              <figure class="vista"><div class="v-modelo"><div class="v-tabla es-madre"><p><b data-i18n="mne.b1">Empresas</b> <code>companies</code></p><ul><li><code>id</code><small>PK</small></li></ul></div><div class="v-hijas"><div class="v-tabla"><p><b data-i18n="mne.b2">Canales</b> <code>channels</code></p><ul><li><code>company_id</code><small>FK</small></li><li><code>provider</code><small>string</small></li></ul></div><div class="v-tabla"><p><b data-i18n="mne.b3">Clientes</b> <code>customers</code></p><ul><li><code>company_id</code><small>FK</small></li><li><code>name</code><small>string</small></li></ul></div><div class="v-tabla"><p><b data-i18n="mne.b4">Conversaciones</b> <code>conversations</code></p><ul><li><code>company_id</code><small>FK</small></li><li><code>status</code><small>string</small></li></ul></div></div></div><figcaption data-i18n="mne.real">Datos de un proyecto real en Mnemosine.</figcaption></figure>
             </div>
             <div class="ruta-panel" role="tabpanel" id="p-diseno" aria-labelledby="t-diseno">
               <div><h3 data-i18n="mne.5">Eliges cada pantalla antes de programarla</h3><p data-i18n="mne.5d">Ves varias versiones de cada pantalla en una vista interactiva. Apruebas la que prefieres y dejas tus comentarios.</p></div>
-              <img src="/assets/mnemosine-vistas/diseno.webp" width="1070" height="602" loading="lazy" alt="Tres versiones, A, B y C, de una pantalla de la app Fitness, con la pregunta ¿cuál prefieres? y un espacio para comentar" data-i18n-attr="alt:mne.5alt">
+              <fieldset class="variantes"><legend data-i18n="mne.5q">¿Cuál prefieres?</legend>
+                <label><input type="radio" name="variante" value="A"><img src="/assets/mnemosine-vistas/variante-a.webp" width="420" height="863" loading="lazy" alt=""><span><b>A</b> <span data-i18n="mne.va">El plan, con tu figura al lado</span></span></label>
+                <label><input type="radio" name="variante" value="B"><img src="/assets/mnemosine-vistas/variante-b.webp" width="420" height="863" loading="lazy" alt=""><span><b>B</b> <span data-i18n="mne.vb">Tu figura primero</span></span></label>
+                <label><input type="radio" name="variante" value="C"><img src="/assets/mnemosine-vistas/variante-c.webp" width="420" height="863" loading="lazy" alt=""><span><b>C</b> <span data-i18n="mne.vc">La semana primero</span></span></label>
+                <p class="variantes-estado" role="status"></p></fieldset>
             </div>
             <div class="ruta-panel" role="tabpanel" id="p-codigo" aria-labelledby="t-codigo">
               <div><h3 data-i18n="mne.6">Recién entonces se programa</h3><p data-i18n="mne.6d">Los agentes de IA reciben cada tarea con su contexto, la programan y la entregan con pruebas para que una persona la apruebe.</p></div>
-              <img src="/assets/mnemosine-vistas/codigo.webp" width="560" height="315" loading="lazy" alt="Conexión de un agente de IA con Mnemosine por MCP" data-i18n-attr="alt:mne.6alt">
+              <figure class="vista"><ol class="v-entrega"><li data-i18n="mne.c1">Lee la tarea, su contexto y el repositorio</li><li data-i18n="mne.c2">Escribe el código en una rama aparte</li><li data-i18n="mne.c3">Abre un pull request</li><li data-i18n="mne.c4">Espera las pruebas y corrige los fallos</li><li data-i18n="mne.c5">Una persona revisa y aprueba</li></ol><figcaption data-i18n="mne.creg">Sin pruebas ejecutadas, Mnemosine no da ninguna tarea por terminada.</figcaption></figure>
             </div>
           </div>
         </div>
@@ -440,46 +499,59 @@
           <p class="lead" data-i18n="pro.lead">Estos productos están en desarrollo y todavía no se venden. Si uno te interesa, escríbenos y te avisamos cuando salga.</p>
         </div>
         <div class="proximos">
-          <article class="proximo p-helios">
-            <figure>
-              <img src="/assets/proximos/helios-resultado.webp" width="900" height="448" loading="lazy" alt="Resultado de Helios: edad aparente de 30 a 39 años y emoción dominante neutral, marcadas como estimadas" data-i18n-attr="alt:pro.heliosAlt1">
-              <img src="/assets/proximos/helios-expresion.webp" width="900" height="232" loading="lazy" alt="Barras de expresión en Helios: neutral 68, enojo 32, tristeza 19 y miedo 19" data-i18n-attr="alt:pro.heliosAlt2">
-              <figcaption data-i18n="pro.heliosPie">Prueba real de Helios con una cámara.</figcaption>
-            </figure>
-            <div>
+          <article class="proximo p-helios on-navy" data-escena>
+            <div class="p-texto">
               <h3>Helios</h3>
               <p class="proximo-que" data-i18n="pro.helios">Reconoce personas y objetos en imágenes y video</p>
               <p data-i18n="pro.heliosD">Validación biométrica y de iris, prueba de vida, búsqueda por persona y conteo de objetos, en video grabado o en tiempo real. También compara un documento de identidad con el rostro de la persona. Es el más avanzado y el próximo en salir.</p>
               <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Helios." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
             </div>
+            <div class="helios-rostro"><canvas id="lienzo-helios" role="img" aria-label="Rostro en 3D hecho de puntos, que mira hacia el cursor mientras una línea lo recorre" data-i18n-attr="aria-label:pro.heliosAlt"></canvas></div>
+            <div class="lectura">
+              <dl><div><dt data-i18n="hel.edad">Edad aparente</dt><dd data-i18n="hel.edadV">30 a 39 años</dd></div><div><dt data-i18n="hel.emocion">Emoción dominante</dt><dd data-i18n="hel.neutral">Neutral</dd></div></dl>
+              <ul aria-label="Expresión, de 0 a 100" data-i18n-attr="aria-label:hel.barras"><li style="--v:68"><span data-i18n="hel.neutral">Neutral</span><i></i><b>68</b></li><li style="--v:32"><span data-i18n="hel.enojo">Enojo</span><i></i><b>32</b></li><li style="--v:19"><span data-i18n="hel.tristeza">Tristeza</span><i></i><b>19</b></li><li style="--v:19"><span data-i18n="hel.miedo">Miedo</span><i></i><b>19</b></li></ul>
+              <p class="nota" data-i18n="pro.heliosPie">Valores que Helios estimó en una prueba real con cámara. El rostro es un modelo 3D.</p>
+            </div>
           </article>
-          <article class="proximo p-sonido">
-            <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <h3>Soundtrack</h3>
-            <p class="proximo-que" data-i18n="pro.sonido">Tres productos para trabajar con voz</p>
-            <ul>
-              <li><b>Forcis</b> <span data-i18n="pro.forcis">pasa audios y videos a texto.</span></li>
-              <li><b>Poseido</b> <span data-i18n="pro.poseido">convierte texto en audio.</span></li>
-              <li><b>Loki</b> <span data-i18n="pro.loki">clona una voz, con permiso de su dueño.</span></li>
-            </ul>
-          </article>
-          <article class="proximo p-fitness">
-            <figure><img src="/assets/proximos/fitness-login.webp" width="1040" height="585" loading="lazy" alt="Pantalla de entrada de Fitness, con dos atletas dibujados en luz rosa y azul" data-i18n-attr="alt:pro.fitnessAlt"></figure>
-            <div>
+          <article class="proximo p-fitness on-navy" data-escena>
+            <div class="p-texto">
               <h3>Fitness <span class="gratis" data-i18n="pro.gratis">Será gratis</span></h3>
               <p class="proximo-que" data-i18n="pro.fitness">Te muestra cómo podría cambiar tu cuerpo con tu rutina actual</p>
               <p data-i18n="pro.fitnessD">Crea tu figura en 3D con cuatro fotos y calcula cómo podrías verte con el tiempo. Es una proyección: no es una dieta ni un consejo médico.</p>
+              <div class="fitness-control">
+                <label for="fit-tiempo" data-i18n="fit.mueve">Mueve el tiempo</label>
+                <input id="fit-tiempo" type="range" min="0" max="100" value="0" aria-valuetext="Hoy">
+                <p aria-hidden="true"><span data-i18n="ven.hoyc">Hoy</span><span data-i18n="fit.meta">Con tu rutina</span></p>
+                <button class="button button-line" type="button" id="fit-girar" data-i18n="fit.girar">Girar la figura</button>
+              </div>
+              <p class="nota" data-i18n="fit.nota">Figura de muestra. La tuya se crea con tus fotos.</p>
+              <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Fitness." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
             </div>
+            <div class="fitness-figura"><canvas id="lienzo-fitness" role="img" aria-label="Figura humana en 3D hecha de puntos, que cambia al mover el tiempo" data-i18n-attr="aria-label:pro.fitnessAlt"></canvas></div>
           </article>
-          <article class="proximo p-juego" id="fierro-slug">
-            <div class="juego-fotos">
-              <img src="/assets/fierro-slug/portada.webp" width="920" height="472" loading="lazy" alt="Portada de Fierro Slug: los cuatro héroes sentados frente al mar al atardecer" data-i18n-attr="alt:pro.juegoAlt1">
-              <img src="/assets/fierro-slug/partida.webp" width="1120" height="516" loading="lazy" alt="Una partida de Fierro Slug en un teléfono: un héroe se enfrenta a un enemigo en una calle del centro" data-i18n-attr="alt:pro.juegoAlt2">
+          <article class="proximo p-sonido">
+            <h3>Soundtrack</h3>
+            <p class="proximo-que" data-i18n="pro.sonido">Tres productos para trabajar con voz</p>
+            <div class="voz" data-voz="forcis" aria-hidden="true"><div class="onda"></div><div class="onda onda-copia"></div><p class="voz-texto" data-i18n="voz.frase">Buenas tardes, ¿en qué le ayudo?</p></div>
+            <div class="voz-botones">
+              <button type="button" data-voz="forcis" aria-pressed="true"><b>Forcis</b> <span data-i18n="pro.forcis">pasa audios y videos a texto.</span></button>
+              <button type="button" data-voz="poseido" aria-pressed="false"><b>Poseido</b> <span data-i18n="pro.poseido">convierte texto en audio.</span></button>
+              <button type="button" data-voz="loki" aria-pressed="false"><b>Loki</b> <span data-i18n="pro.loki">clona una voz, con permiso de su dueño.</span></button>
             </div>
-            <div>
+            <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Soundtrack." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
+          </article>
+          <article class="proximo p-juego on-navy" id="fierro-slug" data-escena>
+            <div class="juego-escena">
+              <img class="juego-fondo" id="lugar" src="/assets/productos/fierro-malecon.webp" width="1240" height="698" loading="lazy" alt="Escenarios de Fierro Slug en Guayaquil y Salinas" data-i18n-attr="alt:pro.juegoAlt1">
+              <canvas class="juego-pixeles" id="pixeles" aria-hidden="true"></canvas>
+              <img class="juego-dron" src="/assets/productos/fierro-dron.webp" width="420" height="224" loading="lazy" alt="">
+              <img class="juego-heroe" id="heroe" src="/assets/productos/fierro-meche.webp" width="391" height="620" loading="lazy" alt="">
+            </div>
+            <div class="p-texto">
               <h3>Fierro Slug <span class="gratis" data-i18n="pro.gratis">Será gratis</span></h3>
               <p class="proximo-que" data-i18n="pro.juego">Un juego de acción y supervivencia en Latinoamérica</p>
               <p data-i18n="pro.juegoD">Eliges a tu héroe y cumples misiones en lugares como Guayaquil y Salinas. Empieza con seis misiones en Ecuador; después llegarán Perú, Colombia y Venezuela.</p>
+              <div class="heroes" role="group" aria-label="Elige a tu héroe" data-i18n-attr="aria-label:pro.heroes"><button type="button" data-heroe="meche" data-lugar="malecon" aria-pressed="true">Meche</button><button type="button" data-heroe="valeria" data-lugar="salinas" aria-pressed="false">Valeria</button><button type="button" data-heroe="lucho" data-lugar="centro" aria-pressed="false">Lucho</button><button type="button" data-heroe="bryan" data-lugar="rio" aria-pressed="false">Bryan</button></div>
               <a class="text-link" href="https://wa.me/593981100645?text=Hola%20EcuApp%2C%20quiero%20que%20me%20avisen%20cuando%20salga%20Fierro%20Slug." target="_blank" rel="noopener"><span data-i18n="pro.avisar">Avísenme cuando salga</span><svg aria-hidden="true"><use href="#i-externo"></use></svg></a>
             </div>
           </article>
@@ -559,6 +631,7 @@
           </label>
           <label for="f-mensaje"><span data-i18n="form.mensaje">Qué quieres resolver</span><textarea id="f-mensaje" name="mensaje" rows="4" required maxlength="1200" aria-describedby="f-nota"></textarea></label>
           <p class="form-nota" id="f-nota" data-i18n="form.nota">Al enviar se abre tu WhatsApp o tu correo con el mensaje escrito. No incluyas contraseñas ni claves.</p>
+          <div class="vista-mensaje" aria-hidden="true"><span data-i18n="form.vista">Así llegará tu mensaje</span><p id="vista-mensaje"></p></div>
           <div class="form-actions">
             <button class="button button-solid" type="submit" name="canal" value="whatsapp"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg><span data-i18n="form.wa">Enviar por WhatsApp</span></button>
             <button class="button button-line" type="submit" name="canal" value="correo"><svg aria-hidden="true"><use href="#i-correo"></use></svg><span data-i18n="form.correo">Enviar por correo</span></button>

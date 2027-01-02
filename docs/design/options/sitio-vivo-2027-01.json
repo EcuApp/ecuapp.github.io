@@ -1,0 +1,73 @@
+{
+  "decision": "Cómo muestra el sitio los productos de EcuApp: que las imágenes sean parte del diseño y no recuadros pegados",
+  "goal": "trust",
+  "kpi": "Porcentaje de visitas que interactúan con una demostración y después tocan una acción de compra o de contacto, por semana",
+  "attended": true,
+  "surface": "persuade",
+  "support": "widely",
+  "options": [
+    { "id": "sin-cambio", "name": "Dejar las capturas en sus marcos", "no_change": true },
+    {
+      "id": "productos-vivos",
+      "name": "Cada producto se dibuja y funciona dentro de la página",
+      "kpi_effect": "El visitante prueba una venta, elige una pantalla o mueve una figura antes de escribir: llega al contacto habiendo usado el trabajo de EcuApp",
+      "layout": "asymmetric two-column sections with full-bleed product scenes",
+      "composition": "La tienda vive sobre el amarillo de su puerta; una venta de prueba sustituye la captura del panel; la memoria de Mnemosine ocupa el fondo azul sin marco; Helios, Fitness y Fierro Slug tienen cada uno su propio ambiente",
+      "style": "La marca aprobada; una sola técnica de puntos para la memoria, el rostro y la figura",
+      "components": ["interactive sale demo", "point figure on canvas", "variant chooser", "range slider", "pixel transition", "message preview"],
+      "technologies": [
+        {"feature": "canvas-2d", "baseline": "widely"},
+        {"feature": "masks", "baseline": "widely"},
+        {"feature": "mix-blend-mode", "baseline": "widely"},
+        {"feature": "view-transitions", "baseline": "newly", "fallback": "El tema cambia al instante"},
+        {"feature": "scroll-driven-animations", "baseline": "newly", "fallback": "El contenido aparece quieto y visible"}
+      ],
+      "psychology": [
+        {"id": "classical_and_expressive_aesthetics", "mechanism": "La base ordenada no cambia; lo expresivo queda dentro de cada demostración, donde explica qué hace el producto"},
+        {"id": "aesthetic_usability_effect", "mechanism": "El cuidado del sitio es la primera prueba del cuidado con que se hará el software del cliente"}
+      ],
+      "sales": [
+        {"id": "web_credibility_design_look", "mechanism": "Quien evalúa a un desarrollador de software juzga su capacidad por su propio sitio"},
+        {"id": "product_visualization_3d_ar", "mechanism": "La figura y el rostro en 3D se giran y se ajustan: se entiende el producto antes de que salga"}
+      ],
+      "reach": 1.0, "impact": 2, "effort": 4,
+      "engine": {"kind": "canvas-2d", "fallback": "Imagen fija de cada figura sin JavaScript", "reduced_motion": "La misma figura quieta; el deslizador y la elección siguen funcionando", "budget": "Menos de 45 KB comprimidos en total, cargados al acercarse; sin bibliotecas"},
+      "project_data_supports": true,
+      "truth_and_access": true,
+      "truth_notes": "La venta se rotula como demostración con datos de ejemplo; los valores de Helios son de una prueba real y el rostro se declara modelo 3D; la figura de Fitness se declara de muestra; WCAG 2.2 AA"
+    },
+    {
+      "id": "marcos-mejores",
+      "name": "Las mismas capturas dentro de marcos de teléfono y computadora",
+      "kpi_effect": "Da contexto de uso a cada captura y mejora la confianza sin cambiar la página",
+      "layout": "device mockups",
+      "composition": "Cada captura entra en un dispositivo dibujado, con sombra y una leve inclinación",
+      "style": "La misma marca, con dispositivos",
+      "components": ["device frame", "screenshot"],
+      "technologies": [{"feature": "grid", "baseline": "widely"}],
+      "psychology": [{"id": "processing_fluency", "mechanism": "El marco dice de inmediato en qué aparato se usa"}],
+      "sales": [{"id": "web_credibility_design_look", "mechanism": "Las capturas se ven más cuidadas"}],
+      "reach": 1.0, "impact": 1, "effort": 2,
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Siguen siendo objetos puestos sobre la página, que es lo que el propietario señaló"
+    },
+    {
+      "id": "cine",
+      "name": "Una escena 3D continua que acompaña todo el desplazamiento",
+      "kpi_effect": "Hace memorable la primera visita y eleva las consultas de desarrollo a medida",
+      "layout": "pinned full-viewport scenes",
+      "composition": "Un lienzo WebGL fijo cambia de forma en cada sección y el texto pasa por encima",
+      "style": "Azul marino en toda la página",
+      "components": ["persistent webgl canvas", "pinned scene"],
+      "technologies": [{"feature": "webgl", "baseline": "widely"}],
+      "psychology": [{"id": "first_impression_50ms", "mechanism": "Una escena fuerte fija la primera impresión"}],
+      "sales": [{"id": "web_credibility_design_look", "mechanism": "Demuestra capacidad técnica desde el primer momento"}],
+      "reach": 1.0, "impact": 1, "effort": 6,
+      "engine": {"kind": "webgl", "fallback": "Una imagen por sección", "reduced_motion": "Escenas quietas", "budget": "Más de 150 KB de biblioteca"},
+      "project_data_supports": false,
+      "truth_and_access": true,
+      "truth_notes": "Aleja el precio y las acciones de compra"
+    }
+  ]
+}

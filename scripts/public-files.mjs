@@ -8,8 +8,9 @@ import { pathToFileURL } from "node:url";
 
 export const PUBLIC_FILES = [
   "index.html", "robots.txt", "sitemap.xml", "llms.txt", ".nojekyll",
-  "assets/site.css", "assets/site.js", "assets/ecuapp-logo.png", "assets/ecuapp-logo-120.webp", "assets/og-ecuapp.jpg",
-  "assets/fonts", "assets/veci", "assets/mnemosine-vistas", "assets/fierro-slug", "assets/proximos"
+  "assets/site.css", "assets/site.js", "assets/vivo.js", "assets/figuras.js", "assets/figuras.bin",
+  "assets/ecuapp-logo.png", "assets/ecuapp-logo-120.webp", "assets/og-ecuapp.jpg",
+  "assets/fonts", "assets/mnemosine-vistas", "assets/productos"
 ];
 
 if (import.meta.url === pathToFileURL(resolve(process.argv[1] ?? "")).href) {

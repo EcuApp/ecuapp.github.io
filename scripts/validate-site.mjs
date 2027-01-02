@@ -1,5 +1,6 @@
 /* Comprueba sin navegador que la página, sus datos estructurados y sus archivos dicen lo mismo. */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { Script, runInNewContext } from "node:vm";
@@ -12,9 +13,10 @@ const all = (text, pattern) => [...text.matchAll(pattern)];
 
 for (const file of PUBLIC_FILES) assert.ok(existsSync(file), `Falta un archivo público: ${file}`);
 const published = new Set(PUBLIC_FILES.flatMap(expand));
-const html = read("index.html"), css = read("assets/site.css"), js = read("assets/site.js");
+const html = read("index.html"), css = read("assets/site.css"), js = read("assets/site.js"), vivo = read("assets/vivo.js"), figuras = read("assets/figuras.js");
 const robots = read("robots.txt"), sitemap = read("sitemap.xml"), llms = read("llms.txt");
 new Script(js, { filename: "assets/site.js" });
+for (const input of [vivo, figuras]) execFileSync(process.execPath, ["--input-type=module", "--check", "-"], { input });
 
 // Productos internos: no pueden aparecer en ningún archivo de texto del repositorio. Se guardan como hash para no nombrarlos aquí.
 const INTERNAL = new Set(["77f1d1c04d32a84a569b4aed05ef453ec4f464fcac98de97bb2f5033df2c4a04", "6f76bc3af2b410561c9536f78414210e4263c100b84db5fe3cdcbc7babe05679", "b55da833de7bf61afc99d260fc99529294ca23abd474be6d512be4f22e3a952f"]);
@@ -35,11 +37,13 @@ for (const [image] of all(html, /<img[^>]*>/g)) assert.ok(/\salt="/.test(image) 
 for (const [link] of all(html, /<a[^>]*target="_blank"[^>]*>/g)) assert.match(link, /rel="noopener"/, `Enlace externo sin noopener: ${link}`);
 
 // Cada archivo que usa la página existe y se publica
-const used = [...all(html, /(?:src|href)="\/(assets\/[^"#?]+)"/g), ...all(html, /https:\/\/ecuapp\.net\/(assets\/[^"]+)"/g), ...all(css, /url\("\/(assets\/[^"]+)"\)/g)].map(m => m[1]);
+const used = [...all(html, /(?:src|href)="\/(assets\/[^"#?]+)"/g), ...all(html, /https:\/\/ecuapp\.net\/(assets\/[^"]+)"/g), ...all(css, /url\("\/(assets\/[^"]+)"\)/g), ...all(vivo + figuras, /'\/(assets\/[^']+)'/g)].map(m => m[1]);
+// vivo.js arma el nombre de cada héroe y de su lugar con los datos de su botón.
+for (const [, heroe, lugar] of all(html, /data-heroe="(\w+)" data-lugar="(\w+)"/g)) used.push(`assets/productos/fierro-${heroe}.webp`, `assets/productos/fierro-${lugar}.webp`);
 for (const file of used) assert.ok(published.has(file), `La página usa un archivo que no se publica: ${file}`);
 for (const file of published) if (file.startsWith("assets/") && !/LICENSE/.test(file) && !["assets/site.css", "assets/site.js"].includes(file)) assert.ok(used.includes(file), `Se publica un archivo que nadie usa: ${file}`);
 for (const [, name] of all(html, /<use href="#([^"]+)"/g)) assert.ok(ids.includes(name), `No existe el icono ${name}`);
-for (const [, name] of all(css, /var\((--[\w-]+)/g)) assert.ok(new RegExp(`${name}\\s*:`).test(css + html + js) || js.includes(`'${name}'`), `Variable CSS sin definir: ${name}`);
+for (const [, name] of all(css, /var\((--[\w-]+)/g)) assert.ok(new RegExp(`${name}\\s*:`).test(css + html + js) || (js + vivo).includes(`'${name}'`), `Variable CSS sin definir: ${name}`);
 
 // Traducción: cada clave tiene su texto en inglés y no sobra ninguna
 const EN = runInNewContext(`(${js.match(/const EN = (\{[\s\S]*?\n {2}\});/)[1]})`);
@@ -78,7 +82,9 @@ for (const [, path] of all(html, /href="(\/(?:veci|app-|skill-)[^"#]*)"/g)) asse
 
 // Peso de lo que se carga
 const kb = file => statSync(file).size / 1024;
-assert.ok(kb("index.html") < 70 && kb("assets/site.css") < 45 && kb("assets/site.js") < 30, "HTML, CSS o JS pasan su presupuesto");
+assert.ok(kb("index.html") < 70 && kb("assets/site.css") < 60 && kb("assets/site.js") < 30, "HTML, CSS o JS pasan su presupuesto");
+assert.ok(kb("assets/vivo.js") < 18 && kb("assets/figuras.js") < 20 && kb("assets/figuras.bin") < 120, "Las escenas pasan su presupuesto");
+assert.doesNotMatch(html, /<(?:script|link)[^>]*figuras/, "Las figuras solo se cargan cuando la persona se acerca a ellas");
 for (const file of published) if (/\.(webp|woff2)$/.test(file)) assert.ok(kb(file) < 120, `${file} pesa más de 120 KB`);
 
 console.log(`Sitio válido: ${published.size} archivos públicos, ${keys.size} textos traducidos, ${visible.length} preguntas, ${shown.length} planes.`);

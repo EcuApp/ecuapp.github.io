@@ -20,15 +20,16 @@
     'door1.alt': 'Illustration of the El Veci shop: a neighborhood business serving a customer',
     'door2.title': 'Custom software', 'door2.text': 'Systems, AI agents, APIs and MCP servers for your company.',
     'door2.price': 'Quoted per project', 'door2.note': 'We design it in Mnemosine, our own technology, before writing the code.', 'door2.cta': 'Get a quote on WhatsApp',
-    'door2.alt': 'Real view of Mnemosine: the data model of a system, drawn before it is programmed',
+    'door2.alt': 'A blueprint drawn with lines turns into a system with a dashboard, a chart and an AI agent',
 
     'veci.title': 'El Veci runs your business before, during and after every sale.',
     'veci.lead': 'For small, medium and large businesses. Open it on a phone, a tablet or a computer: every sale updates your inventory and your cash register.',
     'veci.m1': 'Before you sell', 'veci.m1d': 'Products, prices, purchases and suppliers. It tells you what is running out in each store and warehouse.',
     'veci.m2': 'When you sell', 'veci.m2d': 'A point of sale and cash register that keep working without internet. Your online store takes orders and pays no commission per sale.',
     'veci.m3': 'After you sell', 'veci.m3d': 'Returns, credit and instalments. Reports that tell you how much you sold and how much you earned.',
-    'veci.panelAlt': 'El Veci daily summary: sales today, estimated profit, sales of the week and products to reorder',
-    'veci.caption': 'This is the daily summary, with sample data.',
+    'ven.title': 'Make a test sale', 'ven.lead': 'Tap the products and charge. You will see your inventory and your day change.', 'ven.p1': 'Sunflower oil 1L', 'ven.p2': 'White rice 2kg', 'ven.p3': 'Detergent 1kg', 'ven.quedan': 'In stock', 'ven.ticket': 'Products in the sale', 'ven.cobrar': 'Charge',
+    'ven.t1': 'Sale recorded · Hefesto', 'ven.t2': 'Invoice prepared · Mercurio', 'ven.t3': 'Invoice signed · Tyr', 'ven.t4': 'Invoice authorized · SRI',
+    'ven.hoy': 'Sold today', 'ven.gana': 'Estimated profit', 'ven.semana': 'Sales of the week', 'ven.lun': 'Mon', 'ven.mar': 'Tue', 'ven.mie': 'Wed', 'ven.jue': 'Thu', 'ven.hoyc': 'Today', 'ven.nota': 'Demonstration with sample data. No invoice is issued. Electronic invoicing comes with the Pro and El Vecinazo plans.',
     'plan.title': 'El Veci plans and prices', 'plan.lead': 'Monthly prices in US dollars, tax included. You start with a 15-day trial and the tax ID (RUC) of your business.',
     'plan.mes': 'a month', 'plan.cta': 'Try 15 days', 'plan.tag': 'Recommended',
     'plan.1d': 'One store and one cash register. Inventory, purchases and online store.', 'plan.1aria': 'Try 15 days of the Emprendedor plan',
@@ -63,11 +64,15 @@
     'mne.dentro': 'Inside, it combines embeddings, an agent orchestrator, classification and prediction. It also analyzes the software constantly to improve it.',
     'mne.tabs': 'From the idea to the code', 'mne.t1': 'Idea', 'mne.t2': 'Plan', 'mne.t3': 'Prediction', 'mne.t4': 'Model', 'mne.t5': 'Design', 'mne.t6': 'Code',
     'mne.1': 'Your idea enters a shared memory', 'mne.1d': 'What you tell us becomes requirements, rules and decisions connected to each other. Every agent works with that same memory.', 'mne.1alt': 'Mnemosine graph connecting the ideas, rules and tasks of a project',
-    'mne.2': 'The work orders itself', 'mne.2d': 'Mnemosine divides the project into tasks and puts first the ones that unblock the rest.', 'mne.2alt': 'Mnemosine task list ordered by dependencies',
-    'mne.3': 'Problems are seen before they happen', 'mne.3d': 'It calculates progress, blockers and what is left to publish. Things are corrected in the plan, not in production.', 'mne.3alt': 'Progress, blockers and path to production of a project in Mnemosine',
-    'mne.4': 'The data is drawn', 'mne.4d': 'You review in a diagram what information your system will keep and how it relates.', 'mne.4alt': 'Database diagram of a project in Mnemosine',
-    'mne.5': 'You choose each screen before it is programmed', 'mne.5d': 'You see several versions of each screen in an interactive view. You approve the one you prefer and leave your comments.', 'mne.5alt': 'Three versions, A, B and C, of a screen of the Fitness app, with the question “which one do you prefer?” and a space for comments',
-    'mne.6': 'Only then is it programmed', 'mne.6d': 'AI agents receive each task with its context, program it and deliver it with tests for a person to approve.', 'mne.6alt': 'Connection of an AI agent with Mnemosine through MCP',
+    'mne.2': 'The work orders itself', 'mne.2d': 'Mnemosine divides the project into tasks and puts first the ones that unblock the rest.',
+    'mne.3': 'Problems are seen before they happen', 'mne.3d': 'It calculates progress, blockers and what is left to publish. Things are corrected in the plan, not in production.',
+    'mne.4': 'The data is drawn', 'mne.4d': 'You review in a diagram what information your system will keep and how it relates.',
+    'mne.5': 'You choose each screen before it is programmed', 'mne.5d': 'You see several versions of each screen in an interactive view. You approve the one you prefer and leave your comments.', 'mne.5q': 'Which one do you prefer?', 'mne.va': 'The plan, with your figure beside it', 'mne.vb': 'Your figure first', 'mne.vc': 'The week first',
+    'mne.real': 'Data from a real project in Mnemosine.', 'mne.cadena': 'Tasks in the longest chain of a real project.', 'mne.orden': 'Order of work', 'mne.dest': 'Tasks it unblocks', 'mne.p1': 'System health and environments', 'mne.p2': 'Database and sample data', 'mne.p3': 'Information separated by company', 'mne.p4': 'Roles and protected passwords',
+    'mne.p5': 'Profiles and users', 'mne.ent': 'Tasks delivered', 'mne.blo': 'Blocked', 'mne.sal': 'Project health', 'mne.e1': 'Preparation', 'mne.e2': 'Plan', 'mne.e3': 'Development',
+    'mne.e4': 'Verification', 'mne.e5': 'Environments', 'mne.e6': 'Release', 'mne.b1': 'Companies', 'mne.b2': 'Channels', 'mne.b3': 'Customers', 'mne.b4': 'Conversations',
+    'mne.c1': 'Reads the task, its context and the repository', 'mne.c2': 'Writes the code on a separate branch', 'mne.c3': 'Opens a pull request', 'mne.c4': 'Waits for the tests and fixes the failures', 'mne.c5': 'A person reviews and approves', 'mne.creg': 'Without tests that ran, Mnemosine does not mark any task as done.',
+    'mne.6': 'Only then is it programmed', 'mne.6d': 'AI agents receive each task with its context, program it and deliver it with tests for a person to approve.',
 
     'ski.title': 'Skills that make your AI agent work to our standard.',
     'ski.lead': 'A skill is a guide that the agent reads before working. Ours teach it good practices, spend fewer tokens and reduce errors.',
@@ -80,9 +85,11 @@
     'pro.lead': 'These products are in development and are not on sale yet. If one interests you, write to us and we will tell you when it is out.',
     'pro.helios': 'Recognizes people and objects in images and video', 'pro.heliosD': 'Biometric and iris verification, liveness check, search by person and object counting, in recorded or live video. It also compares an identity document with the face of the person. It is the most advanced and the next to be released.', 'pro.avisar': 'Tell me when it is out',
     'pro.sonido': 'Three products to work with voice', 'pro.forcis': 'turns audio and video into text.', 'pro.poseido': 'turns text into audio.', 'pro.loki': 'clones a voice, with permission of its owner.',
-    'pro.heliosAlt1': 'Helios result: apparent age 30 to 39 and dominant emotion neutral, marked as estimated', 'pro.heliosAlt2': 'Expression bars in Helios: neutral 68, anger 32, sadness 19 and fear 19', 'pro.heliosPie': 'Real Helios test with a camera.', 'pro.fitnessAlt': 'Fitness sign-in screen, with two athletes drawn in pink and blue light',
+    'pro.heliosAlt': '3D face made of points that looks towards the cursor while a line scans it', 'pro.heliosPie': 'Values that Helios estimated in a real test with a camera. The face is a 3D model.',
+    'hel.edad': 'Apparent age', 'hel.edadV': '30 to 39 years', 'hel.emocion': 'Dominant emotion', 'hel.neutral': 'Neutral', 'hel.enojo': 'Anger', 'hel.tristeza': 'Sadness', 'hel.miedo': 'Fear', 'hel.barras': 'Expression, from 0 to 100',
+    'pro.fitnessAlt': '3D human figure made of points that changes as time moves', 'fit.mueve': 'Move the time', 'fit.meta': 'With your routine', 'fit.girar': 'Turn the figure', 'fit.nota': 'Sample figure. Yours is created from your photos.', 'voz.frase': 'Good afternoon, how can I help you?', 'pro.heroes': 'Choose your hero',
     'pro.gratis': 'Will be free', 'pro.fitness': 'Shows how your body could change with your current routine', 'pro.fitnessD': 'It creates your 3D figure from four photos and calculates how you could look over time. It is a projection: not a diet or medical advice.',
-    'pro.juego': 'An action and survival game set in Latin America', 'pro.juegoD': 'You choose your hero and complete missions in places such as Guayaquil and Salinas. It starts with six missions in Ecuador; Peru, Colombia and Venezuela will follow.', 'pro.juegoAlt1': 'Fierro Slug cover: the four heroes sitting by the sea at sunset', 'pro.juegoAlt2': 'A Fierro Slug match on a phone: a hero faces an enemy on a downtown street',
+    'pro.juego': 'An action and survival game set in Latin America', 'pro.juegoD': 'You choose your hero and complete missions in places such as Guayaquil and Salinas. It starts with six missions in Ecuador; Peru, Colombia and Venezuela will follow.', 'pro.juegoAlt1': 'Fierro Slug stages in Guayaquil and Salinas',
 
     'nos.title': 'We are a startup from Ecuador that makes its own software and that of other companies.', 'nos.lead': 'We start in Ecuador and plan to reach Peru, Colombia, Venezuela and more countries.',
     'nos.mision': 'Our mission', 'nos.misionD': 'To create useful and safe software with artificial intelligence that saves companies time and connects with what they already use.',
@@ -102,7 +109,7 @@
     'con.title': 'Tell us what you need.', 'con.lead': 'A person at EcuApp will answer and tell you whether a ready product or a custom one suits you better.', 'con.tel': 'Phone', 'con.mail': 'Email',
     'form.nombre': 'Your name', 'form.interes': 'What you are interested in', 'form.mensaje': 'What you want to solve',
     'form.o0': 'Choose an option', 'form.o1': 'El Veci for my business', 'form.o2': 'Custom software', 'form.o3': 'AI agents or MCP servers', 'form.o4': 'Mercurio, Tyr, Peitho or Afrodita', 'form.o5': 'A product in development', 'form.o6': 'Another question',
-    'form.nota': 'Your WhatsApp or your email opens with the message written. Do not include passwords or keys.', 'form.wa': 'Send by WhatsApp', 'form.correo': 'Send by email',
+    'form.nota': 'Your WhatsApp or your email opens with the message written. Do not include passwords or keys.', 'form.vista': 'This is how your message will arrive', 'form.wa': 'Send by WhatsApp', 'form.correo': 'Send by email',
 
     'redes.label': 'EcuApp on social media',
     'pie.inicio': 'EcuApp, back to top', 'pie.frase': 'Software with AI and for AI, made in Ecuador.', 'pie.productos': 'Products', 'pie.desarrollo': 'Development', 'pie.skill1': 'Planning skill', 'pie.skill2': 'Design skill', 'pie.empresa': 'Company', 'pie.derechos': 'All rights reserved.',
@@ -131,16 +138,20 @@
     return { nodo, atributo, clave, es: nodo.getAttribute(atributo) };
   }));
   const tituloEs = document.title;
+  /* Solo escribe lo que cambia: al abrir en español la página no se calcula dos veces. */
+  const escribir = (nodo, texto) => { if (nodo.textContent !== texto) nodo.textContent = texto; };
   function usarIdioma(nuevo) {
     idioma = nuevo === 'en' ? 'en' : 'es';
     const en = idioma === 'en';
-    textos.forEach(({ nodo, clave, es }) => { nodo.textContent = en ? EN[clave] ?? es : es; });
-    atributos.forEach(({ nodo, atributo, clave, es }) => nodo.setAttribute(atributo, en ? EN[clave] ?? es : es));
+    textos.forEach(({ nodo, clave, es }) => { escribir(nodo, en ? EN[clave] ?? es : es); });
+    if (en || root.lang !== 'es') atributos.forEach(({ nodo, atributo, clave, es }) => nodo.setAttribute(atributo, en ? EN[clave] ?? es : es));
     pintarPrecios();
     document.title = en ? EN['meta.title'] : tituloEs;
     root.lang = idioma;
     $('#language-select').value = idioma;
     rotularControles();
+    verMensaje();
+    document.dispatchEvent(new Event('ecuapp:idioma'));
   }
 
   /* Precios de El Veci: salen de Hefesto, igual que en /veci/. Si no responde, quedan los del HTML. */
@@ -149,7 +160,7 @@
   function pintarPrecios() {
     $$('[data-precio]').forEach(nodo => {
       const valor = precios[nodo.dataset.precio], texto = Number.isInteger(valor) ? String(valor) : valor.toFixed(2);
-      nodo.textContent = `$${idioma === 'en' ? texto : texto.replace('.', ',')}`;
+      escribir(nodo, `$${idioma === 'en' ? texto : texto.replace('.', ',')}`);
     });
   }
   async function leerPrecios() {
@@ -179,9 +190,16 @@
     $('meta[name="theme-color"]').content = tema === 'dark' ? '#0b1526' : '#f7f4ea';
     rotularControles();
   }
+  /* El tema nuevo se abre como un círculo desde el botón. Sin soporte o con movimiento reducido, cambia al instante. */
   botonTema.addEventListener('click', () => {
-    usarTema(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    guardar('ecuapp-theme', root.dataset.theme);
+    const nuevo = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    guardar('ecuapp-theme', nuevo);
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return usarTema(nuevo);
+    const caja = botonTema.getBoundingClientRect(), x = caja.left + caja.width / 2, y = caja.top + caja.height / 2;
+    root.style.setProperty('--tema-x', `${x}px`);
+    root.style.setProperty('--tema-y', `${y}px`);
+    root.style.setProperty('--tema-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    document.startViewTransition(() => usarTema(nuevo));
   });
 
   /* Menú del teléfono */
@@ -211,6 +229,8 @@
       document.getElementById(pestana.getAttribute('aria-controls')).classList.toggle('is-active', activa);
     });
     ruta.style.setProperty('--paso', indice);
+    ruta.dataset.paso = indice;
+    ruta.dispatchEvent(new CustomEvent('paso', { detail: indice }));
     if (enfocar) pestanas[indice].focus();
   }
   pestanas.forEach((pestana, i) => {
@@ -240,12 +260,18 @@
 
   /* Formulario: arma el mensaje y lo abre en WhatsApp o en el correo. El sitio no guarda nada. */
   const formulario = $('#contact-form');
+  const armarMensaje = (nombre, interes, texto) => `${aviso('saludo')} ${nombre}.\n${aviso('interes')}: ${interes}.\n\n${texto}`;
+  function verMensaje() {
+    const opcion = $('#f-interes').selectedOptions[0];
+    $('#vista-mensaje').textContent = armarMensaje($('#f-nombre').value.trim() || '…', opcion.value ? opcion.textContent : '…', $('#f-mensaje').value.trim() || '…');
+  }
+  formulario.addEventListener('input', verMensaje);
   formulario.addEventListener('submit', evento => {
     evento.preventDefault();
     const datos = new FormData(formulario);
     const canal = evento.submitter?.value === 'correo' ? 'correo' : 'whatsapp';
     const interes = $('#f-interes').selectedOptions[0].textContent;
-    const mensaje = `${aviso('saludo')} ${datos.get('nombre').trim()}.\n${aviso('interes')}: ${interes}.\n\n${datos.get('mensaje').trim()}`;
+    const mensaje = armarMensaje(datos.get('nombre').trim(), interes, datos.get('mensaje').trim());
     $('#form-estado').textContent = aviso(canal);
     if (canal === 'correo') location.href = `mailto:${CORREO}?subject=${encodeURIComponent(`${aviso('asunto')}: ${interes}`)}&body=${encodeURIComponent(mensaje)}`;
     else window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
@@ -254,16 +280,18 @@
   /* Lo que depende del desplazamiento */
   const cabecera = $('.site-header');
   const barra = $('#barra-compra');
-  const visibles = { hero: true, contacto: false };
-  const mostrarBarra = () => barra.classList.toggle('is-visible', !visibles.hero && !visibles.contacto);
+  const visibles = { hero: true, venta: false, contacto: false };
+  const mostrarBarra = () => barra.classList.toggle('is-visible', !Object.values(visibles).some(Boolean));
   new IntersectionObserver(([entrada]) => { visibles.hero = entrada.isIntersecting; mostrarBarra(); }).observe($('.hero'));
+  /* En la venta de prueba la barra taparía el resultado. */
+  new IntersectionObserver(([entrada]) => { visibles.venta = entrada.isIntersecting; mostrarBarra(); }, { rootMargin: '-40% 0px' }).observe($('#venta'));
   new IntersectionObserver(([entrada]) => {
     visibles.contacto = entrada.isIntersecting || entrada.boundingClientRect.top < 0;
     mostrarBarra();
   }).observe($('#contacto'));
   const alDesplazar = () => cabecera.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', alDesplazar, { passive: true });
-  alDesplazar();
+  requestAnimationFrame(alDesplazar);
 
   const encender = new IntersectionObserver(entradas => entradas.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
